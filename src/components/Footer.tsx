@@ -10,9 +10,7 @@ export function Footer() {
         {/* Colonne 1 : Brand & Mission */}
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
-              <FixMyDroneLogo size={24} className="text-white" />
-            </div>
+            <FixMyDroneLogo size={28} className="text-white" />
             <span className="text-lg font-black text-white">
               FixMy<span className="text-orange-400">Drone</span>.fr
             </span>

@@ -1,24 +1,9 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <mask id="m">
-      <rect width="64" height="64" fill="white"/>
-      <circle cx="15" cy="15" r="3.2" fill="black"/>
-      <circle cx="49" cy="15" r="3.2" fill="black"/>
-      <circle cx="15" cy="49" r="3.2" fill="black"/>
-      <circle cx="49" cy="49" r="3.2" fill="black"/>
-      <path d="M48 48L19.5 19.5L27.5 11.5" stroke="black" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <polygon points="32,27.5 35.9,29.75 35.9,34.25 32,36.5 28.1,34.25 28.1,29.75" fill="black"/>
-    </mask>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#09090b"/>
-  <g mask="url(#m)">
-    <path d="M15 15L49 49M15 49L49 15" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="15" cy="15" r="6.5" fill="#ffffff"/>
-    <circle cx="49" cy="15" r="6.5" fill="#ffffff"/>
-    <circle cx="15" cy="49" r="6.5" fill="#ffffff"/>
-    <circle cx="49" cy="49" r="6.5" fill="#ffffff"/>
-    <polygon points="32,22.5 40.2,27.25 40.2,36.75 32,41.5 23.8,36.75 23.8,27.25" fill="#ffffff"/>
-  </g>
-  <path d="M47.5 47.5L20 20L27.8 12.2" stroke="#f59e0b" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="miter"/>
-  <polygon points="27.8,9.2 30.3,11.6 28.8,14.8 25.4,14 24.9,10.7" fill="#f59e0b"/>
+  <circle cx="14" cy="14" r="5.5" stroke="#09090b" stroke-width="3"/>
+  <circle cx="50" cy="14" r="5.5" stroke="#09090b" stroke-width="3"/>
+  <circle cx="14" cy="50" r="5.5" stroke="#09090b" stroke-width="3"/>
+  <circle cx="50" cy="50" r="5.5" stroke="#09090b" stroke-width="3"/>
+  <path d="M18 46L46 18" stroke="#09090b" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M46 46L18 18L27 9" stroke="#f59e0b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="32,26.5 36.8,29.25 36.8,34.75 32,37.5 27.2,34.75 27.2,29.25" stroke="#09090b" stroke-width="2.8" fill="none"/>
 </svg>

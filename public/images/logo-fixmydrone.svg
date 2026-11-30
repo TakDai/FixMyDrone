@@ -1,26 +1,13 @@
 <svg width="240" height="64" viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <mask id="m">
-      <rect width="64" height="64" fill="white"/>
-      <circle cx="13.5" cy="13.5" r="3.4" fill="black"/>
-      <circle cx="50.5" cy="13.5" r="3.4" fill="black"/>
-      <circle cx="13.5" cy="50.5" r="3.4" fill="black"/>
-      <circle cx="50.5" cy="50.5" r="3.4" fill="black"/>
-      <polygon points="32,27.2 36.2,29.6 36.2,34.4 32,36.8 27.8,34.4 27.8,29.6" fill="black"/>
-    </mask>
-  </defs>
-  <g mask="url(#m)">
-    <path d="M13.5 50.5L50.5 13.5" stroke="#09090b" stroke-width="6.2" stroke-linecap="round" stroke-opacity="0.22"/>
-    <circle cx="13.5" cy="13.5" r="6.8" fill="#09090b" fill-opacity="0.22"/>
-    <circle cx="50.5" cy="13.5" r="6.8" fill="#09090b" fill-opacity="0.22"/>
-    <circle cx="13.5" cy="50.5" r="6.8" fill="#09090b" fill-opacity="0.22"/>
-    <circle cx="50.5" cy="50.5" r="6.8" fill="#09090b" fill-opacity="0.22"/>
-    <path d="M50.5 50.5L18.5 18.5L26.5 10.5" stroke="#09090b" stroke-width="6.6" stroke-linejoin="miter"/>
-    <path d="M18.5 18.5L13.5 13.5" stroke="#09090b" stroke-width="4.6" stroke-linecap="round" stroke-opacity="0.22"/>
-    <polygon points="32,22.5 40.2,27.25 40.2,36.75 32,41.5 23.8,36.75 23.8,27.25" fill="#09090b"/>
+  <g>
+    <circle cx="14" cy="14" r="5.5" stroke="#09090b" stroke-width="2.8"/>
+    <circle cx="50" cy="14" r="5.5" stroke="#09090b" stroke-width="2.8"/>
+    <circle cx="14" cy="50" r="5.5" stroke="#09090b" stroke-width="2.8"/>
+    <circle cx="50" cy="50" r="5.5" stroke="#09090b" stroke-width="2.8"/>
+    <path d="M18 46L46 18" stroke="#09090b" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M46 46L18 18L27 9" stroke="#f59e0b" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="32,26.5 36.8,29.25 36.8,34.75 32,37.5 27.2,34.75 27.2,29.25" stroke="#09090b" stroke-width="2.6" fill="none"/>
   </g>
-  <path d="M46.2 49.4L19.4 22.6C17.2 20.4 17.2 16.8 19.4 14.6L27.8 6.2" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-  <polygon points="27.8,4.6 29.8,6.2 28.4,8.6 25.8,8.2 25.4,5.8" fill="#f59e0b"/>
   <text x="74" y="38" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">FixMyDrone</text>
   <text x="75" y="51" fill="#71717a" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="0.16em">ATELIER &amp; FORUM FPV</text>
 </svg>

@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 interface FixMyDroneLogoProps {
   className?: string;
@@ -6,15 +6,13 @@ interface FixMyDroneLogoProps {
 }
 
 /**
- * Logo FixMyDrone haute lisibilité :
- * Frame FPV en X avec évidements moteurs/BTR nets et clé Allen en L intégrée par découpe négative.
+ * Logo minimaliste sans fond FixMyDrone :
+ * Anamorphose pure en trait continu d'une frame de drone en X et d'une clé Allen en L.
  */
 export function FixMyDroneLogo({
   className = 'text-black',
-  size = 38,
+  size = 36,
 }: FixMyDroneLogoProps) {
-  const maskId = useId();
-
   return (
     <svg
       width={size}
@@ -24,61 +22,37 @@ export function FixMyDroneLogo({
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       role="img"
-      aria-label="FixMyDrone — Anamorphose frame de drone FPV et clé Allen"
+      aria-label="FixMyDrone — Anamorphose frame de drone et clé Allen"
     >
-      <defs>
-        <mask id={maskId}>
-          <rect width="64" height="64" fill="white" />
-          {/* 4 évidements moteurs */}
-          <circle cx="13.5" cy="13.5" r="3.5" fill="black" />
-          <circle cx="50.5" cy="13.5" r="3.5" fill="black" />
-          <circle cx="13.5" cy="50.5" r="3.5" fill="black" />
-          <circle cx="50.5" cy="50.5" r="3.5" fill="black" />
-          {/* Séparation négative nette autour de la clé Allen */}
-          <path
-            d="M49 49L18.5 18.5L27 10"
-            stroke="black"
-            strokeWidth="10"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Empreinte hexagonale BTR au centre */}
-          <polygon
-            points="32,27.2 36.2,29.6 36.2,34.4 32,36.8 27.8,34.4 27.8,29.6"
-            fill="black"
-          />
-        </mask>
-      </defs>
+      {/* 4 moteurs minimalistes sans fond */}
+      <circle cx="14" cy="14" r="5.5" stroke="currentColor" strokeWidth="2.8" />
+      <circle cx="50" cy="14" r="5.5" stroke="currentColor" strokeWidth="2.8" />
+      <circle cx="14" cy="50" r="5.5" stroke="currentColor" strokeWidth="2.8" />
+      <circle cx="50" cy="50" r="5.5" stroke="currentColor" strokeWidth="2.8" />
 
-      {/* Frame en X complète et contrastée (sans opacité terne) */}
-      <g mask={`url(#${maskId})`}>
-        <path
-          d="M13.5 13.5L50.5 50.5M13.5 50.5L50.5 13.5"
-          stroke="currentColor"
-          strokeWidth="6.4"
-          strokeLinecap="round"
-        />
-        <circle cx="13.5" cy="13.5" r="7" fill="currentColor" />
-        <circle cx="50.5" cy="13.5" r="7" fill="currentColor" />
-        <circle cx="13.5" cy="50.5" r="7" fill="currentColor" />
-        <circle cx="50.5" cy="50.5" r="7" fill="currentColor" />
-        <polygon
-          points="32,22 40.7,27 40.7,37 32,42 23.3,37 23.3,27"
-          fill="currentColor"
-        />
-      </g>
-
-      {/* Clé Allen en L ambre anodisé, nette et lisible même en petit format */}
+      {/* Bras secondaire de la frame en X */}
       <path
-        d="M48.5 48.5L19 19L27.5 10.5"
-        stroke="#f59e0b"
-        strokeWidth="5.4"
-        strokeLinecap="butt"
-        strokeLinejoin="miter"
+        d="M18 46L46 18"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinecap="round"
       />
+
+      {/* Clé Allen en L formant l'axe principal de la frame */}
+      <path
+        d="M46 46L18 18L27 9"
+        stroke="#f59e0b"
+        strokeWidth="4.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Écrou hexagonal central épuré */}
       <polygon
-        points="27.5,7.2 30.2,9.8 28.6,13.2 25,12.4 24.4,8.8"
-        fill="#f59e0b"
+        points="32,26.5 36.8,29.25 36.8,34.75 32,37.5 27.2,34.75 27.2,29.25"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        fill="none"
       />
     </svg>
   );

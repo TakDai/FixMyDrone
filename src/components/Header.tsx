@@ -54,9 +54,7 @@ export function Header({
           
           {/* Logo FixMyDrone */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700/80 shadow-lg group-hover:scale-105 transition-transform duration-200">
-              <FixMyDroneLogo size={30} className="text-white" />
-            </div>
+            <FixMyDroneLogo size={36} className="text-white group-hover:scale-105 transition-transform duration-200" />
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
                 <span className="text-xl font-black tracking-tight text-white">
