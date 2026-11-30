@@ -2,16 +2,15 @@
   <defs>
     <mask id="m">
       <rect width="64" height="64" fill="white"/>
-      <path d="M12 36 C16 30.5 26 30.5 31 36 C26 41.5 16 41.5 12 36 Z" fill="black"/>
-      <circle cx="36" cy="36" r="7.5" fill="black"/>
+      <polygon points="32,26.6 36.7,29.3 36.7,34.7 32,37.4 27.3,34.7 27.3,29.3" fill="black"/>
+      <path d="M38.5 26 C42 20 47.5 14.5 52.5 11.5" stroke="black" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M25.5 38 C22 44 16.5 49.5 11.5 52.5" stroke="black" stroke-width="1.4" stroke-linecap="round"/>
     </mask>
   </defs>
-  <g>
-    <path d="M20 55 V20 C20 14.5 24.5 10 30 10 H47" stroke="#09090b" stroke-width="7.5" stroke-linecap="butt" mask="url(#m)"/>
-    <path d="M31.5 36 C25.5 32.6 18 33.2 14.5 36 C18 38.8 25.5 39.4 31.5 36 Z" fill="#09090b"/>
-    <path d="M40.5 36 C46.5 32.6 54 33.2 57.5 36 C54 38.8 46.5 39.4 40.5 36 Z" fill="#09090b"/>
-    <circle cx="36" cy="36" r="5.2" fill="#09090b"/>
-    <polygon points="36,32.7 38.85,34.35 38.85,37.65 36,39.3 33.15,37.65 33.15,34.35" fill="#f59e0b"/>
+  <g mask="url(#m)">
+    <path d="M35.5 28.5 C38 22 44 14 54.5 7.5 C56.5 6.3 58 7.5 56.5 9.8 C51 18.5 44 26 37.5 30.5 Z" fill="#09090b"/>
+    <path d="M28.5 35.5 C26 42 20 50 9.5 56.5 C7.5 57.7 6 56.5 7.5 54.2 C13 45.5 20 38 26.5 33.5 Z" fill="#09090b"/>
+    <polygon points="32,21.5 41.1,26.75 41.1,37.25 32,42.5 22.9,37.25 22.9,26.75" fill="#09090b"/>
   </g>
   <text x="72" y="38" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">FixMyDrone</text>
   <text x="73" y="51" fill="#71717a" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="0.16em">ATELIER &amp; FORUM FPV</text>

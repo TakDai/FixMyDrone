@@ -6,9 +6,8 @@ interface FixMyDroneLogoProps {
 }
 
 /**
- * Logo Monogramme FixMyDrone :
- * Lettre F formée par une clé Allen en L (tige + coude supérieur)
- * et une hélice FPV avec écrou hexagonal central (barre médiane).
+ * Logo FixMyDrone :
+ * Hélice FPV diagonale épurée avec moyeu écrou hexagonal ajouré (sans fond).
  */
 export function FixMyDroneLogo({
   className = 'text-black',
@@ -25,45 +24,50 @@ export function FixMyDroneLogo({
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       role="img"
-      aria-label="FixMyDrone — Monogramme F, clé Allen et hélice FPV"
+      aria-label="FixMyDrone — Hélice FPV et écrou hexagonal"
     >
       <defs>
         <mask id={maskId}>
           <rect width="64" height="64" fill="white" />
-          {/* Découpe négative nette pour le passage de l'hélice devant la clé Allen */}
-          <path
-            d="M12 36 C16 30.5 26 30.5 31 36 C26 41.5 16 41.5 12 36 Z"
+          {/* Évidement hexagonal central */}
+          <polygon
+            points="32,26.6 36.7,29.3 36.7,34.7 32,37.4 27.3,34.7 27.3,29.3"
             fill="black"
           />
-          <circle cx="36" cy="36" r="7.5" fill="black" />
+          {/* Reflet aérodynamique pale haut-droite */}
+          <path
+            d="M38.5 26 C42 20 47.5 14.5 52.5 11.5"
+            stroke="black"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+          {/* Reflet aérodynamique pale bas-gauche */}
+          <path
+            d="M25.5 38 C22 44 16.5 49.5 11.5 52.5"
+            stroke="black"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
         </mask>
       </defs>
 
-      {/* Clé Allen en L formant la colonne et la barre haute du F */}
-      <path
-        d="M20 55 V20 C20 14.5 24.5 10 30 10 H47"
-        stroke="currentColor"
-        strokeWidth="7.5"
-        strokeLinecap="butt"
-        mask={`url(#${maskId})`}
-      />
-
-      {/* Hélice FPV formant la barre centrale du F */}
-      <path
-        d="M31.5 36 C25.5 32.6 18 33.2 14.5 36 C18 38.8 25.5 39.4 31.5 36 Z"
-        fill="currentColor"
-      />
-      <path
-        d="M40.5 36 C46.5 32.6 54 33.2 57.5 36 C54 38.8 46.5 39.4 40.5 36 Z"
-        fill="currentColor"
-      />
-
-      {/* Moyeu d'hélice + écrou hexagonal ambre */}
-      <circle cx="36" cy="36" r="5.2" fill="currentColor" />
-      <polygon
-        points="36,32.7 38.85,34.35 38.85,37.65 36,39.3 33.15,37.65 33.15,34.35"
-        fill="#f59e0b"
-      />
+      <g mask={`url(#${maskId})`}>
+        {/* Pale haut-droite */}
+        <path
+          d="M35.5 28.5 C38 22 44 14 54.5 7.5 C56.5 6.3 58 7.5 56.5 9.8 C51 18.5 44 26 37.5 30.5 Z"
+          fill="currentColor"
+        />
+        {/* Pale bas-gauche */}
+        <path
+          d="M28.5 35.5 C26 42 20 50 9.5 56.5 C7.5 57.7 6 56.5 7.5 54.2 C13 45.5 20 38 26.5 33.5 Z"
+          fill="currentColor"
+        />
+        {/* Écrou hexagonal central */}
+        <polygon
+          points="32,21.5 41.1,26.75 41.1,37.25 32,42.5 22.9,37.25 22.9,26.75"
+          fill="currentColor"
+        />
+      </g>
     </svg>
   );
 }
