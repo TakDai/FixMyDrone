@@ -1,13 +1,18 @@
 <svg width="240" height="64" viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="m">
+      <rect width="64" height="64" fill="white"/>
+      <path d="M12 36 C16 30.5 26 30.5 31 36 C26 41.5 16 41.5 12 36 Z" fill="black"/>
+      <circle cx="36" cy="36" r="7.5" fill="black"/>
+    </mask>
+  </defs>
   <g>
-    <circle cx="14" cy="14" r="5.5" stroke="#09090b" stroke-width="2.8"/>
-    <circle cx="50" cy="14" r="5.5" stroke="#09090b" stroke-width="2.8"/>
-    <circle cx="14" cy="50" r="5.5" stroke="#09090b" stroke-width="2.8"/>
-    <circle cx="50" cy="50" r="5.5" stroke="#09090b" stroke-width="2.8"/>
-    <path d="M18 46L46 18" stroke="#09090b" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M46 46L18 18L27 9" stroke="#f59e0b" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <polygon points="32,26.5 36.8,29.25 36.8,34.75 32,37.5 27.2,34.75 27.2,29.25" stroke="#09090b" stroke-width="2.6" fill="none"/>
+    <path d="M20 55 V20 C20 14.5 24.5 10 30 10 H47" stroke="#09090b" stroke-width="7.5" stroke-linecap="butt" mask="url(#m)"/>
+    <path d="M31.5 36 C25.5 32.6 18 33.2 14.5 36 C18 38.8 25.5 39.4 31.5 36 Z" fill="#09090b"/>
+    <path d="M40.5 36 C46.5 32.6 54 33.2 57.5 36 C54 38.8 46.5 39.4 40.5 36 Z" fill="#09090b"/>
+    <circle cx="36" cy="36" r="5.2" fill="#09090b"/>
+    <polygon points="36,32.7 38.85,34.35 38.85,37.65 36,39.3 33.15,37.65 33.15,34.35" fill="#f59e0b"/>
   </g>
-  <text x="74" y="38" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">FixMyDrone</text>
-  <text x="75" y="51" fill="#71717a" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="0.16em">ATELIER &amp; FORUM FPV</text>
+  <text x="72" y="38" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">FixMyDrone</text>
+  <text x="73" y="51" fill="#71717a" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="0.16em">ATELIER &amp; FORUM FPV</text>
 </svg>
