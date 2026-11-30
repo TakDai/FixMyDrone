@@ -14,6 +14,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fixmydrone.fr"),
+  icons: {
+    icon: "/icon.svg",
+  },
   title: "FixMyDrone.fr — Forum, Diagnostics & Catalogue Dépannage Drone FPV",
   description:
     "Plateforme communautaire d'entraide pour pilotes de drones FPV en France. Diagnostics de pannes par composant (Moteurs, ESC, FC Betaflight, DJI O3, ExpressLRS) et catalogue interconnecté.",

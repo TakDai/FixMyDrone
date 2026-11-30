@@ -1,5 +1,6 @@
 import React from 'react';
 import { Wrench, Radio, Shield, Heart, ExternalLink, MessageSquare } from 'lucide-react';
+import { FixMyDroneLogo } from './FixMyDroneLogo';
 
 export function Footer() {
   return (
@@ -9,8 +10,8 @@ export function Footer() {
         {/* Colonne 1 : Brand & Mission */}
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-black font-black">
-              <Wrench className="w-4 h-4" />
+            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+              <FixMyDroneLogo size={24} className="text-white" />
             </div>
             <span className="text-lg font-black text-white">
               FixMy<span className="text-orange-400">Drone</span>.fr

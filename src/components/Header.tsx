@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { FixMyDroneLogo } from './FixMyDroneLogo';
 import { 
   Wrench, 
   Search, 
@@ -53,11 +54,8 @@ export function Header({
           
           {/* Logo FixMyDrone */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-orange-600 to-red-600 shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform duration-200">
-              <Wrench className="w-5 h-5 text-white" />
-              <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-zinc-950 border border-emerald-500/60 flex items-center justify-center">
-                <Radio className="w-2.5 h-2.5 text-emerald-400" />
-              </div>
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-700/80 shadow-lg group-hover:scale-105 transition-transform duration-200">
+              <FixMyDroneLogo size={30} className="text-white" />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">

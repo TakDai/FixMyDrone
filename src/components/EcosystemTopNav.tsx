@@ -22,6 +22,7 @@ import {
   PILOT_LEVELS,
 } from '@/data/pilotGamification';
 import { EcosystemAuthModal } from '@/components/EcosystemAuthModal';
+import { FixMyDroneLogo } from '@/components/FixMyDroneLogo';
 
 interface EcosystemTopNavProps {
   className?: string;
@@ -78,20 +79,31 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
         aria-label="Navigation principale"
         className={`w-full flex items-center justify-between px-2.5 sm:px-6 py-2 z-30 transition-all ${className}`}
       >
-        {/* Espace gauche : totalement épuré sur l'accueil, lien retour sur les pages secondaires */}
-        {activeTab !== 'home' ? (
-          <div className="flex items-center shrink-0">
+        {/* Logo FixMyDrone + lien retour sur pages secondaires */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Link
+            href="/"
+            className="flex items-center gap-2 group"
+            title="FixMyDrone.fr — Accueil"
+          >
+            <FixMyDroneLogo
+              size={32}
+              className="text-black group-hover:scale-105 transition-transform duration-150"
+            />
+            <span className="hidden md:inline font-mono text-xs font-black tracking-tight text-black">
+              FixMyDrone
+            </span>
+          </Link>
+          {activeTab !== 'home' && (
             <Link
               href="/"
-              className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-black hover:text-red-600 transition-colors"
+              className="hidden sm:inline-flex items-center font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-400 hover:text-black transition-colors pl-2 border-l border-zinc-200"
               title="Retour à l'accueil"
             >
-              <span>← Accueil</span>
+              ← Accueil
             </Link>
-          </div>
-        ) : (
-          <div className="shrink-0" />
-        )}
+          )}
+        </div>
 
         {/* Pilules de Navigation Style Multi-Motors */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">

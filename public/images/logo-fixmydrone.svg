@@ -1,0 +1,22 @@
+<svg width="240" height="64" viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path d="M15 49L49 15" stroke="#09090b" stroke-opacity="0.28" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M15 49L25 39M39 25L49 15" stroke="#09090b" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M49 49L20.5 20.5C18.5 18.5 18.5 15.5 20.5 13.5L27.5 6.5" stroke="#09090b" stroke-width="6.4" stroke-linejoin="round"/>
+    <path d="M47.5 47.5L21 21C19.6 19.6 19.6 17.4 21 16L27 10" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 21L14.5 14.5" stroke="#09090b" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="14" cy="14" r="6.5" fill="#ffffff" stroke="#09090b" stroke-width="2.8"/>
+    <circle cx="14" cy="14" r="2" fill="#09090b"/>
+    <circle cx="50" cy="14" r="6.5" fill="#ffffff" stroke="#09090b" stroke-width="2.8"/>
+    <circle cx="50" cy="14" r="2" fill="#09090b"/>
+    <circle cx="14" cy="50" r="6.5" fill="#ffffff" stroke="#09090b" stroke-width="2.8"/>
+    <circle cx="14" cy="50" r="2" fill="#09090b"/>
+    <circle cx="50" cy="50" r="6.5" fill="#ffffff" stroke="#09090b" stroke-width="2.8"/>
+    <circle cx="50" cy="50" r="2" fill="#f59e0b"/>
+    <polygon points="32,22 40.7,27 40.7,37 32,42 23.3,37 23.3,27" fill="#09090b"/>
+    <polygon points="32,26.5 36.8,29.25 36.8,34.75 32,37.5 27.2,34.75 27.2,29.25" fill="#ffffff"/>
+    <circle cx="32" cy="32" r="2" fill="#f59e0b"/>
+  </g>
+  <text x="74" y="38" fill="#09090b" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.03em">FixMyDrone</text>
+  <text x="75" y="51" fill="#71717a" font-family="monospace" font-size="9.5" font-weight="700" letter-spacing="0.16em">ATELIER &amp; FORUM FPV</text>
+</svg>
