@@ -6,13 +6,12 @@ interface FixMyDroneLogoProps {
 }
 
 /**
- * Logo architectural FixMyDrone :
- * Frame FPV True-X sculptée avec Stack hexagonale centrale,
- * fusionnée en anamorphose avec une clé Allen biseautée en L.
+ * Logo FixMyDrone haute lisibilité :
+ * Frame FPV en X avec évidements moteurs/BTR nets et clé Allen en L intégrée par découpe négative.
  */
 export function FixMyDroneLogo({
   className = 'text-black',
-  size = 34,
+  size = 38,
 }: FixMyDroneLogoProps) {
   const maskId = useId();
 
@@ -30,12 +29,20 @@ export function FixMyDroneLogo({
       <defs>
         <mask id={maskId}>
           <rect width="64" height="64" fill="white" />
-          {/* Évidements circulaires des 4 moteurs */}
-          <circle cx="13.5" cy="13.5" r="3.4" fill="black" />
-          <circle cx="50.5" cy="13.5" r="3.4" fill="black" />
-          <circle cx="13.5" cy="50.5" r="3.4" fill="black" />
-          <circle cx="50.5" cy="50.5" r="3.4" fill="black" />
-          {/* Empreinte hexagonale BTR au centre de la stack */}
+          {/* 4 évidements moteurs */}
+          <circle cx="13.5" cy="13.5" r="3.5" fill="black" />
+          <circle cx="50.5" cy="13.5" r="3.5" fill="black" />
+          <circle cx="13.5" cy="50.5" r="3.5" fill="black" />
+          <circle cx="50.5" cy="50.5" r="3.5" fill="black" />
+          {/* Séparation négative nette autour de la clé Allen */}
+          <path
+            d="M49 49L18.5 18.5L27 10"
+            stroke="black"
+            strokeWidth="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Empreinte hexagonale BTR au centre */}
           <polygon
             points="32,27.2 36.2,29.6 36.2,34.4 32,36.8 27.8,34.4 27.8,29.6"
             fill="black"
@@ -43,57 +50,34 @@ export function FixMyDroneLogo({
         </mask>
       </defs>
 
-      {/* Silhouette sculptée de la frame True-X (bras secondaires + 4 supports moteurs + plaque centrale) */}
+      {/* Frame en X complète et contrastée (sans opacité terne) */}
       <g mask={`url(#${maskId})`}>
-        {/* Bras secondaires (haut-droit <-> bas-gauche) */}
         <path
-          d="M13.5 50.5L50.5 13.5"
+          d="M13.5 13.5L50.5 50.5M13.5 50.5L50.5 13.5"
           stroke="currentColor"
-          strokeWidth="6.2"
+          strokeWidth="6.4"
           strokeLinecap="round"
-          strokeOpacity="0.22"
         />
-        {/* 4 anneaux moteurs aux coins */}
-        <circle cx="13.5" cy="13.5" r="6.8" fill="currentColor" fillOpacity="0.22" />
-        <circle cx="50.5" cy="13.5" r="6.8" fill="currentColor" fillOpacity="0.22" />
-        <circle cx="13.5" cy="50.5" r="6.8" fill="currentColor" fillOpacity="0.22" />
-        <circle cx="50.5" cy="50.5" r="6.8" fill="currentColor" fillOpacity="0.22" />
-
-        {/* Bras principal en anamorphose : Clé Allen en L (manche diagonal + coude 90° + tête courte) */}
-        <path
-          d="M50.5 50.5L18.5 18.5L26.5 10.5"
-          stroke="currentColor"
-          strokeWidth="6.6"
-          strokeLinecap="butt"
-          strokeLinejoin="miter"
-        />
-        {/* Raccord moteur haut-gauche depuis le coude */}
-        <path
-          d="M18.5 18.5L13.5 13.5"
-          stroke="currentColor"
-          strokeWidth="4.6"
-          strokeLinecap="round"
-          strokeOpacity="0.22"
-        />
-
-        {/* Plaque centrale octogonale / hexagonale de la stack FC */}
+        <circle cx="13.5" cy="13.5" r="7" fill="currentColor" />
+        <circle cx="50.5" cy="13.5" r="7" fill="currentColor" />
+        <circle cx="13.5" cy="50.5" r="7" fill="currentColor" />
+        <circle cx="50.5" cy="50.5" r="7" fill="currentColor" />
         <polygon
-          points="32,22.5 40.2,27.25 40.2,36.75 32,41.5 23.8,36.75 23.8,27.25"
+          points="32,22 40.7,27 40.7,37 32,42 23.3,37 23.3,27"
           fill="currentColor"
         />
       </g>
 
-      {/* Facette biseautée ambre anodisé sur la clé Allen (lecture 3D hexagonale immédiate) */}
+      {/* Clé Allen en L ambre anodisé, nette et lisible même en petit format */}
       <path
-        d="M46.2 49.4L19.4 22.6C17.2 20.4 17.2 16.8 19.4 14.6L27.8 6.2"
+        d="M48.5 48.5L19 19L27.5 10.5"
         stroke="#f59e0b"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeWidth="5.4"
+        strokeLinecap="butt"
+        strokeLinejoin="miter"
       />
-      {/* Embout hexagonal net de la clé Allen */}
       <polygon
-        points="27.8,4.6 29.8,6.2 28.4,8.6 25.8,8.2 25.4,5.8"
+        points="27.5,7.2 30.2,9.8 28.6,13.2 25,12.4 24.4,8.8"
         fill="#f59e0b"
       />
     </svg>

@@ -6,20 +6,19 @@
       <circle cx="49" cy="15" r="3.2" fill="black"/>
       <circle cx="15" cy="49" r="3.2" fill="black"/>
       <circle cx="49" cy="49" r="3.2" fill="black"/>
+      <path d="M48 48L19.5 19.5L27.5 11.5" stroke="black" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
       <polygon points="32,27.5 35.9,29.75 35.9,34.25 32,36.5 28.1,34.25 28.1,29.75" fill="black"/>
     </mask>
   </defs>
   <rect width="64" height="64" rx="14" fill="#09090b"/>
   <g mask="url(#m)">
-    <path d="M15 49L49 15" stroke="#ffffff" stroke-width="5.8" stroke-linecap="round" stroke-opacity="0.25"/>
-    <circle cx="15" cy="15" r="6.2" fill="#ffffff" fill-opacity="0.25"/>
-    <circle cx="49" cy="15" r="6.2" fill="#ffffff" fill-opacity="0.25"/>
-    <circle cx="15" cy="49" r="6.2" fill="#ffffff" fill-opacity="0.25"/>
-    <circle cx="49" cy="49" r="6.2" fill="#ffffff" fill-opacity="0.25"/>
-    <path d="M49 49L19.5 19.5L27 12" stroke="#ffffff" stroke-width="6.2" stroke-linejoin="miter"/>
-    <path d="M19.5 19.5L15 15" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-opacity="0.25"/>
-    <polygon points="32,23 39.8,27.5 39.8,36.5 32,41 24.2,36.5 24.2,27.5" fill="#ffffff"/>
+    <path d="M15 15L49 49M15 49L49 15" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="15" cy="15" r="6.5" fill="#ffffff"/>
+    <circle cx="49" cy="15" r="6.5" fill="#ffffff"/>
+    <circle cx="15" cy="49" r="6.5" fill="#ffffff"/>
+    <circle cx="49" cy="49" r="6.5" fill="#ffffff"/>
+    <polygon points="32,22.5 40.2,27.25 40.2,36.75 32,41.5 23.8,36.75 23.8,27.25" fill="#ffffff"/>
   </g>
-  <path d="M45 48L20.5 23.5C18.5 21.5 18.5 18.2 20.5 16.2L28.2 8.5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <polygon points="28.2,7 30,8.5 28.7,10.7 26.3,10.3 25.9,8.1" fill="#f59e0b"/>
+  <path d="M47.5 47.5L20 20L27.8 12.2" stroke="#f59e0b" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="27.8,9.2 30.3,11.6 28.8,14.8 25.4,14 24.9,10.7" fill="#f59e0b"/>
 </svg>

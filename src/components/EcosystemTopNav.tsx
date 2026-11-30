@@ -87,7 +87,7 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
             title="FixMyDrone.fr — Accueil"
           >
             <FixMyDroneLogo
-              size={32}
+              size={38}
               className="text-black group-hover:scale-105 transition-transform duration-150"
             />
             <span className="hidden md:inline font-mono text-xs font-black tracking-tight text-black">
