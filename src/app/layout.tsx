@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://fixmydrone.fr"),
   icons: {
-    icon: "/icon.svg?v=7",
+    icon: "/icon.svg?v=8",
   },
   title: "FixMyDrone.fr — Forum, Diagnostics & Catalogue Dépannage Drone FPV",
   description:
