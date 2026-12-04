@@ -1,34 +1,27 @@
 import { MetadataRoute } from 'next';
+import { DIAGNOSTIC_DEFINITIONS } from '@/data/diagnosticKnowledgeBase';
 
 export const dynamic = 'force-static';
 
+// Uniquement de vraies URL indexables : les ancres (#forum…) sont ignorées
+// par Google, et /compte/ ou /forum/post/ n'ont pas de contenu propre.
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://fixmydrone.fr';
+  const lastModified = new Date();
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}#composants`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}#catalogue`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}#forum`,
-      lastModified: new Date(),
-      changeFrequency: 'hourly',
-      priority: 0.8,
-    },
+  const pages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/`, lastModified, changeFrequency: 'daily', priority: 1 },
+    { url: `${baseUrl}/catalogue/`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/forum/`, lastModified, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/specs/`, lastModified, changeFrequency: 'weekly', priority: 0.6 },
   ];
+
+  const diagnostics: MetadataRoute.Sitemap = Object.keys(DIAGNOSTIC_DEFINITIONS).map((id) => ({
+    url: `${baseUrl}/diagnostic/${id}/`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
+
+  return [...pages, ...diagnostics];
 }
