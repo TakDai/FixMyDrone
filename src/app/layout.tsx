@@ -41,11 +41,13 @@ export const metadata: Metadata = {
     siteName: "FixMyDrone.fr",
     locale: "fr_FR",
     type: "website",
+    images: [{ url: "/figma-home.png", width: 680, height: 382, alt: "Schéma interactif d'un drone FPV sur FixMyDrone" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "FixMyDrone.fr — Entraide FPV",
     description: "Le forum de dépannage interactif pour tous les pilotes de quad FPV.",
+    images: ["/figma-home.png"],
   },
 };
 
