@@ -1,35 +1,65 @@
-'use client';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import HomeClient from './HomeClient';
+import { DIAGNOSTIC_DEFINITIONS } from '@/data/diagnosticKnowledgeBase';
 
-import React, { useState } from 'react';
-import { MonochromeDetailedCanvas } from '@/components/MonochromeDetailedCanvas';
-import { EcosystemTopNav } from '@/components/EcosystemTopNav';
-import { ComponentDetailModal } from '@/components/ComponentDetailModal';
-import { FigmaComponentData } from '@/data/figmaComponents';
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
+
+// La page d'accueil est une table de drone interactive dessinée en JS : sans
+// ce bloc, Google ne voyait ni titre ni lien vers les guides (page « vide »).
+// Le H1 et la liste des guides restent lisibles par les lecteurs d'écran.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://fixmydrone.fr/#website',
+      url: 'https://fixmydrone.fr/',
+      name: 'FixMyDrone.fr',
+      inLanguage: 'fr-FR',
+      description:
+        "Entraide et diagnostics de pannes pour drones FPV : moteurs, ESC, contrôleur de vol, VTX, radio et batteries.",
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://fixmydrone.fr/#organization',
+      name: 'FixMyDrone.fr',
+      url: 'https://fixmydrone.fr/',
+      logo: 'https://fixmydrone.fr/icon.svg',
+      sameAs: ['https://github.com/TakDai/FixMyDrone', 'https://multi-motors.fr/', 'https://seeworld.fr/'],
+      parentOrganization: { '@type': 'Organization', name: 'SEEWORLD', url: 'https://seeworld.fr/' },
+    },
+  ],
+};
 
 export default function Home() {
-  const [selectedComp, setSelectedComp] = useState<FigmaComponentData | null>(null);
-
   return (
-    <div className="h-screen w-screen bg-white text-black flex flex-col items-center justify-between overflow-hidden font-sans selection:bg-[#000000] selection:text-white">
-      {/* Barre de navigation supérieure style Multi-Motors (Logo, News/Forum, Connexion/Compte) */}
-      <header className="w-full shrink-0 z-30">
-        <EcosystemTopNav activeTab="home" />
-      </header>
-
-      {/* Table principale du drone : élément central unique et plein écran */}
-      <main className="w-full flex-1 flex flex-col items-center justify-center overflow-hidden">
-        <MonochromeDetailedCanvas
-          onSelectComponent={(comp) => setSelectedComp(comp)}
-          selectedCompId={selectedComp?.id}
-        />
-      </main>
-
-      {/* Pop-up de fiche composant au clic (sans redirection immédiate vers le forum/diagnostic) */}
-      <ComponentDetailModal
-        key={selectedComp?.id}
-        component={selectedComp}
-        onClose={() => setSelectedComp(null)}
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    </div>
+      <h1 className="sr-only">
+        FixMyDrone — dépannage et diagnostic de pannes de drone FPV
+      </h1>
+      <HomeClient />
+      <nav aria-label="Guides de diagnostic par composant" className="sr-only">
+        <p>
+          Choisissez la pièce en panne de votre quad FPV pour lancer un diagnostic guidé : symptômes,
+          causes probables et réparations.
+        </p>
+        <ul>
+          {Object.values(DIAGNOSTIC_DEFINITIONS).map((def) => (
+            <li key={def.id}>
+              <Link href={`/diagnostic/${def.id}/`}>Diagnostic {def.componentName}</Link>
+            </li>
+          ))}
+          <li><Link href="/catalogue/">Catalogue de pièces FPV</Link></li>
+          <li><Link href="/forum/">Forum d&apos;entraide FPV</Link></li>
+        </ul>
+      </nav>
+    </>
   );
 }

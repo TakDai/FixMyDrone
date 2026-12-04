@@ -1,15 +1,27 @@
 import { MetadataRoute } from 'next';
-import { DIAGNOSTIC_PAGES, SITE_URL, STATIC_PAGES } from '@/lib/seo';
+import { DIAGNOSTIC_DEFINITIONS } from '@/data/diagnosticKnowledgeBase';
 
 export const dynamic = 'force-static';
 
-// Uniquement de vraies adresses : Google ignore les ancres (#forum, #catalogue…).
+// Uniquement de vraies URL indexables : les ancres (#forum…) sont ignorées
+// par Google, et /compte/ ou /forum/post/ n'ont pas de contenu propre.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    ...STATIC_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, lastModified: now, changeFrequency: p.changeFrequency, priority: p.priority })),
-    ...Object.entries(DIAGNOSTIC_PAGES)
-      .filter(([, p]) => !p.canonical)
-      .map(([id]) => ({ url: `${SITE_URL}/diagnostic/${id}/`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 })),
+  const baseUrl = 'https://fixmydrone.fr';
+  const lastModified = new Date();
+
+  const pages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/`, lastModified, changeFrequency: 'daily', priority: 1 },
+    { url: `${baseUrl}/catalogue/`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/forum/`, lastModified, changeFrequency: 'daily', priority: 0.8 },
+    { url: `${baseUrl}/specs/`, lastModified, changeFrequency: 'weekly', priority: 0.6 },
   ];
+
+  const diagnostics: MetadataRoute.Sitemap = Object.keys(DIAGNOSTIC_DEFINITIONS).map((id) => ({
+    url: `${baseUrl}/diagnostic/${id}/`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
+
+  return [...pages, ...diagnostics];
 }
