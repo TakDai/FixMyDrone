@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.svg?v=8",
   },
-  title: "FixMyDrone.fr — Forum, Diagnostics & Catalogue Dépannage Drone FPV",
+  title: {
+    default: "FixMyDrone.fr — Forum, Diagnostics & Catalogue Dépannage Drone FPV",
+    template: "%s | FixMyDrone.fr",
+  },
   description:
     "Plateforme communautaire d'entraide pour pilotes de drones FPV en France. Diagnostics de pannes par composant (Moteurs, ESC, FC Betaflight, DJI O3, ExpressLRS) et catalogue interconnecté.",
   keywords: [
@@ -33,11 +36,13 @@ export const metadata: Metadata = {
     "multi-motors",
   ],
   authors: [{ name: "Communauté FixMyDrone.fr" }],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     title: "FixMyDrone.fr — Dépannage & Catalogue Pièces FPV",
     description:
       "Toutes les pannes, solutions et fiches pièces interconnectées pour votre quad FPV.",
-    url: "https://fixmydrone.fr",
+    url: "/",
     siteName: "FixMyDrone.fr",
     locale: "fr_FR",
     type: "website",
@@ -47,6 +52,31 @@ export const metadata: Metadata = {
     title: "FixMyDrone.fr — Entraide FPV",
     description: "Le forum de dépannage interactif pour tous les pilotes de quad FPV.",
   },
+};
+
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fixmydrone.fr/#website",
+      name: "FixMyDrone.fr",
+      alternateName: ["Fix-My-Drone", "Fix My Drone"],
+      url: "https://fixmydrone.fr/",
+      inLanguage: "fr-FR",
+      publisher: { "@id": "https://fixmydrone.fr/#org" },
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://fixmydrone.fr/#org",
+      name: "FixMyDrone.fr",
+      url: "https://fixmydrone.fr/",
+      logo: "https://fixmydrone.fr/icon.svg",
+      sameAs: ["https://github.com/TakDai/FixMyDrone", "https://multi-motors.fr/", "https://seeworld.fr/"],
+      parentOrganization: { "@type": "Organization", name: "SEEWORLD", url: "https://seeworld.fr/" },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -59,7 +89,10 @@ export default function RootLayout({
       lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-black text-zinc-100">{children}</body>
+      <body className="min-h-full flex flex-col bg-black text-zinc-100">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {children}
+      </body>
     </html>
   );
 }

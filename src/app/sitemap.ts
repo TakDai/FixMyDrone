@@ -1,34 +1,15 @@
 import { MetadataRoute } from 'next';
+import { DIAGNOSTIC_PAGES, SITE_URL, STATIC_PAGES } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
+// Uniquement de vraies adresses : Google ignore les ancres (#forum, #catalogue…).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://fixmydrone.fr';
-
+  const now = new Date();
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}#composants`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}#catalogue`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}#forum`,
-      lastModified: new Date(),
-      changeFrequency: 'hourly',
-      priority: 0.8,
-    },
+    ...STATIC_PAGES.map((p) => ({ url: `${SITE_URL}${p.path}`, lastModified: now, changeFrequency: p.changeFrequency, priority: p.priority })),
+    ...Object.entries(DIAGNOSTIC_PAGES)
+      .filter(([, p]) => !p.canonical)
+      .map(([id]) => ({ url: `${SITE_URL}/diagnostic/${id}/`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 })),
   ];
 }
