@@ -28,6 +28,8 @@ const jsonLd = {
       name: 'FixMyDrone.fr',
       url: 'https://fixmydrone.fr/',
       logo: 'https://fixmydrone.fr/icon.svg',
+      sameAs: ['https://github.com/TakDai/FixMyDrone', 'https://multi-motors.fr/', 'https://seeworld.fr/'],
+      parentOrganization: { '@type': 'Organization', name: 'SEEWORLD', url: 'https://seeworld.fr/' },
     },
   ],
 };
