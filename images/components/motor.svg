@@ -1,0 +1,157 @@
+<svg viewBox="0 0 300 300" width="300" height="300" xmlns="http://www.w3.org/2000/svg">
+  <!-- MOTEUR BRUSHLESS 2207 (VUE DU DESSUS PURE STYLE MULTI-MOTORS NOIR & BLANC SANS OMBRE) -->
+  <g id="motor-top-view">
+    <!-- Jante extérieure de la cloche moteur -->
+    <circle cx="150" cy="150" r="135" fill="#ffffff" stroke="#000000" stroke-width="4" />
+    <circle cx="150" cy="150" r="128" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="8 4" />
+    
+    <!-- 14 Pôles d'aimants permanents N52H le long de la cloche -->
+    <g transform="rotate(0 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(25.714285714285715 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(51.42857142857143 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(77.14285714285714 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(102.85714285714286 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(128.57142857142858 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(154.28571428571428 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(180 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(205.71428571428572 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(231.42857142857142 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(257.14285714285717 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(282.85714285714283 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(308.57142857142856 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+    <g transform="rotate(334.2857142857143 150 150)">
+        <rect x="144" y="24" width="12" height="10" rx="1.5" fill="#000000" stroke="#000000" stroke-width="1.2" />
+      </g>
+
+    <!-- Entrefer / espace stator-rotor -->
+    <circle cx="150" cy="150" r="114" fill="#ffffff" stroke="#000000" stroke-width="3" />
+
+    <!-- 12 Dents de stator avec bobinages de cuivre (en noir et blanc) -->
+    <g transform="rotate(0 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(30 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(60 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(90 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(120 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(150 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(180 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(210 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(240 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(270 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(300 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+    <g transform="rotate(330 150 150)">
+        <path d="M 140 40 L 160 40 L 157 74 L 143 74 Z" fill="#27272a" stroke="#000000" stroke-width="1.5" />
+        <line x1="144" y1="48" x2="156" y2="48" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="145" y1="56" x2="155" y2="56" stroke="#ffffff" stroke-width="1.5" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ffffff" stroke-width="1.5" />
+      </g>
+
+    <!-- Étoile centrale de la cloche / 4 bras usinés CNC style Multi-Motors -->
+    <path
+      d="M 150 78 
+         C 142 105, 105 142, 78 150 
+         C 105 158, 142 195, 150 222 
+         C 158 195, 195 158, 222 150 
+         C 195 142, 158 105, 150 78 Z"
+      fill="#ffffff"
+      stroke="#000000"
+      stroke-width="3.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Ajourages d'aération sur les 4 branches de la cloche -->
+    <g fill="#000000" stroke="#000000" stroke-width="1.5">
+      <ellipse cx="150" cy="104" rx="7" ry="14" />
+      <ellipse cx="196" cy="150" rx="14" ry="7" />
+      <ellipse cx="150" cy="196" rx="7" ry="14" />
+      <ellipse cx="104" cy="150" rx="14" ry="7" />
+    </g>
+
+    <!-- Moyeu central / base de l'arbre d'hélice M5 -->
+    <circle cx="150" cy="150" r="38" fill="#ffffff" stroke="#000000" stroke-width="3.5" />
+    <circle cx="150" cy="150" r="28" fill="#27272a" stroke="#000000" stroke-width="2" />
+    <circle cx="150" cy="150" r="20" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+    <circle cx="150" cy="150" r="9" fill="#000000" />
+
+  </g>
+</svg>
