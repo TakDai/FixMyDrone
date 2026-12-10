@@ -6,6 +6,13 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: ovh
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -33,11 +40,51 @@ jobs:
         run: |
           cp public/.htaccess out/.htaccess
 
-      - name: FTP Deploy to OVH
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ftp.cluster129.hosting.ovh.net
-          username: fixmydr
-          password: ${{ secrets.OVH_FTP_PASSWORD || '06ME2trPiyQOGl5lW9BdleNT7oVcb' }}
-          server-dir: /www/
-          local-dir: ./out/
+      - name: Pousser sur la branche ovh
+        # Historique conservé (pas de push forcé) : OVH met à jour son dossier par un simple « pull »
+        run: |
+          REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$REPO" ovh >/dev/null; then
+            git clone -q --depth 1 --branch ovh "$REPO" out
+          else
+            mkdir out && git -C out init -q -b ovh && git -C out remote add origin "$REPO"
+          fi
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r out/. out/
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien de nouveau à publier."; exit 0; fi
+          git commit -q -m "Mise à jour fixmydrone.fr ($(git -C .. rev-parse --short HEAD))"
+          git push -q origin ovh
+
+      - name: Déclencher le déploiement automatique OVH (Webhook)
+        env:
+          OVH_WEBHOOK_URL: ${{ secrets.OVH_WEBHOOK_URL || vars.OVH_WEBHOOK_URL }}
+        run: |
+          if [ -n "$OVH_WEBHOOK_URL" ]; then
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$OVH_WEBHOOK_URL" \
+              -H "Content-Type: application/json" -H "X-GitHub-Event: push" -d '{"ref":"refs/heads/ovh"}')
+            echo "Réponse webhook OVH : HTTP $HTTP_CODE"
+          else
+            echo "Pas d'URL de webhook configurée dans les secrets GitHub."
+          fi
+
+      - name: Envoyer sur l'hébergement OVH (FTP direct si secrets configurés)
+        env:
+          OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST || 'ftp.cluster129.hosting.ovh.net' }}
+          OVH_FTP_USER: ${{ secrets.OVH_FTP_USER || 'fixmydr' }}
+          LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+          OVH_REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR || 'www' }}
+        run: |
+          if [ -z "$OVH_FTP_HOST" ] || [ -z "$OVH_FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::notice::Pas d'identifiants FTP : publication par la branche ovh (Associer Git OVH)."
+            exit 0
+          fi
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp --env-password -u "$OVH_FTP_USER" "ftp://$OVH_FTP_HOST" -e "
+            set ftp:ssl-allow yes;
+            set net:max-retries 3;
+            mirror --reverse --verbose --parallel=4 --exclude-glob .git* out/ $OVH_REMOTE_DIR/;
+            bye"
