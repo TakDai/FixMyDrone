@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     "multi-motors",
   ],
   authors: [{ name: "Communauté FixMyDrone.fr" }],
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     title: "FixMyDrone.fr — Dépannage & Catalogue Pièces FPV",
     description:
@@ -41,13 +42,13 @@ export const metadata: Metadata = {
     siteName: "FixMyDrone.fr",
     locale: "fr_FR",
     type: "website",
-    images: [{ url: "/figma-home.png", width: 680, height: 382, alt: "Schéma interactif d'un drone FPV sur FixMyDrone" }],
+    images: [{ url: "/og-fixmydrone.png", width: 1200, height: 630, alt: "FixMyDrone.fr — dépannage et diagnostic de drones FPV" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "FixMyDrone.fr — Entraide FPV",
     description: "Le forum de dépannage interactif pour tous les pilotes de quad FPV.",
-    images: ["/figma-home.png"],
+    images: ["/og-fixmydrone.png"],
   },
 };
 
