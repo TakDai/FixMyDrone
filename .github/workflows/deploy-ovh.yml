@@ -41,17 +41,18 @@ jobs:
           cp public/.htaccess out/.htaccess
 
       - name: Pousser sur la branche ovh
-        # Historique conservé (pas de push forcé) : OVH met à jour son dossier par un simple « pull »
+        # Historique conservé (pas de push forcé) : OVH met à jour son dossier par un simple « pull ».
+        # Le site est construit dans out/ : la branche ovh est préparée dans un autre dossier.
         run: |
           REPO="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           if git ls-remote --exit-code --heads "$REPO" ovh >/dev/null; then
-            git clone -q --depth 1 --branch ovh "$REPO" out
+            git clone -q --depth 1 --branch ovh "$REPO" branche-ovh
           else
-            mkdir out && git -C out init -q -b ovh && git -C out remote add origin "$REPO"
+            mkdir branche-ovh && git -C branche-ovh init -q -b ovh && git -C branche-ovh remote add origin "$REPO"
           fi
-          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -r out/. out/
-          cd out
+          find branche-ovh -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r out/. branche-ovh/
+          cd branche-ovh
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
