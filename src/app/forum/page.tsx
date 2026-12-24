@@ -267,7 +267,7 @@ export default function ForumDashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-black flex flex-col font-sans selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-fond text-black flex flex-col font-sans selection:bg-black selection:text-white">
       {/* Barre de navigation style Multi-Motors */}
       <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
         <EcosystemTopNav activeTab="news" />
@@ -382,6 +382,7 @@ export default function ForumDashboardPage() {
                   </button>
 
                   <select
+                    aria-label="Fréquence de la panne"
                     value={selectedRarity}
                     onChange={(e) => setSelectedRarity(e.target.value)}
                     className="h-7 px-2 rounded-lg bg-zinc-50 border border-zinc-200 font-mono text-[10px] font-semibold text-zinc-700 focus:outline-none cursor-pointer"
@@ -434,11 +435,11 @@ export default function ForumDashboardPage() {
                             </span>
                           )}
                           {post.titleOriginal && (
-                            <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 opacity-70 group-hover:opacity-100 transition-opacity">
+                            <span className="font-mono text-[9px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-700">
                               {showOriginalLang ? 'EN' : 'Traduit FR'}
                             </span>
                           )}
-                          <span className="font-mono text-[10px] text-zinc-400 opacity-60 group-hover:opacity-100 transition-opacity">
+                          <span className="font-mono text-[10px] text-zinc-400">
                             Indice {rarity}/10
                           </span>
                         </div>
@@ -460,7 +461,7 @@ export default function ForumDashboardPage() {
                           <span>•</span>
                           <span>{post.createdAt}</span>
                           {post.tags && post.tags.length > 0 && (
-                            <span className="hidden md:inline font-mono text-[10px] text-zinc-400 opacity-70 group-hover:opacity-100 transition-opacity">
+                            <span className="hidden md:inline font-mono text-[10px] text-zinc-400">
                               {post.tags.slice(0, 3).map((t) => `#${t}`).join('  ')}
                             </span>
                           )}
@@ -487,7 +488,7 @@ export default function ForumDashboardPage() {
                           className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-lg font-mono text-[11px] font-semibold transition-all cursor-pointer ${
                             hasVoted
                               ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                              : 'text-zinc-500 hover:bg-zinc-100 hover:text-black opacity-60 group-hover:opacity-100'
+                              : 'text-zinc-500 hover:bg-zinc-100 hover:text-black'
                           }`}
                           title="Marquer utile (+10 XP)"
                         >

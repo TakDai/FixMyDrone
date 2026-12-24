@@ -175,7 +175,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
       title: 'Partager un Fix ou un Retour',
       subtitle: 'Vous avez résolu un souci sur cette pièce ? Ajoutez votre solution pour aider les pilotes.',
       icon: <Plus className="w-5 h-5" />,
-      accentClass: 'bg-[#cbf3d2]/30 hover:bg-[#cbf3d2]/55',
+      accentClass: 'bg-[#feded5]/30 hover:bg-[#feded5]/55',
     },
   ];
 
@@ -410,7 +410,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                         }
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="py-2.5 px-4 rounded-xl bg-[#cbf3d2] hover:bg-[#b5ebc0] border border-black text-black font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
+                        className="py-2.5 px-4 rounded-xl bg-[#feded5] hover:bg-[#ffc9b9] border border-black text-black font-bold text-xs inline-flex items-center gap-1.5 transition-colors"
                       >
                         <span>Voir sur Multi-Motors.fr</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -637,7 +637,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
 
                     <button
                       type="submit"
-                      className="w-full py-3 rounded-xl bg-[#cbf3d2] hover:bg-[#b8ebbff0] text-black font-bold border border-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-xl bg-[#feded5] hover:bg-[#ffc9b9] text-black font-bold border border-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
                     >
                       <Send className="w-4 h-4" />
                       <span>Publier sur FixMyDrone</span>

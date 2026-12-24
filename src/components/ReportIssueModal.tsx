@@ -131,7 +131,7 @@ export function ReportIssueModal({
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-black font-bold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all cursor-pointer"
+                className="w-full py-3 rounded-xl bg-peche hover:bg-rose-300 text-black font-bold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>Publier sur FixMyDrone</span>

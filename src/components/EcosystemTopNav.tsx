@@ -91,7 +91,7 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
               className="text-black group-hover:scale-105 transition-transform duration-150"
             />
             {/* Ligne de couleur de l'activité « drone » (charte Seeworld) */}
-            <span className="hidden md:inline font-mono text-xs font-black tracking-tight text-black pb-1 border-b-4 border-[#feba9f] rounded-b-[2px]">
+            <span className="hidden md:inline font-mono text-xs font-black tracking-tight text-black pb-1 border-b-4 border-[#ffb9a5] rounded-b-[2px]">
               FixMyDrone
             </span>
           </Link>
@@ -118,9 +118,7 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
             }`}
           >
             <span className="hidden sm:inline">Catalogue</span>
-            <span className={`px-1.5 py-0.5 rounded-[6px] text-[8.5px] sm:text-[9.5px] font-mono font-black tracking-normal uppercase ${
-              activeTab === 'catalogue' ? 'bg-amber-400 text-black' : 'bg-black text-white'
-            }`}>
+            <span className="px-1.5 py-0.5 rounded-[6px] text-[8.5px] sm:text-[9.5px] font-mono font-black tracking-normal uppercase bg-peche text-black">
               Matériel
             </span>
           </Link>
@@ -135,9 +133,7 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
             }`}
           >
             <span className="hidden xs:inline">Actualités</span>
-            <span className={`px-1.5 py-0.5 rounded-[6px] text-[9px] sm:text-[9.5px] font-mono font-black tracking-normal uppercase ${
-              activeTab === 'news' ? 'bg-red-500 text-white' : 'bg-red-600 text-white'
-            }`}>
+            <span className="px-1.5 py-0.5 rounded-[6px] text-[9px] sm:text-[9.5px] font-mono font-black tracking-normal uppercase bg-peche text-black">
               Forum
             </span>
           </Link>

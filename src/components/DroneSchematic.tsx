@@ -79,7 +79,7 @@ export function DroneSchematic({
           <div 
             className="absolute inset-0 opacity-15 pointer-events-none"
             style={{
-              backgroundImage: 'radial-gradient(circle at 1px 1px, #f97316 1px, transparent 0)',
+              backgroundImage: 'radial-gradient(circle at 1px 1px, #ffb9a5 1px, transparent 0)',
               backgroundSize: '24px 24px'
             }}
           />
@@ -131,17 +131,17 @@ export function DroneSchematic({
             <circle cx="410" cy="390" r="68" fill="rgba(249, 115, 22, 0.05)" stroke="rgba(249, 115, 22, 0.3)" strokeWidth="1.5" strokeDasharray="6 4" />
 
             {/* Moteurs aux 4 extrémités */}
-            <circle cx="90" cy="110" r="22" fill="#27272a" stroke="#f97316" strokeWidth="2.5" />
-            <circle cx="90" cy="110" r="6" fill="#f97316" />
+            <circle cx="90" cy="110" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
+            <circle cx="90" cy="110" r="6" fill="#ffb9a5" />
 
-            <circle cx="410" cy="110" r="22" fill="#27272a" stroke="#f97316" strokeWidth="2.5" />
-            <circle cx="410" cy="110" r="6" fill="#f97316" />
+            <circle cx="410" cy="110" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
+            <circle cx="410" cy="110" r="6" fill="#ffb9a5" />
 
-            <circle cx="90" cy="390" r="22" fill="#27272a" stroke="#f97316" strokeWidth="2.5" />
-            <circle cx="90" cy="390" r="6" fill="#f97316" />
+            <circle cx="90" cy="390" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
+            <circle cx="90" cy="390" r="6" fill="#ffb9a5" />
 
-            <circle cx="410" cy="390" r="22" fill="#27272a" stroke="#f97316" strokeWidth="2.5" />
-            <circle cx="410" cy="390" r="6" fill="#f97316" />
+            <circle cx="410" cy="390" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
+            <circle cx="410" cy="390" r="6" fill="#ffb9a5" />
 
             {/* Corps central en carbone (Bottom / Top Plate) */}
             <rect x="215" y="160" width="70" height="180" rx="14" fill="#18181b" stroke="#71717a" strokeWidth="2" />
@@ -180,7 +180,7 @@ export function DroneSchematic({
             onMouseEnter={() => setHoveredComponent(components.find((c) => c.id === 'motors') || null)}
             className={`absolute top-6 left-6 sm:top-10 sm:left-10 px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg ${
               selectedCategory === 'motors'
-                ? 'bg-amber-500 text-black border-amber-400 scale-110 shadow-amber-500/50'
+                ? 'bg-peche text-black border-amber-400 scale-110 shadow-amber-500/50'
                 : 'bg-zinc-900/90 text-amber-400 border-amber-500/40 hover:bg-amber-500/20'
             }`}
           >
@@ -236,7 +236,7 @@ export function DroneSchematic({
             onMouseEnter={() => setHoveredComponent(components.find((c) => c.id === 'esc-stack') || null)}
             className={`absolute top-1/2 -translate-y-1/2 right-4 sm:right-8 px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg ${
               selectedCategory === 'esc-stack'
-                ? 'bg-red-500 text-white border-red-400 scale-110 shadow-red-500/50'
+                ? 'bg-peche text-black border-red-400 scale-110 shadow-red-500/50'
                 : 'bg-zinc-900/90 text-red-400 border-red-500/40 hover:bg-red-500/20'
             }`}
           >

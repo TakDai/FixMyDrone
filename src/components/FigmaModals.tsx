@@ -37,7 +37,7 @@ export function FPVIntroModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
         <div className="mt-6 pt-4 border-t border-dashed border-black/40 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#cbf3d2] border border-black text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bbf0c4] transition-colors"
+            className="px-5 py-2 rounded-xl bg-[#feded5] border border-black text-black font-bold text-xs uppercase tracking-wider hover:bg-[#ffc9b9] transition-colors"
           >
             Fermer
           </button>
@@ -86,7 +86,7 @@ export function GuidesModal({ isOpen, onClose, onSelectComponent }: { isOpen: bo
                 <h4 className="font-semibold text-black text-sm">{g.title}</h4>
                 <p className="text-xs text-zinc-600 mt-0.5">{g.desc}</p>
               </div>
-              <span className="text-[11px] font-bold px-3 py-1 rounded-lg bg-[#f7eed7] border border-black shrink-0">
+              <span className="text-[11px] font-bold px-3 py-1 rounded-lg bg-[#fff3ef] border border-black shrink-0">
                 Consulter
               </span>
             </div>
@@ -118,7 +118,7 @@ export function ForumModal({ isOpen, onClose }: { isOpen: boolean; onClose: () =
           Échangez avec les pilotes et postez vos logs Blackbox pour analyse.
         </p>
 
-        <div className="p-4 rounded-2xl bg-[#cbf3d2]/20 border border-emerald-600/40 mb-4 text-xs space-y-2">
+        <div className="p-4 rounded-2xl bg-[#feded5]/20 border border-emerald-600/40 mb-4 text-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-bold text-black">[RÉSOLU] Desync Nazgul5 après changement de moteur</span>
             <span className="text-[10px] bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-mono">14 réponses</span>
@@ -238,7 +238,7 @@ export function RegisterModal({
           {/* Bouton CREER en bleu ciel pastel exact de la maquette Figma */}
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-[#d8ecf8] hover:bg-[#c2e2f5] text-black font-bold border border-black uppercase tracking-wider transition-colors cursor-pointer shadow-xs mt-2"
+            className="w-full py-3 rounded-xl bg-[#feded5] hover:bg-[#ffc9b9] text-black font-bold border border-black uppercase tracking-wider transition-colors cursor-pointer shadow-xs mt-2"
           >
             CRÉER
           </button>

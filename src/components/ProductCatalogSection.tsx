@@ -126,7 +126,7 @@ export function ProductCatalogSection({
               onClick={() => setSelectedBrand(brand)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedBrand === brand
-                  ? 'bg-orange-500 text-black'
+                  ? 'bg-peche text-black'
                   : 'bg-zinc-950 text-zinc-400 hover:text-white border border-zinc-800'
               }`}
             >
@@ -260,7 +260,7 @@ export function ProductCatalogSection({
                       />
                       <button
                         onClick={() => handleAddCustomFix(prod.id)}
-                        className="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-black font-bold rounded-lg text-xs"
+                        className="px-3 py-1.5 bg-peche hover:bg-rose-300 text-black font-bold rounded-lg text-xs"
                       >
                         Publier
                       </button>

@@ -125,26 +125,26 @@ export function MonochromeDroneCanvas({
             className="cursor-pointer transition-all duration-200"
           >
             {/* Moteur 1 : Avant Gauche (x=245, y=125) */}
-            <circle cx="245" cy="125" r="32" fill={isCurrent('motor') ? '#cbf3d2' : '#ffffff'} stroke="#000000" strokeWidth="2" />
+            <circle cx="245" cy="125" r="32" fill={isCurrent('motor') ? '#feded5' : '#ffffff'} stroke="#000000" strokeWidth="2" />
             <circle cx="245" cy="125" r="18" fill="#ffffff" stroke="#000000" strokeWidth="1.5" />
             <circle cx="245" cy="125" r="6" fill="#000000" />
             <line x1="245" y1="93" x2="245" y2="157" stroke="#000000" strokeWidth="1" strokeDasharray="2 2" />
             <line x1="213" y1="125" x2="277" y2="125" stroke="#000000" strokeWidth="1" strokeDasharray="2 2" />
 
             {/* Moteur 2 : Avant Droit (x=755, y=125) */}
-            <circle cx="755" cy="125" r="32" fill={isCurrent('motor') ? '#cbf3d2' : '#ffffff'} stroke="#000000" strokeWidth="2" />
+            <circle cx="755" cy="125" r="32" fill={isCurrent('motor') ? '#feded5' : '#ffffff'} stroke="#000000" strokeWidth="2" />
             <circle cx="755" cy="125" r="18" fill="#ffffff" stroke="#000000" strokeWidth="1.5" />
             <circle cx="755" cy="125" r="6" fill="#000000" />
             <line x1="755" y1="93" x2="755" y2="157" stroke="#000000" strokeWidth="1" strokeDasharray="2 2" />
             <line x1="723" y1="125" x2="787" y2="125" stroke="#000000" strokeWidth="1" strokeDasharray="2 2" />
 
             {/* Moteur 3 : Arrière Gauche (x=245, y=535) */}
-            <circle cx="245" cy="535" r="32" fill={isCurrent('motor') ? '#cbf3d2' : '#ffffff'} stroke="#000000" strokeWidth="2" />
+            <circle cx="245" cy="535" r="32" fill={isCurrent('motor') ? '#feded5' : '#ffffff'} stroke="#000000" strokeWidth="2" />
             <circle cx="245" cy="535" r="18" fill="#ffffff" stroke="#000000" strokeWidth="1.5" />
             <circle cx="245" cy="535" r="6" fill="#000000" />
 
             {/* Moteur 4 : Arrière Droit (x=755, y=535) */}
-            <circle cx="755" cy="535" r="32" fill={isCurrent('motor') ? '#cbf3d2' : '#ffffff'} stroke="#000000" strokeWidth="2" />
+            <circle cx="755" cy="535" r="32" fill={isCurrent('motor') ? '#feded5' : '#ffffff'} stroke="#000000" strokeWidth="2" />
             <circle cx="755" cy="535" r="18" fill="#ffffff" stroke="#000000" strokeWidth="1.5" />
             <circle cx="755" cy="535" r="6" fill="#000000" />
 
@@ -169,7 +169,7 @@ export function MonochromeDroneCanvas({
               width="50"
               height="65"
               rx="4"
-              fill={isCurrent('vtx') ? '#d8ecf8' : '#ffffff'}
+              fill={isCurrent('vtx') ? '#feded5' : '#ffffff'}
               stroke="#000000"
               strokeWidth="1.8"
             />
@@ -206,7 +206,7 @@ export function MonochromeDroneCanvas({
               width="44"
               height="44"
               rx="5"
-              fill={isCurrent('gps') ? '#d8ecf8' : '#ffffff'}
+              fill={isCurrent('gps') ? '#feded5' : '#ffffff'}
               stroke="#000000"
               strokeWidth="1.8"
             />
@@ -233,7 +233,7 @@ export function MonochromeDroneCanvas({
               width="36"
               height="55"
               rx="3"
-              fill={isCurrent('rx') ? '#d8ecf8' : '#ffffff'}
+              fill={isCurrent('rx') ? '#feded5' : '#ffffff'}
               stroke="#000000"
               strokeWidth="1.8"
             />
@@ -262,7 +262,7 @@ export function MonochromeDroneCanvas({
               width="24"
               height="45"
               rx="4"
-              fill={isCurrent('condo') ? '#f7eed7' : '#ffffff'}
+              fill={isCurrent('condo') ? '#fff3ef' : '#ffffff'}
               stroke="#000000"
               strokeWidth="1.8"
             />
@@ -292,7 +292,7 @@ export function MonochromeDroneCanvas({
               width="70"
               height="70"
               rx="6"
-              fill={isCurrent('fc') ? '#cbf3d2' : '#ffffff'}
+              fill={isCurrent('fc') ? '#feded5' : '#ffffff'}
               stroke="#000000"
               strokeWidth="2"
             />
@@ -324,7 +324,7 @@ export function MonochromeDroneCanvas({
               width="70"
               height="70"
               rx="6"
-              fill={isCurrent('esc') ? '#fdd8d8' : '#ffffff'}
+              fill={isCurrent('esc') ? '#feded5' : '#ffffff'}
               stroke="#000000"
               strokeWidth="2"
             />
@@ -360,7 +360,7 @@ export function MonochromeDroneCanvas({
               width="30"
               height="35"
               rx="4"
-              fill={isCurrent('cam') ? '#d8ecf8' : '#ffffff'}
+              fill={isCurrent('cam') ? '#feded5' : '#ffffff'}
               stroke="#000000"
               strokeWidth="1.8"
             />
@@ -387,7 +387,7 @@ export function MonochromeDroneCanvas({
               width="22"
               height="32"
               rx="3"
-              fill={isCurrent('vifly') ? '#fdd8d8' : '#ffffff'}
+              fill={isCurrent('vifly') ? '#feded5' : '#ffffff'}
               stroke="#000000"
               strokeWidth="1.5"
             />
@@ -444,7 +444,7 @@ export function MonochromeDroneCanvas({
           >
             <path
               d="M 910 40 Q 940 30 960 55 Q 945 75 925 80 Q 910 70 910 40 Z"
-              fill={isCurrent('betaflight') ? '#f7eed7' : '#ffffff'}
+              fill={isCurrent('betaflight') ? '#fff3ef' : '#ffffff'}
               stroke="#000000"
               strokeWidth="2"
             />
@@ -504,7 +504,7 @@ export function MonochromeDroneCanvas({
               width="50"
               height="95"
               rx="6"
-              fill={isCurrent('lipo') ? '#f7eed7' : '#ffffff'}
+              fill={isCurrent('lipo') ? '#fff3ef' : '#ffffff'}
               stroke="#000000"
               strokeWidth="2"
             />

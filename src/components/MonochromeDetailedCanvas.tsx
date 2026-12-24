@@ -331,9 +331,9 @@ export function MonochromeDetailedCanvas({
           onMouseEnter={isEnabled ? () => setHoveredId(comp.id) : undefined}
           onMouseLeave={isEnabled ? () => setHoveredId(null) : undefined}
           className={`${isEnabled ? 'cursor-pointer' : 'cursor-not-allowed'} transition-all duration-200`}
-          style={{ opacity: isEnabled ? 1 : 0.32 }}
+          style={{ opacity: isEnabled ? 1 : 0.45 }}
         >
-          {!isEnabled && <title>{comp.label} — Catalogue bientôt disponible</title>}
+          {!isEnabled && <title>{`${comp.label} — Catalogue bientôt disponible`}</title>}
           {/* Zone réactive cliquable invisible : aucun encadré au survol */}
           <rect
             x={comp.x - 6}
@@ -408,7 +408,7 @@ export function MonochromeDetailedCanvas({
     });
 
   return (
-    <section className="flex-1 w-full flex flex-col items-center justify-center select-none bg-white">
+    <section className="flex-1 w-full flex flex-col items-center justify-center select-none">
       
       {/* ====================================================================
           AFFICHAGE RESPONSIVE CAD HAUTE PRÉCISION :
@@ -431,7 +431,7 @@ export function MonochromeDetailedCanvas({
               transform: `scale(${scale})`,
               transformOrigin: 'top left',
             }}
-            className="absolute top-0 left-0 bg-white overflow-visible"
+            className="absolute top-0 left-0 overflow-visible"
           >
             {/* SVG 1540 × 892 unifié pour l'ensemble du système */}
             <svg
@@ -452,12 +452,12 @@ export function MonochromeDetailedCanvas({
                 width: '140px',
                 height: '750px',
               }}
-              className="flex flex-col justify-around items-center z-40 select-none opacity-35 cursor-not-allowed"
+              className="flex flex-col justify-around items-center z-40 select-none opacity-50 cursor-not-allowed"
               title="Catalogue bientôt disponible"
             >
           
           {/* STATION 1 : LUNETTES FPV */}
-          <div className="relative flex flex-col items-center pointer-events-none">
+          <div className="relative flex flex-col items-center pointer-events-none" aria-disabled="true">
             <div className="relative w-32 h-18 flex items-center justify-center">
               {GOGGLE_BRANDS.map((gb, i) => (
                 <div
@@ -475,7 +475,7 @@ export function MonochromeDetailedCanvas({
           </div>
 
           {/* STATION 2 : RADIOCOMMANDE */}
-          <div className="relative flex flex-col items-center pointer-events-none">
+          <div className="relative flex flex-col items-center pointer-events-none" aria-disabled="true">
             <div className="relative w-32 h-18 flex items-center justify-center">
               {RADIO_BRANDS.map((rb, i) => (
                 <div
@@ -493,7 +493,7 @@ export function MonochromeDetailedCanvas({
           </div>
 
           {/* STATION 3 : CONFIGURATEUR */}
-          <div className="relative flex flex-col items-center pointer-events-none">
+          <div className="relative flex flex-col items-center pointer-events-none" aria-disabled="true">
             <div className="relative w-32 h-18 flex items-center justify-center">
               {CONFIGURATOR_BRANDS.map((cb, i) => (
                 <div
@@ -516,7 +516,7 @@ export function MonochromeDetailedCanvas({
 
     </div>
   ) : (
-    <div className="relative w-full max-w-[650px] aspect-[1240/880] bg-white flex items-center justify-center overflow-visible">
+    <div className="relative w-full max-w-[650px] aspect-[1240/880] flex items-center justify-center overflow-visible">
       <svg
         viewBox="0 0 1240 880"
         className="w-full h-full select-none"
@@ -531,11 +531,11 @@ export function MonochromeDetailedCanvas({
           TOTALEMENT DÉGAGÉES DU DRONE AVEC ZERO SUPERPOSITION
          ==================================================================== */}
       <div
-        className="flex lg:hidden flex-row flex-wrap items-center justify-center gap-4 sm:gap-8 mt-2 pb-2 select-none z-40 w-full max-w-lg opacity-35 cursor-not-allowed"
+        className="flex lg:hidden flex-row flex-wrap items-center justify-center gap-4 sm:gap-8 mt-2 pb-2 select-none z-40 w-full max-w-lg opacity-50 cursor-not-allowed"
         title="Catalogue bientôt disponible"
       >
         {/* STATION 1 MOBILE : LUNETTES FPV */}
-        <div className="relative flex flex-col items-center pointer-events-none">
+        <div className="relative flex flex-col items-center pointer-events-none" aria-disabled="true">
           <div className="relative w-16 h-7 flex items-center justify-center">
             {GOGGLE_BRANDS.map((gb, i) => (
               <div
@@ -553,7 +553,7 @@ export function MonochromeDetailedCanvas({
         </div>
 
         {/* STATION 2 MOBILE : RADIOCOMMANDE */}
-        <div className="relative flex flex-col items-center pointer-events-none">
+        <div className="relative flex flex-col items-center pointer-events-none" aria-disabled="true">
           <div className="relative w-16 h-7 flex items-center justify-center">
             {RADIO_BRANDS.map((rb, i) => (
               <div
@@ -571,7 +571,7 @@ export function MonochromeDetailedCanvas({
         </div>
 
         {/* STATION 3 MOBILE : CONFIGURATEUR */}
-        <div className="relative flex flex-col items-center pointer-events-none">
+        <div className="relative flex flex-col items-center pointer-events-none" aria-disabled="true">
           <div className="relative w-16 h-7 flex items-center justify-center">
             {CONFIGURATOR_BRANDS.map((cb, i) => (
               <div

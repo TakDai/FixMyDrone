@@ -132,7 +132,7 @@ export default function PilotAccountPage() {
     : 100;
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-black flex flex-col font-sans selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-fond text-black flex flex-col font-sans selection:bg-black selection:text-white">
       {/* Barre de navigation style Multi-Motors */}
       <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
         <EcosystemTopNav activeTab="account" />
@@ -146,7 +146,7 @@ export default function PilotAccountPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-zinc-200">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="px-2 py-0.5 rounded-[6px] bg-red-600 text-white font-mono text-[10px] font-black uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-[6px] bg-peche text-black font-mono text-[10px] font-black uppercase tracking-wider">
                   SSO Écosystème
                 </span>
                 <span className="text-xs font-mono text-zinc-500 font-semibold uppercase">
@@ -278,7 +278,7 @@ export default function PilotAccountPage() {
                   <button
                     type="button"
                     onClick={() => setAuthModalOpen(true)}
-                    className="h-10 px-5 rounded-xl bg-red-600 text-white hover:bg-red-700 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="h-10 px-5 rounded-xl bg-peche text-black hover:bg-rose-300 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     Se connecter / Créer un compte
                   </button>
@@ -377,7 +377,7 @@ export default function PilotAccountPage() {
                 <div>
                   <h3 className="text-base font-mono font-black uppercase text-black flex items-center gap-2">
                     <span>Vos 7 Niveaux de Spécialités d Atelier</span>
-                    <span className="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded bg-peche text-black text-[10px] font-bold">
                       Multi-Axes
                     </span>
                   </h3>
@@ -807,7 +807,7 @@ export default function PilotAccountPage() {
                             <button
                               type="button"
                               onClick={() => handleCreditActivity('multi-motors', 'review', 45)}
-                              className="h-9 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                              className="h-9 px-4 rounded-xl bg-peche hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
                             >
                               <span>⭐</span>
                               <span>Déposer un avis Multi-Motors (+45 XP)</span>
@@ -818,7 +818,7 @@ export default function PilotAccountPage() {
                             <button
                               type="button"
                               onClick={() => setReportModalOpen(true)}
-                              className="h-9 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                              className="h-9 px-4 rounded-xl bg-peche hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
                             >
                               <span>🩺</span>
                               <span>Rédiger un rapport de panne (+150 XP)</span>
@@ -891,7 +891,7 @@ export default function PilotAccountPage() {
                                       {milestoneTitle}
                                     </span>
                                     {isCurrentMilestone && (
-                                      <span className="px-1.5 py-0.2 rounded bg-red-600 text-white font-mono text-[8px] font-black uppercase">
+                                      <span className="px-1.5 py-0.2 rounded bg-peche text-black font-mono text-[8px] font-black uppercase">
                                         Actuel
                                       </span>
                                     )}
@@ -1072,7 +1072,7 @@ export default function PilotAccountPage() {
                       onClick={() => {
                         setLevelSearchInput('1000');
                       }}
-                      className="h-8 px-2.5 rounded-lg bg-red-600 hover:bg-red-700 font-mono text-[11px] font-bold text-white transition-colors cursor-pointer whitespace-nowrap"
+                      className="h-8 px-2.5 rounded-lg bg-peche hover:bg-rose-300 font-mono text-[11px] font-bold text-black transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Niveau 1000 (Ultime)
                     </button>
@@ -1140,7 +1140,7 @@ export default function PilotAccountPage() {
                             <div
                               className={`w-11 h-11 rounded-xl flex flex-col items-center justify-center font-mono font-black ${
                                 isCurrent
-                                  ? 'bg-red-600 text-white'
+                                  ? 'bg-peche text-black'
                                   : isUnlocked
                                   ? 'bg-black text-white'
                                   : 'bg-zinc-200 text-zinc-500'
@@ -1155,7 +1155,7 @@ export default function PilotAccountPage() {
                                   {lvl.title}
                                 </span>
                                 {isCurrent && (
-                                  <span className="px-2 py-0.5 rounded-full bg-red-600 text-white font-mono text-[9px] font-black uppercase tracking-wider">
+                                  <span className="px-2 py-0.5 rounded-full bg-peche text-black font-mono text-[9px] font-black uppercase tracking-wider">
                                     Votre Niveau Actuel
                                   </span>
                                 )}
@@ -1404,7 +1404,7 @@ export default function PilotAccountPage() {
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-mono font-black uppercase ${
                               unlocked
-                                ? 'bg-red-600 text-white'
+                                ? 'bg-peche text-black'
                                 : 'bg-zinc-200 text-zinc-600'
                             }`}
                           >
@@ -1573,7 +1573,7 @@ export default function PilotAccountPage() {
           <div className="space-y-6">
             <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded bg-red-600 text-white font-mono text-[10px] font-black uppercase">
+                <span className="px-2 py-0.5 rounded bg-peche text-black font-mono text-[10px] font-black uppercase">
                   Single Sign-On (SSO)
                 </span>
                 <span className="text-xs font-mono text-zinc-500 font-bold uppercase">

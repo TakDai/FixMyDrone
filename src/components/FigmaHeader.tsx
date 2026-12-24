@@ -88,7 +88,7 @@ export function FigmaHeader({
           {currentUser ? (
             /* État Connecté (comme dans la frame Connexion du Figma : Dousile + Avatar renard + Déconnexion) */
             <div className="flex items-center gap-3 pl-2 sm:pl-4 border-l border-dashed border-zinc-300">
-              <div className="w-10 h-10 rounded-full bg-[#cbf3d2] border border-black flex items-center justify-center overflow-hidden">
+              <div className="w-10 h-10 rounded-full bg-[#feded5] border border-black flex items-center justify-center overflow-hidden">
                 <span className="text-lg">🦊</span>
               </div>
               <div className="flex flex-col">
@@ -99,7 +99,7 @@ export function FigmaHeader({
               </div>
               <button
                 onClick={onLogout}
-                className="px-3 py-1.5 rounded-lg bg-[#fdd8d8] hover:bg-[#fbc0c0] text-black border border-black text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-[#feded5] hover:bg-[#ffc9b9] text-black border border-black text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 DÉCONNEXION
               </button>
@@ -152,14 +152,14 @@ export function FigmaHeader({
               <div className="flex flex-col space-y-1 ml-1">
                 <button
                   type="submit"
-                  className="px-3 py-1 rounded-lg bg-[#cbf3d2] hover:bg-[#b5eabf] text-black border border-black text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
+                  className="px-3 py-1 rounded-lg bg-[#feded5] hover:bg-[#ffc9b9] text-black border border-black text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
                 >
                   CONNEXION
                 </button>
                 <button
                   type="button"
                   onClick={onOpenRegisterModal}
-                  className="px-3 py-1 rounded-lg bg-[#f7eed7] hover:bg-[#faedd8] text-black border border-black text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
+                  className="px-3 py-1 rounded-lg bg-[#fff3ef] hover:bg-[#feded5] text-black border border-black text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
                 >
                   S&apos;INSCRIRE
                 </button>

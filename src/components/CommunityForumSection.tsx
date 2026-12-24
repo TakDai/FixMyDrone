@@ -53,7 +53,7 @@ export function CommunityForumSection({
             <button
               onClick={() => setFilter('all')}
               className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
-                filter === 'all' ? 'bg-orange-500 text-black' : 'text-zinc-400 hover:text-white'
+                filter === 'all' ? 'bg-peche text-black' : 'text-zinc-400 hover:text-white'
               }`}
             >
               Tous
@@ -71,7 +71,7 @@ export function CommunityForumSection({
 
           <button
             onClick={onOpenNewThread}
-            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-orange-500 hover:bg-orange-600 text-black shadow-lg shadow-orange-500/20 transition-all"
+            className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-peche hover:bg-rose-300 text-black shadow-lg shadow-orange-500/20 transition-all"
           >
             <PlusCircle className="w-4 h-4" />
             <span>Nouveau sujet</span>

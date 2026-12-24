@@ -187,7 +187,7 @@ export default function CataloguePage() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-black flex flex-col font-sans selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-fond text-black flex flex-col font-sans selection:bg-black selection:text-white">
       {/* Header Sticky Navigation */}
       <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
         <EcosystemTopNav activeTab="catalogue" />
@@ -249,6 +249,7 @@ export default function CataloguePage() {
             {/* Sélecteur de Marque */}
             <div className="sm:w-56">
               <select
+                aria-label="Marque"
                 value={selectedBrand}
                 onChange={(e) => setSelectedBrand(e.target.value)}
                 className="w-full px-3 py-2.5 bg-zinc-50 border-2 border-zinc-200 rounded-xl font-mono text-xs text-black focus:outline-none focus:border-black transition-colors cursor-pointer"
@@ -265,6 +266,7 @@ export default function CataloguePage() {
             {/* Sélecteur de Statut */}
             <div className="sm:w-52">
               <select
+                aria-label="Fiabilité"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
                 className="w-full px-3 py-2.5 bg-zinc-50 border-2 border-zinc-200 rounded-xl font-mono text-xs text-black focus:outline-none focus:border-black transition-colors cursor-pointer"
@@ -441,13 +443,13 @@ export default function CataloguePage() {
         {/* Bannière d'interconnexion Écosystème */}
         <div className="p-6 sm:p-8 rounded-2xl border-2 border-black bg-zinc-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-red-600 text-white font-mono text-[10px] font-black uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-peche text-black font-mono text-[10px] font-black uppercase tracking-wider">
               Réseau FPV Interconnecté
             </div>
             <h3 className="text-xl font-mono font-black uppercase tracking-tight text-white">
               Une pièce n est pas répertoriée dans le catalogue ?
             </h3>
-            <p className="text-xs text-zinc-400 max-w-xl">
+            <p className="text-xs text-zinc-300 max-w-xl">
               Soumettez votre référence ou votre rapport d atelier pour la faire indexer par l IA, enrichir la base commune et débloquer des points d expérience (XP) immédiats.
             </p>
           </div>

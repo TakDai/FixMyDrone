@@ -390,7 +390,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-black font-sans selection:bg-black selection:text-white flex flex-col">
+    <div className="min-h-screen w-full bg-fond text-black font-sans selection:bg-black selection:text-white flex flex-col">
       {/* 1. HEADER CAD & BREADCRUMB */}
       <header className="w-full border-b border-black/10 bg-white sticky top-0 z-30 backdrop-blur-md bg-white/95">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -400,7 +400,8 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
               className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all duration-150"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Drone Interactif</span>
+              <span className="hidden sm:inline">Drone Interactif</span>
+              <span className="sm:hidden">Drone</span>
             </Link>
 
             <div className="hidden sm:flex items-center gap-2 text-xs text-neutral-500 font-medium">
@@ -418,7 +419,8 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
               className="flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full border-2 border-black bg-black text-white hover:bg-neutral-800 transition-all shadow-xs"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Assistant Diagnostic</span>
+              <span className="hidden sm:inline">Assistant Diagnostic</span>
+              <span className="sm:hidden">Assistant</span>
             </button>
 
             {/* Widget Compte Pilote, Niveaux & Récompenses */}
@@ -674,7 +676,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
           <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
             {forumTab !== 'guides' && (
-              <div className="flex items-center gap-1.5 text-xs bg-neutral-100 p-1 rounded-xl">
+              <div className="flex items-center gap-1.5 text-xs bg-neutral-100 p-1 rounded-xl max-w-full overflow-x-auto">
                 <span className="text-neutral-500 font-bold px-2 text-[11px]">Rareté :</span>
                 {[
                   { id: 'all', label: 'Toutes' },
@@ -1621,7 +1623,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           onClick={() => handleVoteResolution('partial')}
                           className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                             resolutionVote === 'partial'
-                              ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
+                              ? 'bg-peche text-black border-black shadow-xs'
                               : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                           }`}
                         >
@@ -1632,7 +1634,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           onClick={() => handleVoteResolution('unresolved')}
                           className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                             resolutionVote === 'unresolved'
-                              ? 'bg-red-600 text-white border-red-600 shadow-xs'
+                              ? 'bg-peche text-black border-black shadow-xs'
                               : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                           }`}
                         >

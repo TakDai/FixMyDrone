@@ -49,10 +49,10 @@ const META_KEY_PREFIX = 'fixmydrone_post_meta_v2_';
 
 const AVATAR_COLORS = [
   'bg-emerald-600 text-white',
-  'bg-sky-600 text-white',
-  'bg-amber-600 text-white',
-  'bg-violet-600 text-white',
-  'bg-rose-600 text-white',
+  'bg-peche text-black',
+  'bg-peche text-black',
+  'bg-peche text-black',
+  'bg-peche text-black',
   'bg-zinc-900 text-white',
 ];
 
@@ -726,7 +726,7 @@ function ForumPostDetailContent() {
                   >
                     <span className="truncate">{stage.label}</span>
                     {isBlocked && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500 text-white shrink-0">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-peche text-black shrink-0">
                         SUSPECT
                       </span>
                     )}
@@ -1361,7 +1361,7 @@ function ForumPostDetailContent() {
 
 export default function ForumPostDetailPage() {
   return (
-    <div className="min-h-screen bg-zinc-50 text-black flex flex-col font-sans">
+    <div className="min-h-screen bg-fond text-black flex flex-col font-sans">
       <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
         <EcosystemTopNav activeTab="news" />
       </header>

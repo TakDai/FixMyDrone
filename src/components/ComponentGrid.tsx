@@ -93,7 +93,7 @@ export function ComponentGrid({
             onClick={() => onSelectCategory(null)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               selectedCategory === null
-                ? 'bg-orange-500 text-black shadow-md shadow-orange-500/20'
+                ? 'bg-peche text-black shadow-md shadow-orange-500/20'
                 : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
             }`}
           >
@@ -105,7 +105,7 @@ export function ComponentGrid({
               onClick={() => onSelectCategory(comp.id === selectedCategory ? null : comp.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
                 selectedCategory === comp.id
-                  ? 'bg-orange-500 text-black font-bold shadow-md shadow-orange-500/20'
+                  ? 'bg-peche text-black font-bold shadow-md shadow-orange-500/20'
                   : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800'
               }`}
             >

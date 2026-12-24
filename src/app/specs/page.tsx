@@ -225,7 +225,7 @@ function SpecsPageContent() {
                 {component.name}
               </span>
               {activeBrand && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#cbf3d2] border border-black/20 text-black font-mono text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#feded5] border border-black/20 text-black font-mono text-[10px] font-bold uppercase">
                   {activeBrand}
                 </span>
               )}
@@ -358,7 +358,7 @@ function SpecsPageContent() {
               href={manufacturerInfo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 rounded-2xl bg-[#cbf3d2] hover:bg-[#b5ebc0] border border-black text-black font-bold text-xs flex items-center justify-between gap-2 transition-colors"
+              className="w-full py-3.5 px-4 rounded-2xl bg-[#feded5] hover:bg-[#ffc9b9] border border-black text-black font-bold text-xs flex items-center justify-between gap-2 transition-colors"
             >
               <span>Site constructeur ({manufacturerInfo.label})</span>
               <ExternalLink className="w-4 h-4 shrink-0" />
@@ -389,7 +389,7 @@ function SpecsPageContent() {
 
 export default function SpecsPage() {
   return (
-    <div className="min-h-screen bg-zinc-50 text-black flex flex-col font-sans">
+    <div className="min-h-screen bg-fond text-black flex flex-col font-sans">
       <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
         <EcosystemTopNav activeTab="catalogue" />
       </header>
