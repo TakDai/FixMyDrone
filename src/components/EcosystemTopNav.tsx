@@ -90,7 +90,8 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
               size={38}
               className="text-black group-hover:scale-105 transition-transform duration-150"
             />
-            <span className="hidden md:inline font-mono text-xs font-black tracking-tight text-black">
+            {/* Ligne de couleur de l'activité « drone » (charte Seeworld) */}
+            <span className="hidden md:inline font-mono text-xs font-black tracking-tight text-black pb-1 border-b-4 border-[#feba9f] rounded-b-[2px]">
               FixMyDrone
             </span>
           </Link>
