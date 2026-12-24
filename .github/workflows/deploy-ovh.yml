@@ -34,7 +34,7 @@ jobs:
         run: node scripts/sync_multimotors.mjs || true
 
       - name: Build Next.js Static Export
-        run: npm run build
+        run: DATE_VERSION=$(git log -1 --format=%cI) npm run build
 
       - name: Copy .htaccess to out
         run: |

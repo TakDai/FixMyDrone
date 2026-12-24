@@ -7,7 +7,8 @@ export const dynamic = 'force-static';
 // par Google, et /compte/ ou /forum/post/ n'ont pas de contenu propre.
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://fixmydrone.fr';
-  const lastModified = new Date();
+  // Date du dernier changement publié (fournie par la mise en ligne), et non l'heure de construction.
+  const lastModified = new Date(process.env.DATE_VERSION ?? Date.now());
 
   const pages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified, changeFrequency: 'daily', priority: 1 },
