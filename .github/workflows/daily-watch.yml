@@ -7,16 +7,17 @@ on:
 
 permissions:
   contents: write
+  actions: write # pour lancer la mise en ligne
 
 jobs:
   veille-scan-translate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '20'
 
@@ -37,6 +38,8 @@ jobs:
         run: node scripts/prune_useless_posts.mjs
 
       - name: Commit & Push Updated Veille Data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "FixMyDrone Veille Bot"
           git config user.email "bot@fixmydrone.fr"
@@ -44,6 +47,8 @@ jobs:
             git add public/data/scanned-forum-posts.json
             git commit -m "chore(veille): update filtered and translated FPV posts"
             git push
+            # Un push fait par GitHub Actions ne lance pas les autres automatisations : on lance la mise en ligne nous-mêmes.
+            gh workflow run "deploy-ovh.yml"
           else
             echo "No new veille posts to commit."
           fi

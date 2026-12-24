@@ -53,8 +53,10 @@ Pour que Windows redirige `fixmydrone.fr` sur votre machine de test :
 
 ---
 
-## 🌐 Déploiement en Production sur Internet
+## 🌐 Mise en ligne
 
-Pour rattacher votre vrai nom de domaine `fixmydrone.fr` chez votre registrar (OVH, Gandi, Cloudflare...) :
-- **Enregistrement A** : `@` ➔ `76.76.21.21` (ou l'IP de votre serveur VPS)
-- **Enregistrement CNAME** : `www` ➔ `cname.vercel-dns.com` (ou votre hôte)
+Chaque push sur `main` construit le site et le pousse sur la branche `ovh` (`.github/workflows/deploy-ovh.yml`). L'hébergement OVH « Seeworld » est associé à cette branche, dossier `fixmydrone` : il n'y a plus de mot de passe FTP.
+
+- OVH est prévenu par le webhook du dépôt (Settings > Webhooks). Son adresse se trouve dans OVH : Multisite > fixmydrone.fr > Modifier Git.
+- La mise en ligne se termine par une vérification : si le site montre encore l'ancienne version, elle échoue et dit quoi faire.
+- La veille quotidienne lance elle-même la mise en ligne quand elle trouve du nouveau.

@@ -1,4 +1,4 @@
-name: Deploy to OVH Hosting
+name: Mise en ligne sur OVH (fixmydrone.fr)
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ovh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
@@ -19,10 +19,10 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: 'npm'
@@ -60,32 +60,17 @@ jobs:
           git commit -q -m "Mise à jour fixmydrone.fr ($(git -C .. rev-parse --short HEAD))"
           git push -q origin ovh
 
-      - name: Déclencher le déploiement automatique OVH (Webhook)
-        env:
-          OVH_WEBHOOK_URL: ${{ secrets.OVH_WEBHOOK_URL || vars.OVH_WEBHOOK_URL }}
+      # OVH reçoit chaque push de la branche ovh par le webhook du dépôt et met le site à jour.
+      # On compare la page en ligne avec celle qui vient d'être construite : un site resté ancien se voit ici.
+      - name: Vérifier que le site en ligne est à jour
         run: |
-          if [ -n "$OVH_WEBHOOK_URL" ]; then
-            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$OVH_WEBHOOK_URL" \
-              -H "Content-Type: application/json" -H "X-GitHub-Event: push" -d '{"ref":"refs/heads/ovh"}')
-            echo "Réponse webhook OVH : HTTP $HTTP_CODE"
-          else
-            echo "Pas d'URL de webhook configurée dans les secrets GitHub."
-          fi
-
-      - name: Envoyer sur l'hébergement OVH (FTP direct si secrets configurés)
-        env:
-          OVH_FTP_HOST: ${{ secrets.OVH_FTP_HOST || 'ftp.cluster129.hosting.ovh.net' }}
-          OVH_FTP_USER: ${{ secrets.OVH_FTP_USER || 'fixmydr' }}
-          LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
-          OVH_REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR || 'www' }}
-        run: |
-          if [ -z "$OVH_FTP_HOST" ] || [ -z "$OVH_FTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
-            echo "::notice::Pas d'identifiants FTP : publication par la branche ovh (Associer Git OVH)."
-            exit 0
-          fi
-          sudo apt-get install -y -qq lftp >/dev/null
-          lftp --env-password -u "$OVH_FTP_USER" "ftp://$OVH_FTP_HOST" -e "
-            set ftp:ssl-allow yes;
-            set net:max-retries 3;
-            mirror --reverse --verbose --parallel=4 --exclude-glob .git* out/ $OVH_REMOTE_DIR/;
-            bye"
+          attendu=$(sha256sum < out/index.html)
+          for essai in $(seq 30); do
+            if [ "$(curl -fsSL -m 15 "https://fixmydrone.fr/?v=$GITHUB_RUN_ID$essai" | sha256sum)" = "$attendu" ]; then
+              echo "fixmydrone.fr est à jour."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::fixmydrone.fr montre encore une ancienne version. Dans OVH : hébergement Seeworld > Multisite > fixmydrone.fr > Déployer Git, puis vérifie le webhook du dépôt GitHub."
+          exit 1
