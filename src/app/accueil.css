@@ -1,0 +1,83 @@
+/* Accueil : base commune aux sites Seeworld (en-tête, bouton, titres). Chaque site ajoute sa propre page. */
+.ac{--marge:clamp(20px,3.4vw,56px);--titre:clamp(44px,5.8vw,88px);min-height:100vh;min-height:100svh;background:var(--ac-fond);color:var(--ac-texte);font:400 clamp(18px,1.35vw,20px)/1.5 "Glacial Indifference","Century Gothic",sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ac *,.ac *::before,.ac *::after{box-sizing:border-box}
+:where(.ac) :where(h1,h2,h3,p,ul,ol,figure,dl,dd){margin:0;padding:0}
+:where(.ac) :where(ul,ol){list-style:none}
+:where(.ac) :is(h1,h2){font-weight:700;letter-spacing:-.018em;line-height:1.08;text-transform:none;text-wrap:balance;color:inherit}
+:where(.ac) h1{font-size:var(--titre)}
+:where(.ac) h2{font-size:clamp(34px,3.9vw,60px)}
+:where(.ac) p{letter-spacing:inherit;line-height:inherit;text-wrap:pretty}
+:where(.ac) a{color:inherit}
+.ac :focus-visible{outline:3px solid var(--ac-texte);outline-offset:3px}
+.ac-haut{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:88px;padding:0 var(--marge)}
+.ac-marque{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:22px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ac-marque img,.ac-marque svg{display:block;width:auto;height:34px}
+.ac-haut nav{display:flex;align-items:center;gap:8px 28px}
+.ac-lien{display:inline-flex;align-items:center;min-height:44px;font-size:17px;text-decoration:none}
+.ac-lien:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.ac-bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--ac-texte);color:var(--ac-fond);font:700 17px/1.2 "Glacial Indifference","Century Gothic",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s}
+a.ac-bouton{color:var(--ac-fond)}
+.ac-bouton:hover,a.ac-bouton:hover{background:var(--ac-touche);color:#000}
+.ac-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 28px;padding:28px var(--marge);border-top:1px solid var(--ac-filet);font-size:16px}
+.ac-pied div{display:flex;flex-wrap:wrap;gap:0 24px}
+.ac-pied a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.ac-pied a:hover{text-decoration:underline;text-underline-offset:5px}
+.ac-sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){.ac-haut{min-height:72px;gap:12px}.ac-marque{font-size:19px;gap:10px}.ac-marque img,.ac-marque svg{height:30px}.ac-haut nav{gap:4px 16px}.ac-haut nav .ac-lien.masque{display:none}.ac-haut .ac-bouton{min-height:44px;padding:0 18px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.ac *,.ac *::before,.ac *::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* fixmydrone.fr */
+@font-face{font-family:"Glacial Indifference";font-weight:400;font-display:swap;src:url("/fonts/glacial-indifference-400.woff2") format("woff2")}
+@font-face{font-family:"Glacial Indifference";font-weight:700;font-display:swap;src:url("/fonts/glacial-indifference-700.woff2") format("woff2")}
+.fd{--ac-fond:#fff3ef;--ac-texte:#000;--ac-touche:#ffb9a5;--ac-filet:#000;--bloc:#feded5}
+.fd-scene{padding-top:clamp(12px,3vh,36px)}
+.fd h1{padding:0 var(--marge);font-size:clamp(44px,min(5.6vw,10vh),88px)}
+.fd-diag{position:relative;display:grid;grid-template-columns:minmax(320px,35.5%) minmax(0,1fr);gap:0 clamp(56px,8.6vw,138px);align-items:start;margin-top:clamp(24px,5vh,56px)}
+.fd-signes{display:grid;border-top:1px solid var(--ac-filet)}
+.fd-signes button{min-height:clamp(54px,7.4vh,68px);padding:8px 20px 8px var(--marge);border:0;border-bottom:1px solid var(--ac-filet);border-radius:0;background:none;color:inherit;font:400 clamp(20px,1.75vw,26px)/1.15 "Glacial Indifference",sans-serif;text-align:left;cursor:pointer}
+.fd-signes button:hover{background:var(--bloc)}
+.fd-signes button[aria-pressed="true"]{background:var(--ac-touche);font-weight:700}
+.fd-signes button:focus-visible{outline-offset:-3px}
+.fd-fil{position:absolute;inset:0;pointer-events:none}
+.fd-suite{display:grid;grid-template-columns:clamp(210px,21vw,320px) minmax(0,1fr);gap:0 clamp(56px,7.6vw,122px);align-items:start;padding-right:var(--marge)}
+.fd-piece figcaption{min-height:42px;font-size:clamp(20px,1.75vw,26px);font-weight:700;line-height:1.2}
+.fd-piece>div{display:grid;place-items:center;aspect-ratio:1;border:3px solid var(--ac-texte);background:#fff}
+.fd-piece img{width:74%;height:74%;object-fit:contain}
+.fd-soin h2{font-size:clamp(25px,2.25vw,34px);line-height:1.16;letter-spacing:-.01em}
+.fd-soin ol{margin-top:20px;border-top:1px solid var(--ac-filet);counter-reset:g}
+.fd-soin li{display:grid;grid-template-columns:28px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--ac-filet);font-size:clamp(18px,1.4vw,21px);line-height:1.38;counter-increment:g}
+.fd-soin li::before{content:counter(g);font-weight:700}
+.fd-outils{margin-top:16px;font-size:18px}
+.fd-attention{margin-top:14px;padding:12px 16px;background:var(--ac-touche);font-size:18px;font-weight:700;line-height:1.35}
+.fd-soin .ac-bouton{margin-top:22px}
+.fd-bloc{padding:clamp(72px,9vw,136px) var(--marge) 0}
+.fd-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}
+.fd-suivre{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.fd-pieces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border:solid var(--ac-filet);border-width:1px 0 0 1px}
+.fd-pieces a{display:grid;gap:14px;height:100%;padding:22px 18px 18px;border:solid var(--ac-filet);border-width:0 1px 1px 0;text-decoration:none}
+.fd-pieces a:hover{background:var(--ac-touche)}
+.fd-pieces a:focus-visible{outline-offset:-3px}
+.fd-pieces span{position:relative;height:clamp(96px,9vw,138px)}
+.fd-pieces img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
+.fd-pieces b{font-size:clamp(18px,1.4vw,21px);line-height:1.2}
+.fd-portes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px);padding-bottom:clamp(80px,9vw,136px)}
+.fd-portes a{display:block;padding-top:24px;border-top:3px solid var(--ac-texte);text-decoration:none}
+.fd-portes p{margin:16px 0 18px;max-width:460px;font-size:clamp(19px,1.55vw,23px)}
+.fd-portes a:hover .fd-suivre{background:var(--ac-touche)}
+@media (max-width:1100px){
+.fd-diag{grid-template-columns:minmax(0,1fr);gap:0}
+.fd-signes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fd-signes button{padding-left:var(--marge)}
+.fd-suite{position:relative;margin-top:0;padding:36px var(--marge) 0;grid-template-columns:clamp(180px,30vw,280px) minmax(0,1fr);gap:0 40px}
+.fd-suite::before{content:"";position:absolute;left:calc(var(--marge) + 24px);top:0;height:32px;border-left:3px solid var(--ac-texte)}
+.fd-pieces{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:700px){
+.fd-signes button{min-height:58px;padding:8px 12px 8px var(--marge);font-size:18px}
+.fd-signes button:nth-child(even){padding-left:12px;border-left:1px solid var(--ac-filet)}
+.fd-suite{grid-template-columns:minmax(0,1fr);gap:26px}
+.fd-piece{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:end;gap:18px}
+.fd-piece figcaption{order:2;min-height:0;font-size:24px}
+.fd-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fd-portes{grid-template-columns:minmax(0,1fr)}
+}

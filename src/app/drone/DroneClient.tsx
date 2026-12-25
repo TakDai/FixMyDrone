@@ -6,14 +6,14 @@ import { EcosystemTopNav } from '@/components/EcosystemTopNav';
 import { ComponentDetailModal } from '@/components/ComponentDetailModal';
 import { FigmaComponentData } from '@/data/figmaComponents';
 
-export default function HomeClient() {
+export default function DroneClient() {
   const [selectedComp, setSelectedComp] = useState<FigmaComponentData | null>(null);
 
   return (
     <div className="h-screen w-screen bg-fond text-black flex flex-col items-center justify-between overflow-hidden font-sans selection:bg-[#000000] selection:text-white">
       {/* Barre de navigation supérieure style Multi-Motors (Logo, News/Forum, Connexion/Compte) */}
       <header className="w-full shrink-0 z-30">
-        <EcosystemTopNav activeTab="home" />
+        <EcosystemTopNav activeTab="diagnostic" />
       </header>
 
       {/* Table principale du drone : élément central unique et plein écran */}
