@@ -241,21 +241,23 @@ export function MonochromeDetailedCanvas({
 
   // Changement en fondu automatique sans survol (décalé pour un rendu fluide et vivant)
   useEffect(() => {
+    // Le bouton pause des décors (public/saisons.js) arrête aussi ce défilement.
+    const enPause = () => document.documentElement.hasAttribute('data-arret');
     const goggleTimer = setInterval(() => {
-      setGoggleIdx((prev) => (hoveredStation === 'goggle' ? prev : (prev + 1) % GOGGLE_BRANDS.length));
+      setGoggleIdx((prev) => (hoveredStation === 'goggle' || enPause() ? prev : (prev + 1) % GOGGLE_BRANDS.length));
     }, 2800);
 
     let radioTimer: NodeJS.Timeout;
     const radioTimeout = setTimeout(() => {
       radioTimer = setInterval(() => {
-        setRadioIdx((prev) => (hoveredStation === 'radio' ? prev : (prev + 1) % RADIO_BRANDS.length));
+        setRadioIdx((prev) => (hoveredStation === 'radio' || enPause() ? prev : (prev + 1) % RADIO_BRANDS.length));
       }, 2800);
     }, 900);
 
     let configTimer: NodeJS.Timeout;
     const configTimeout = setTimeout(() => {
       configTimer = setInterval(() => {
-        setConfigIdx((prev) => (hoveredStation === 'config' ? prev : (prev + 1) % CONFIGURATOR_BRANDS.length));
+        setConfigIdx((prev) => (hoveredStation === 'config' || enPause() ? prev : (prev + 1) % CONFIGURATOR_BRANDS.length));
       }, 2800);
     }, 1800);
 

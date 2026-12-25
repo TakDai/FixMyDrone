@@ -45,4 +45,7 @@
 .s-neige svg{width:auto!important;height:22px!important}
 .s-neige path{fill:#fff!important;stroke:#b9c6d8;stroke-width:1.5}
 .s-sombre .s-neige path{stroke:none}
-@media (prefers-reduced-motion:reduce){.s-i,.s-orn{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html:not([data-anime]) :is(.s-i,.s-orn){animation:none!important}}
+[data-arret] :is(.s-i,.s-orn){animation-play-state:paused!important}
+.s-pause{position:absolute;z-index:4;right:clamp(6px,2vw,28px);bottom:10px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.s-pause:focus-visible{outline:3px solid currentColor;outline-offset:2px}

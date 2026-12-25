@@ -34,11 +34,11 @@ const jsonLd = {
   ],
 };
 
-const DECOR = `window.SAISONS = { scene: 'main', attente: 400, deco: 9,
+const DECOR = `window.SAISONS = { scene: 'main', attente: 400, deco: 6, pause: true,
   accroche: ['#comp-fc g > rect', '#comp-esc g > rect', '#comp-gps g > rect', '#comp-vtx g > rect', '#comp-antenna-vtx g > rect', '#comp-frame g > rect'],
   chapeau: [['#comp-motor image', 0.62, 0.1, 0.62, 14], ['#comp-cam image', 0.5, 0.08, 0.95, 6], ['#comp-lipo image', 0.6, 0.36, 0.8, 8]],
   // les creux entre les pièces, en % de la scène
-  zones: innerWidth < 900 ? [[4, 3, 90, 9], [6, 74, 88, 90]] : [[74, 4, 80, 26], [12, 36, 17, 44], [76, 32, 84, 58], [12, 3, 18, 9], [66, 62, 71, 84], [80, 60, 86, 90]] };`;
+  zones: innerWidth < 900 ? [[4, 3, 90, 9], [6, 74, 88, 90]] : innerWidth / innerHeight > 1.85 ? [[3, 8, 10, 26], [88, 14, 95, 34], [4, 40, 11, 56], [69, 40, 73, 66], [3, 76, 9, 88], [88, 62, 95, 84]] : [[74, 4, 80, 26], [12, 36, 17, 44], [76, 32, 84, 58], [12, 3, 18, 9], [66, 62, 71, 84], [80, 60, 86, 90]] };`;
 
 export default function Home() {
   return (

@@ -7,7 +7,10 @@
    accroche : éléments où pendent boules, étoiles, araignées
    chapeau  : [sélecteur, x, y, taille, angle] en part de l'élément ; le chapeau change avec la fête
    neige    : éléments qui portent une couche de neige sur le dessus (Noël, hiver)
+   pause    : ajoute un bouton pause dans un coin de la scène ; les décors (et les vidéos de la scène) bougent alors d'office,
+              même si l'appareil demande moins d'animations, et l'arrêt choisi sur ces appareils est retenu
    deco     : nombre de dessins sur les bords (0 : aucun)
+   densite  : quantité de neige (1 : comme sur lestourangeaux.fr)
    Aperçu : ?apercu=halloween dans l'adresse. */
 (function () {
   'use strict';
@@ -182,7 +185,7 @@
 
   const cle = () => root.dataset.fete || root.dataset.saison;
   const rand = (a, b) => a + Math.random() * (b - a);
-  const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches && !root.hasAttribute('data-anime'); // data-anime : posé par la page, voir accueil.js
   let conf = {}, stop = null;
 
   // Fond clair ou sombre : lu sur la scène, sauf si le site le dit lui-même.
@@ -242,7 +245,7 @@
     // Neige et lucioles : un stock de particules qui se renouvelle
     const pool = [];
     if (cfg.kind === 'snow') {
-      const n = Math.round((W * H) / 9000 * (cfg.density || 1));
+      const n = Math.round((W * H) / 9000 * (cfg.density || 1) * (conf.densite || 1));
       for (let i = 0; i < n; i++) pool.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, s: 0.25 + Math.random() * 0.6, w: Math.random() * 6.28 });
     }
     if (cfg.kind === 'fireflies') {
@@ -251,7 +254,7 @@
 
     function frame(now) {
       raf = requestAnimationFrame(frame);
-      if (!visible || document.hidden) { last = now; return; }
+      if (!visible || document.hidden || root.hasAttribute('data-arret')) { last = now; return; } // data-arret : posé par le bouton pause
       const dt = Math.min(48, now - last) / 16.7; last = now;
       ctx.clearRect(0, 0, W, H);
 
@@ -363,7 +366,7 @@
       });
     }));
     if (CHAPEAUX[key]) (conf.chapeau || []).forEach(([sel, x = 0.5, y = 0.12, t = 0.9, a = 0]) => document.querySelectorAll(sel).forEach((host) => {
-      if (host.getBoundingClientRect().width < 2) return;
+      if ((host.offsetWidth ?? host.getBoundingClientRect().width) < 2) return; // taille réelle : un élément qui grandit à l'arrivée a déjà droit à son chapeau
       const o = poser(host, 's-chapeau', `<svg viewBox="0 0 48 44">${CHAPEAUX[key]}</svg>`);
       o.style.cssText = `left:${x * 100}%;top:${y * 100}%;width:${t * 100}%;--a:${a}deg`;
     }));
@@ -376,9 +379,24 @@
     }));
   }
 
+  // Beaucoup de PC Windows demandent moins d'animations sans que leur propriétaire le sache : la page paraissait en panne.
+  function boutonPause(host) {
+    if (!conf.pause || !host || host.querySelector(':scope > .s-pause')) return;
+    const moins = matchMedia('(prefers-reduced-motion: reduce)').matches, b = document.createElement('button');
+    let arret = false; try { arret = moins && localStorage.getItem('s.anime') === 'non'; } catch { /* stockage indisponible */ }
+    b.type = 'button'; b.className = 's-pause'; b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg>';
+    const montrer = () => {
+      b.setAttribute('aria-label', arret ? 'Lancer les animations' : 'Arrêter les animations'); b.title = arret ? 'Lancer' : 'Arrêter'; b.querySelector('path').setAttribute('d', arret ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14');
+      root.toggleAttribute('data-arret', arret); host.querySelectorAll('video').forEach((v) => { if (arret) v.pause(); else v.play().catch(() => {}); });
+    };
+    b.addEventListener('click', () => { arret = !arret; if (moins) try { localStorage.setItem('s.anime', arret ? 'non' : 'oui'); } catch { /* stockage indisponible */ } montrer(); });
+    root.setAttribute('data-anime', ''); host.append(b); montrer();
+  }
+
   function poserTout() {
     conf = window.SAISONS || {};
     const host = document.querySelector(conf.scene), key = cle();
+    boutonPause(host);
     root.classList.toggle('s-sombre', sombre());
     if (host) { dessiner(host, key); animer(host); }
     accrocher(key);
