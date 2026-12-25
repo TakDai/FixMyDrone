@@ -154,7 +154,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
           <button
             onClick={() => { setTab('login'); setError(''); }}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-              tab === 'login' ? 'bg-peche text-black shadow-md' : 'text-zinc-400 hover:text-white'
+              tab === 'login' ? 'bg-gris text-black shadow-md' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Connexion
@@ -162,7 +162,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
           <button
             onClick={() => { setTab('register'); setError(''); }}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-              tab === 'register' ? 'bg-peche text-black shadow-md' : 'text-zinc-400 hover:text-white'
+              tab === 'register' ? 'bg-gris text-black shadow-md' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Créer un compte

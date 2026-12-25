@@ -776,7 +776,7 @@ export function TroubleshootWizard({
                       if (step === 5) setStep(4);
                     }}
                     title="Cliquer pour supprimer cette réponse"
-                    className="group w-full text-left p-2 rounded-xl bg-[#feded5]/25 hover:bg-red-50 border border-black/15 hover:border-red-400 text-[11px] flex items-start justify-between gap-2 transition-colors cursor-pointer"
+                    className="group w-full text-left p-2 rounded-xl bg-[#ededed]/25 hover:bg-red-50 border border-black/15 hover:border-red-400 text-[11px] flex items-start justify-between gap-2 transition-colors cursor-pointer"
                   >
                     <div className="min-w-0">
                       <div className="text-[9px] font-mono text-zinc-500 group-hover:text-red-600 truncate">
@@ -818,7 +818,7 @@ export function TroubleshootWizard({
                 isCurrent
                   ? 'bg-black text-white border-black shadow-xs'
                   : isDone
-                  ? 'bg-[#feded5]/45 text-black border-black/25 hover:border-black cursor-pointer'
+                  ? 'bg-[#ededed]/45 text-black border-black/25 hover:border-black cursor-pointer'
                   : 'bg-zinc-50 text-zinc-400 border-zinc-200 cursor-default'
               }`}
             >
@@ -1344,7 +1344,7 @@ export function TroubleshootWizard({
               {/* Retour d'analyse du prompt en direct */}
               {contextPrompt.trim().length > 0 && (
                 rankedSymptoms.length > 0 ? (
-                  <div className="p-3 rounded-2xl bg-[#feded5]/30 border border-black/20 flex flex-wrap items-center justify-between gap-2">
+                  <div className="p-3 rounded-2xl bg-[#ededed]/30 border border-black/20 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-black">
                       {rankedSymptoms.length} piste{rankedSymptoms.length > 1 ? 's' : ''} trouvée{rankedSymptoms.length > 1 ? 's' : ''} dans la pop-up de droite →
                     </span>
@@ -1543,7 +1543,7 @@ export function TroubleshootWizard({
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               {idx === 0 && (
-                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#feded5] border border-black/20 text-black font-bold">
+                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#ededed] border border-black/20 text-black font-bold">
                                   #1
                                 </span>
                               )}
@@ -1574,7 +1574,7 @@ export function TroubleshootWizard({
                     {answerRecords.map((rec, i) => (
                       <span
                         key={rec.questionId}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#feded5]/50 border border-black/20 text-black truncate max-w-[210px]"
+                        className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#ededed]/50 border border-black/20 text-black truncate max-w-[210px]"
                         title={rec.questionLabel}
                       >
                         Q{i + 1}: {rec.optionLabel}
@@ -1864,7 +1864,7 @@ export function TroubleshootWizard({
                 <Sparkles className="w-4 h-4" />
                 <span>{selectedSymptom.aiDiagnostic.rootCause}</span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#feded5] border border-black text-black font-bold shrink-0">
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#ededed] border border-black text-black font-bold shrink-0">
                 {selectedSymptom.aiDiagnostic.probability}% probable
               </span>
             </div>
@@ -1900,7 +1900,7 @@ export function TroubleshootWizard({
               </ol>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#feded5]/25 border border-emerald-700/30 space-y-1.5">
+            <div className="p-3 rounded-xl bg-[#ededed]/25 border border-emerald-700/30 space-y-1.5">
               <div className="font-bold text-black flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                 <span>Solutions recommandées :</span>
@@ -1946,7 +1946,7 @@ export function TroubleshootWizard({
                     href={`/forum/post/?id=${encodeURIComponent(resolution.id)}`}
                     className={`block p-3 rounded-xl border text-xs space-y-1 transition-all hover:border-black hover:shadow-xs ${
                       resolution.source === 'community-fix'
-                        ? 'bg-[#feded5]/20 border-emerald-600/40'
+                        ? 'bg-[#ededed]/20 border-emerald-600/40'
                         : 'bg-zinc-50 border-zinc-200'
                     }`}
                   >
@@ -2076,7 +2076,7 @@ export function TroubleshootWizard({
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {idx === 0 && (
-                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#feded5] border border-black/20 text-black font-bold">
+                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#ededed] border border-black/20 text-black font-bold">
                           #1
                         </span>
                       )}

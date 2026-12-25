@@ -225,7 +225,7 @@ function SpecsPageContent() {
                 {component.name}
               </span>
               {activeBrand && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#feded5] border border-black/20 text-black font-mono text-[10px] font-bold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#ededed] border border-black/20 text-black font-mono text-[10px] font-bold uppercase">
                   {activeBrand}
                 </span>
               )}
@@ -358,7 +358,7 @@ function SpecsPageContent() {
               href={manufacturerInfo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 rounded-2xl bg-[#feded5] hover:bg-[#ffc9b9] border border-black text-black font-bold text-xs flex items-center justify-between gap-2 transition-colors"
+              className="w-full py-3.5 px-4 rounded-2xl bg-[#ededed] hover:bg-[#dcdcdc] border border-black text-black font-bold text-xs flex items-center justify-between gap-2 transition-colors"
             >
               <span>Site constructeur ({manufacturerInfo.label})</span>
               <ExternalLink className="w-4 h-4 shrink-0" />

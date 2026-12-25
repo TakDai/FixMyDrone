@@ -49,10 +49,10 @@ const META_KEY_PREFIX = 'fixmydrone_post_meta_v2_';
 
 const AVATAR_COLORS = [
   'bg-emerald-600 text-white',
-  'bg-peche text-black',
-  'bg-peche text-black',
-  'bg-peche text-black',
-  'bg-peche text-black',
+  'bg-gris text-black',
+  'bg-gris text-black',
+  'bg-gris text-black',
+  'bg-gris text-black',
   'bg-zinc-900 text-white',
 ];
 
@@ -726,7 +726,7 @@ function ForumPostDetailContent() {
                   >
                     <span className="truncate">{stage.label}</span>
                     {isBlocked && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-peche text-black shrink-0">
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-gris text-black shrink-0">
                         SUSPECT
                       </span>
                     )}

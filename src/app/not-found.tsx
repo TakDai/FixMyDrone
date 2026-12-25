@@ -17,7 +17,7 @@ export default function NotFound() {
           Cette adresse n&apos;existe pas ou plus. Repars du schéma du drone, ou cherche ta panne dans le forum.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/" className="px-5 py-2.5 rounded-xl bg-peche border border-black text-sm font-bold">
+          <Link href="/" className="px-5 py-2.5 rounded-xl bg-gris border border-black text-sm font-bold">
             Schéma du drone
           </Link>
           <Link href="/forum" className="px-5 py-2.5 rounded-xl bg-white border border-black text-sm font-bold">

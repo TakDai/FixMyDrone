@@ -623,7 +623,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     role: 'Catalogue de référence mondial des moteurs brushless FPV (13 824 réf)',
     components: ['Moteurs Brushless', 'Stators', 'Cloches', 'Roulements'],
     status: 'Connecté (SSO)',
-    color: '#ef4444',
+    color: '#686868',
   },
   {
     id: 'bindmyquad',
@@ -632,7 +632,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     role: 'Plateforme dédiée aux protocoles radio, récepteurs RX et antennes',
     components: ['Radio', 'RX ExpressLRS', 'TBS Crossfire', 'Antennes RX'],
     status: 'Connecté (SSO)',
-    color: '#3b82f6',
+    color: '#7b7b7b',
   },
   {
     id: 'cammyquad',
@@ -641,7 +641,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     role: 'Catalogue et comparateur vidéo HD / Analogique, VTX et optiques',
     components: ['VTX HD / O3', 'Lunettes FPV', 'Caméras', 'Antennes VTX'],
     status: 'Connecté (SSO)',
-    color: '#8b5cf6',
+    color: '#717171',
   },
   {
     id: 'makemyframe',
@@ -650,7 +650,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     role: 'Base de données des châssis carbone, hélices et impressions 3D TPU',
     components: ['Châssis Carbone', 'Hélices', 'Pièces TPU'],
     status: 'Connecté (SSO)',
-    color: '#10b981',
+    color: '#919191',
   },
   {
     id: 'makemyquad',
@@ -659,7 +659,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     role: 'Gestion des stacks électroniques, batteries LiPo et configuration CLI',
     components: ['Contrôleurs FC', 'Variateurs ESC', 'Batteries LiPo', 'Betaflight'],
     status: 'Connecté (SSO)',
-    color: '#f59e0b',
+    color: '#a6a6a6',
   },
   {
     id: 'findmyquad',
@@ -668,7 +668,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     role: 'Systèmes de localisation, buzzers autonomes et modules GPS Rescue',
     components: ['GPS Rescue', 'Buzzers Autonomes Vifly', 'Beacons'],
     status: 'Connecté (SSO)',
-    color: '#06b6d4',
+    color: '#939393',
   },
 ];
 

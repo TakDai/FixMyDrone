@@ -443,7 +443,7 @@ export default function CataloguePage() {
         {/* Bannière d'interconnexion Écosystème */}
         <div className="p-6 sm:p-8 rounded-2xl border-2 border-black bg-zinc-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-peche text-black font-mono text-[10px] font-black uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-gris text-black font-mono text-[10px] font-black uppercase tracking-wider">
               Réseau FPV Interconnecté
             </div>
             <h3 className="text-xl font-mono font-black uppercase tracking-tight text-white">

@@ -1623,7 +1623,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           onClick={() => handleVoteResolution('partial')}
                           className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                             resolutionVote === 'partial'
-                              ? 'bg-peche text-black border-black shadow-xs'
+                              ? 'bg-gris text-black border-black shadow-xs'
                               : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                           }`}
                         >
@@ -1634,7 +1634,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           onClick={() => handleVoteResolution('unresolved')}
                           className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                             resolutionVote === 'unresolved'
-                              ? 'bg-peche text-black border-black shadow-xs'
+                              ? 'bg-gris text-black border-black shadow-xs'
                               : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                           }`}
                         >

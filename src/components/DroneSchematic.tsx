@@ -79,7 +79,7 @@ export function DroneSchematic({
           <div 
             className="absolute inset-0 opacity-15 pointer-events-none"
             style={{
-              backgroundImage: 'radial-gradient(circle at 1px 1px, #ffb9a5 1px, transparent 0)',
+              backgroundImage: 'radial-gradient(circle at 1px 1px, #cfcfcf 1px, transparent 0)',
               backgroundSize: '24px 24px'
             }}
           />
@@ -131,46 +131,46 @@ export function DroneSchematic({
             <circle cx="410" cy="390" r="68" fill="rgba(249, 115, 22, 0.05)" stroke="rgba(249, 115, 22, 0.3)" strokeWidth="1.5" strokeDasharray="6 4" />
 
             {/* Moteurs aux 4 extrémités */}
-            <circle cx="90" cy="110" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
-            <circle cx="90" cy="110" r="6" fill="#ffb9a5" />
+            <circle cx="90" cy="110" r="22" fill="#27272a" stroke="#cfcfcf" strokeWidth="2.5" />
+            <circle cx="90" cy="110" r="6" fill="#cfcfcf" />
 
-            <circle cx="410" cy="110" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
-            <circle cx="410" cy="110" r="6" fill="#ffb9a5" />
+            <circle cx="410" cy="110" r="22" fill="#27272a" stroke="#cfcfcf" strokeWidth="2.5" />
+            <circle cx="410" cy="110" r="6" fill="#cfcfcf" />
 
-            <circle cx="90" cy="390" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
-            <circle cx="90" cy="390" r="6" fill="#ffb9a5" />
+            <circle cx="90" cy="390" r="22" fill="#27272a" stroke="#cfcfcf" strokeWidth="2.5" />
+            <circle cx="90" cy="390" r="6" fill="#cfcfcf" />
 
-            <circle cx="410" cy="390" r="22" fill="#27272a" stroke="#ffb9a5" strokeWidth="2.5" />
-            <circle cx="410" cy="390" r="6" fill="#ffb9a5" />
+            <circle cx="410" cy="390" r="22" fill="#27272a" stroke="#cfcfcf" strokeWidth="2.5" />
+            <circle cx="410" cy="390" r="6" fill="#cfcfcf" />
 
             {/* Corps central en carbone (Bottom / Top Plate) */}
             <rect x="215" y="160" width="70" height="180" rx="14" fill="#18181b" stroke="#71717a" strokeWidth="2" />
             
             {/* Cage caméra FPV à l avant */}
-            <rect x="225" y="125" width="50" height="40" rx="6" fill="#09090b" stroke="#a855f7" strokeWidth="2" />
-            <circle cx="250" cy="142" r="10" fill="#3b0764" stroke="#c084fc" strokeWidth="1.5" />
-            <circle cx="250" cy="142" r="4" fill="#a855f7" />
+            <rect x="225" y="125" width="50" height="40" rx="6" fill="#09090b" stroke="#727272" strokeWidth="2" />
+            <circle cx="250" cy="142" r="10" fill="#191919" stroke="#999999" strokeWidth="1.5" />
+            <circle cx="250" cy="142" r="4" fill="#727272" />
 
             {/* Stack centrale (FC & ESC 30x30) */}
-            <rect x="225" y="225" width="50" height="50" rx="5" fill="#09090b" stroke="#3b82f6" strokeWidth="2" />
-            <circle cx="232" cy="232" r="2.5" fill="#3b82f6" />
-            <circle cx="268" cy="232" r="2.5" fill="#3b82f6" />
-            <circle cx="232" cy="268" r="2.5" fill="#3b82f6" />
-            <circle cx="268" cy="268" r="2.5" fill="#3b82f6" />
-            <rect x="238" y="238" width="24" height="24" rx="3" fill="#1e3a8a" stroke="#60a5fa" strokeWidth="1" />
+            <rect x="225" y="225" width="50" height="50" rx="5" fill="#09090b" stroke="#7b7b7b" strokeWidth="2" />
+            <circle cx="232" cy="232" r="2.5" fill="#7b7b7b" />
+            <circle cx="268" cy="232" r="2.5" fill="#7b7b7b" />
+            <circle cx="232" cy="268" r="2.5" fill="#7b7b7b" />
+            <circle cx="268" cy="268" r="2.5" fill="#7b7b7b" />
+            <rect x="238" y="238" width="24" height="24" rx="3" fill="#3a3a3a" stroke="#9c9c9c" strokeWidth="1" />
 
             {/* Batterie LiPo en dessous / Strap */}
-            <rect x="222" y="295" width="56" height="45" rx="4" fill="#1c1917" stroke="#eab308" strokeWidth="1.5" strokeDasharray="3 2" />
+            <rect x="222" y="295" width="56" height="45" rx="4" fill="#1c1917" stroke="#b2b2b2" strokeWidth="1.5" strokeDasharray="3 2" />
             {/* Prise XT60 Jaune */}
-            <rect x="240" y="340" width="20" height="12" rx="2" fill="#eab308" stroke="#ca8a04" strokeWidth="1" />
+            <rect x="240" y="340" width="20" height="12" rx="2" fill="#b2b2b2" stroke="#8e8e8e" strokeWidth="1" />
 
             {/* Antenne T ELRS arrière */}
-            <line x1="210" y1="375" x2="290" y2="375" stroke="#10b981" strokeWidth="3" strokeLinecap="round" />
-            <line x1="250" y1="345" x2="250" y2="375" stroke="#10b981" strokeWidth="2" />
+            <line x1="210" y1="375" x2="290" y2="375" stroke="#919191" strokeWidth="3" strokeLinecap="round" />
+            <line x1="250" y1="345" x2="250" y2="375" stroke="#919191" strokeWidth="2" />
 
             {/* Mât GPS Arrière */}
-            <rect x="238" y="390" width="24" height="18" rx="4" fill="#065f46" stroke="#34d399" strokeWidth="1.5" />
-            <circle cx="250" cy="399" r="3" fill="#a7f3d0" />
+            <rect x="238" y="390" width="24" height="18" rx="4" fill="#4a4a4a" stroke="#adadad" strokeWidth="1.5" />
+            <circle cx="250" cy="399" r="3" fill="#e0e0e0" />
           </svg>
 
           {/* Hotspots interactifs sur la vue éclatée */}
@@ -180,7 +180,7 @@ export function DroneSchematic({
             onMouseEnter={() => setHoveredComponent(components.find((c) => c.id === 'motors') || null)}
             className={`absolute top-6 left-6 sm:top-10 sm:left-10 px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg ${
               selectedCategory === 'motors'
-                ? 'bg-peche text-black border-amber-400 scale-110 shadow-amber-500/50'
+                ? 'bg-gris text-black border-amber-400 scale-110 shadow-amber-500/50'
                 : 'bg-zinc-900/90 text-amber-400 border-amber-500/40 hover:bg-amber-500/20'
             }`}
           >
@@ -236,7 +236,7 @@ export function DroneSchematic({
             onMouseEnter={() => setHoveredComponent(components.find((c) => c.id === 'esc-stack') || null)}
             className={`absolute top-1/2 -translate-y-1/2 right-4 sm:right-8 px-3 py-1.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all shadow-lg ${
               selectedCategory === 'esc-stack'
-                ? 'bg-peche text-black border-red-400 scale-110 shadow-red-500/50'
+                ? 'bg-gris text-black border-red-400 scale-110 shadow-red-500/50'
                 : 'bg-zinc-900/90 text-red-400 border-red-500/40 hover:bg-red-500/20'
             }`}
           >
