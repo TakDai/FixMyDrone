@@ -17,7 +17,7 @@ export default function HomeClient() {
       </header>
 
       {/* Table principale du drone : élément central unique et plein écran */}
-      <main className="w-full flex-1 flex flex-col items-center justify-center overflow-hidden">
+      <main className="relative w-full flex-1 flex flex-col items-center justify-center overflow-hidden">
         <MonochromeDetailedCanvas
           onSelectComponent={(comp) => setSelectedComp(comp)}
           selectedCompId={selectedComp?.id}

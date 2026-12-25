@@ -34,6 +34,12 @@ const jsonLd = {
   ],
 };
 
+const DECOR = `window.SAISONS = { scene: 'main', attente: 400, deco: 9,
+  accroche: ['#comp-fc g > rect', '#comp-esc g > rect', '#comp-gps g > rect', '#comp-vtx g > rect', '#comp-antenna-vtx g > rect', '#comp-frame g > rect'],
+  chapeau: [['#comp-motor image', 0.62, 0.1, 0.62, 14], ['#comp-cam image', 0.5, 0.08, 0.95, 6], ['#comp-lipo image', 0.6, 0.36, 0.8, 8]],
+  // les creux entre les pièces, en % de la scène
+  zones: innerWidth < 900 ? [[4, 3, 90, 9], [6, 74, 88, 90]] : [[74, 4, 80, 26], [12, 36, 17, 44], [76, 32, 84, 58], [12, 3, 18, 9], [66, 62, 71, 84], [80, 60, 86, 90]] };`;
+
 export default function Home() {
   return (
     <>
@@ -45,6 +51,10 @@ export default function Home() {
         FixMyDrone — dépannage et diagnostic de pannes de drone FPV
       </h1>
       <HomeClient />
+      {/* Décors de saison et de fête : le drone reste le même, il s'habille. Voir public/saisons.js. */}
+      <link rel="stylesheet" href="/saisons.css" precedence="default" />
+      <script dangerouslySetInnerHTML={{ __html: DECOR }} />
+      <script src="/saisons.js" defer />
       <nav aria-label="Guides de diagnostic par composant" className="sr-only">
         <p>
           Choisissez la pièce en panne de votre quad FPV pour lancer un diagnostic guidé : symptômes,
