@@ -1,6 +1,6 @@
 /* Thèmes de saison et de fête : voir saisons.js. Couleurs reprises de lestourangeaux.fr. */
-:root{--accent:#8fb0d9;--deco-line:#352114;--deco-free:#352114;--deco-snow:#7f97ba;--deco-1:var(--accent);--deco-2:var(--accent);--deco-bat:#1e1712;--deco-face:#2a160c}
-.s-sombre{--deco-line:#120d0a;--deco-free:#c9c3bd;--deco-snow:#dfe7f2;--deco-bat:#8f78bd;--deco-face:#ffc94d}
+:root{--sorcier:#3a2c52;--accent:#8fb0d9;--deco-line:#352114;--deco-free:#352114;--deco-snow:#7f97ba;--deco-1:var(--accent);--deco-2:var(--accent);--deco-bat:#1e1712;--deco-face:#2a160c}
+.s-sombre{--sorcier:#7a57b0;--deco-line:#120d0a;--deco-free:#c9c3bd;--deco-snow:#dfe7f2;--deco-bat:#8f78bd;--deco-face:#ffc94d}
 [data-saison="printemps"]{--accent:#93c47d;--deco-2:#f2b8c6}
 [data-saison="ete"]{--deco-1:#f3bf5c;--deco-2:#7cbbe0}
 [data-saison="automne"]{--deco-1:#e09a6c;--deco-2:#d9b45a}

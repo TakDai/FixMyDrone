@@ -154,7 +154,7 @@
   const T = 'stroke="#1a1410" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
   const CHAPEAUX = {
     noel: `<path d="M9 33 C10 17 20 6 33 8 C40 9 45 16 44 25 C41 20 37 18 33 19 C37 23 39 28 39 33Z" fill="#d9534a" ${T}/><rect x="4" y="31" width="40" height="10" rx="5" fill="#fff" ${T}/><circle cx="43" cy="27" r="5" fill="#fff" ${T}/>`,
-    halloween: `<path d="M12 34 L20 12 C22 6 27 3 34 6 L29 10 L36 34Z" fill="#3a2c52" ${T}/><path d="M14 28 L34 28 L36 34 L12 34Z" fill="#ef9a4f" ${T}/><ellipse cx="24" cy="36" rx="22" ry="5" fill="#3a2c52" ${T}/>`,
+    halloween: `<path d="M12 34 L20 12 C22 6 27 3 34 6 L29 10 L36 34Z" fill="var(--sorcier)" ${T}/><path d="M14 28 L34 28 L36 34 L12 34Z" fill="#ef9a4f" ${T}/><ellipse cx="24" cy="36" rx="22" ry="5" fill="var(--sorcier)" ${T}/>`,
     'nouvel-an': `<path d="M24 3 L38 40 H10Z" fill="#d8bd6a" ${T}/><path d="M20 14 L30 19 M16 25 L34 32" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="4" r="4" fill="#c4b1e6" ${T}/>`,
     '14-juillet': `<circle cx="24" cy="27" r="13" fill="#e05a5a" ${T}/><circle cx="24" cy="27" r="8.6" fill="#fff"/><circle cx="24" cy="27" r="4.6" fill="#4f6fd0"/>`,
     paques: `<path d="M19 40 C10 26 9 6 15 4 C21 3 23 22 22 40Z M27 40 C26 22 29 3 35 5 C41 8 37 27 30 40Z" fill="#fff" ${T}/><path d="M18 33 C14 23 14 12 16 11 C19 12 20 24 20 33Z M29 33 C29 24 31 12 34 12 C36 14 34 25 30 33Z" fill="#f2b8c6"/>`,
@@ -312,7 +312,8 @@
       const name = set[i % set.length], left = i % 2 === 0, z = conf.zones ? conf.zones[i % conf.zones.length] : null;
       const x = z ? rand(z[0], z[2]) : left ? rand(1.5, narrow ? 9 : 13) : rand(narrow ? 83 : 84, 95);
       const rang = Math.floor(i / 2), etage = 76 / Math.ceil(n / 2); // un étage chacun : les dessins ne se chevauchent pas
-      const y = z ? rand(z[1], z[3]) : narrow ? rand(12, 30) : 12 + rang * etage + rand(0, etage * 0.45);
+      const tours = z ? Math.ceil(n / conf.zones.length) : 1, tranche = z ? (z[3] - z[1]) / tours : 0, bas = z ? z[1] + Math.floor(i / conf.zones.length) * tranche : 0;
+      const y = z ? rand(bas, bas + tranche * 0.6) : narrow ? rand(12, 30) : 12 + rang * etage + rand(0, etage * 0.45);
       const size = Math.round(rand(narrow ? 22 : 34, narrow ? 34 : 62));
       html += `<span class="s-i s-${ANIM[name] || 'bob'}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${size}px;height:${size}px;--r:${Math.round(rand(-25, 25))}deg;--d:${rand(5, 11).toFixed(1)}s;--delay:-${rand(0, 8).toFixed(1)}s">${perch(name)}</span>`;
     }
