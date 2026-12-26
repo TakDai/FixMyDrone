@@ -158,9 +158,9 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
     },
     {
       id: 'reviews',
-      title: 'Avoir un Avis sur ce composant',
-      subtitle: 'Fiabilité terrain, retours de la communauté FPV, points forts et points d’attention.',
-      badge: reliabilityStats ? `${reliabilityStats.overallReliabilityScore}/10` : 'Communauté',
+      title: 'Ce qui lâche sur ce composant',
+      subtitle: 'Les pannes à vérifier d’abord et les points d’attention.',
+      badge: 'Points faibles',
       icon: <Star className="w-5 h-5" />,
     },
     {
@@ -473,35 +473,14 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
               </div>
             )}
 
-            {/* CATÉGORIE 3 : Avoir un Avis sur ce composant */}
+            {/* CATÉGORIE 3 : Ce qui lâche sur ce composant */}
             {selectedIntent === 'reviews' && reliabilityStats && (
               <div className="space-y-4 text-xs">
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="p-3.5 rounded-2xl border border-black/20 bg-zinc-50 text-center">
-                    <div className="text-[13px] font-mono text-zinc-500">Fiabilité</div>
-                    <div className="text-xl font-black text-black mt-0.5">
-                      {reliabilityStats.overallReliabilityScore}/10
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-2xl border border-black/20 bg-zinc-50 text-center">
-                    <div className="text-[13px] font-mono text-zinc-500">Taux de résolution</div>
-                    <div className="text-xl font-black text-emerald-700 mt-0.5">
-                      {reliabilityStats.resolutionSuccessRate}%
-                    </div>
-                  </div>
-                  <div className="p-3.5 rounded-2xl border border-black/20 bg-zinc-50 text-center">
-                    <div className="text-[13px] font-mono text-zinc-500">Retours terrain</div>
-                    <div className="text-xl font-black text-black mt-0.5">
-                      {reliabilityStats.totalReportedIncidents}
-                    </div>
-                  </div>
-                </div>
-
-                {reliabilityStats.knownBatchBulletins.length > 0 && (
+{reliabilityStats.knownBatchBulletins.length > 0 && (
                   <div className="p-4 rounded-2xl border-[1.5px] border-dashed border-black/60 bg-amber-50/40 space-y-2">
                     <div className="font-bold text-black flex items-center gap-1.5">
                       <ShieldCheck className="w-4 h-4" />
-                      <span>Points d’attention & retours pilotes</span>
+                      <span>Points d’attention</span>
                     </div>
                     <ul className="space-y-1.5 text-zinc-700 list-disc pl-4">
                       {reliabilityStats.knownBatchBulletins.map((note, idx) => (
@@ -515,15 +494,12 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                   <div className="p-4 rounded-2xl border-2 border-dashed border-trait bg-zinc-50/70 space-y-2.5">
                     <div className="font-bold text-black flex items-center gap-1.5">
                       <TrendingUp className="w-4 h-4" />
-                      <span>Ce qui revient le plus souvent dans les avis</span>
+                      <span>Ce qui revient le plus souvent</span>
                     </div>
                     <div className="space-y-2">
                       {reliabilityStats.topFailureCauses.slice(0, 3).map((cause, idx) => (
                         <div key={idx} className="flex items-center justify-between gap-3 text-[14px]">
                           <span className="text-zinc-700">{cause.cause}</span>
-                          <span className="font-mono font-bold text-black shrink-0">
-                            {cause.percentage}%
-                          </span>
                         </div>
                       ))}
                     </div>

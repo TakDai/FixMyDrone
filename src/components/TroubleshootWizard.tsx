@@ -1549,7 +1549,7 @@ export function TroubleshootWizard({
                               )}
                               <span className="font-bold text-black text-xs">{symptom.title}</span>
                               <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700">
-                                {symptom.rarityLabel}
+                                {symptom.rarityLabel?.replace(/\s*\(?\d+\/10\)?/g, '')}
                               </span>
                             </div>
                             <p className="text-[14px] text-zinc-600 mt-1 line-clamp-2">
@@ -1865,7 +1865,7 @@ export function TroubleshootWizard({
                 <span>{selectedSymptom.aiDiagnostic.rootCause}</span>
               </div>
               <span className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-[#ededed] border border-black text-black font-bold shrink-0">
-                {selectedSymptom.aiDiagnostic.probability}% probable
+                Cause probable
               </span>
             </div>
 

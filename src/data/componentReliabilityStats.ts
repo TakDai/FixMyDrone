@@ -655,7 +655,7 @@ export function getComponentReliabilityStats(
 
   // Si un numéro de série / lot est fourni, on précise l'analyse de lot
   const batchInfo = serialNumber
-    ? `N° Série / Lot : ${serialNumber} • Tolérances et bobinage conformes aux spécifications constructeur`
+    ? `N° Série / Lot : ${serialNumber}`
     : undefined;
 
   // Personnalisation des stats si un modèle précis est connu

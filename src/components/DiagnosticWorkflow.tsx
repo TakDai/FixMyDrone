@@ -385,8 +385,8 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
     return (
       <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[14px] font-bold border ${colorClasses}`}>
         <span className={`w-2 h-2 rounded-full ${dotColor}`} />
-        <span>Indice {index}/10</span>
-        {label && <span className="opacity-75 font-normal">({label})</span>}
+        <span>{isUltraRare ? 'Très rare' : isRare ? 'Rare' : isModerate ? 'Courant' : 'Très courant'}</span>
+        {label && !/^\d/.test(label) && <span className="opacity-75 font-normal">{label.replace(/\s*\(?\d+\/10\)?/g, '')}</span>}
       </div>
     );
   };
@@ -1206,44 +1206,25 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                         <div className="flex items-center gap-2">
                           <BarChart3 className="w-4 h-4 text-black" />
                           <span className="text-xs font-black text-black">
-                            Fréquence de Panne & Fiabilité Constatée
+                            Ce qui lâche en premier
                           </span>
                         </div>
                         <p className="text-[14px] text-neutral-500">
-                          Statistiques consolidées sur {reliabilityStats.totalReportedIncidents} incidents analysés sur ce composant
+                          Les pannes à vérifier d’abord sur ce type de pièce, d’après nos fiches.
                         </p>
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        <div className="text-right">
-                          <span className="text-[13px] font-bold text-neutral-400 block">Indice Fiabilité</span>
-                          <span className="text-sm font-black text-emerald-600">{reliabilityStats.overallReliabilityScore}/10</span>
-                        </div>
-                        <div className="h-7 w-px bg-neutral-200" />
-                        <div className="text-right">
-                          <span className="text-[13px] font-bold text-neutral-400 block">Taux de Résolution</span>
-                          <span className="text-sm font-black text-black">{reliabilityStats.resolutionSuccessRate}%</span>
-                        </div>
                       </div>
                     </div>
 
-                    {/* Barres de répartition des causes récurrentes */}
+                    {/* Causes, de la plus courante à la plus rare : aucun chiffre, on n'a pas de mesure à montrer */}
                     <div className="space-y-2">
                       <span className="text-[14px] font-black text-neutral-700 block">
-                        Répartition des pannes fréquentes sur cette référence :
+                        À vérifier dans cet ordre :
                       </span>
                       <div className="space-y-2">
                         {reliabilityStats.topFailureCauses.map((fc, idx) => (
                           <div key={idx} className="p-2.5 rounded-xl bg-white border border-neutral-200/80 space-y-1.5">
                             <div className="flex items-center justify-between text-xs gap-2">
                               <span className="font-bold text-neutral-900 leading-snug">{fc.cause}</span>
-                              <span className="font-mono font-black text-black shrink-0">{fc.percentage}%</span>
-                            </div>
-                            <div className="w-full h-2 rounded-full bg-neutral-100 overflow-hidden">
-                              <div
-                                className="h-full bg-black rounded-full transition-all duration-500"
-                                style={{ width: `${fc.percentage}%` }}
-                              />
                             </div>
                             <div className="flex items-center justify-between text-[13px] text-neutral-500 pt-0.5">
                               <span>Symptôme récurrent : {fc.typicalSymptom}</span>
@@ -1338,16 +1319,12 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                           <h4 className="text-sm font-black text-neutral-900">
-                            Évaluation de la Résolution par les Pilotes
+                            Ça a marché ?
                           </h4>
                         </div>
                         <p className="text-xs text-neutral-600">
-                          Vos retours affinent en temps réel la base IA et la détection des pannes sur cette référence.
+                          Votre réponse reste sur votre appareil, dans votre profil pilote.
                         </p>
-                      </div>
-
-                      <div className="px-3 py-1.5 rounded-xl bg-white border border-neutral-300 text-xs font-bold text-neutral-800 shrink-0">
-                        Succès vérifié : <span className="font-black text-emerald-600">{reliabilityStats.resolutionSuccessRate}%</span> ({reliabilityStats.verifiedResolutionsCount} confirmés)
                       </div>
                     </div>
 
@@ -1402,7 +1379,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             {resolutionVote === 'resolved'
                               ? 'Super ! Votre confirmation a été enregistrée pour ce modèle (+50 XP encaissés sur votre Profil Pilote).'
                               : resolutionVote === 'partial'
-                              ? 'Merci pour votre retour. Nos modérateurs et l’IA affinent les étapes.'
+                              ? 'C’est noté. Reprenez à l’étape qui coince, ou demandez de l’aide sur le forum.'
                               : 'Merci. Nous vous conseillons de publier votre cas spécifique sur le forum avec vos logs.'}
                           </span>
                         </div>
@@ -1414,15 +1391,12 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                               <div className="flex items-center gap-2">
                                 <Sparkles className="w-4 h-4 text-amber-400" />
                                 <span className="text-xs font-black text-amber-300">
-                                  Rapport d’Atelier Pilote (+150 XP & Récompenses)
+                                  Votre carnet d’atelier (+150 XP)
                                 </span>
                               </div>
-                              <span className="px-2 py-0.5 rounded text-[13px] font-black bg-emerald-400 text-black">
-                                Rentable & Récompensé
-                              </span>
                             </div>
                             <p className="text-xs text-neutral-300 leading-relaxed">
-                              Renseignez la cause chirurgicale, les outils utilisés et vos conseils pour faire monter votre niveau, débloquer des <strong>réductions partenaires exclusives (Multi-Motors, BindMyQuad)</strong> et être distingué sur le forum !
+                              Notez la cause, les outils et vos conseils : vous les retrouverez la prochaine fois. Le carnet reste sur votre appareil.
                             </p>
                             <button
                               type="button"
