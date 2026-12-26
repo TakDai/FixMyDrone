@@ -6,7 +6,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://fixmydrone.fr"),
   icons: {
     icon: "/icon.svg?v=9",
+    apple: "/apple-touch-icon.png?v=1",
   },
+  manifest: "/appli.webmanifest",
+  appleWebApp: { capable: true, title: "FixMyDrone" },
   title: "FixMyDrone : trouver et réparer une panne de drone FPV",
   description:
     "Clique sur la pièce en panne de ton drone FPV : moteurs, ESC, contrôleur de vol, vidéo, radio. Diagnostic pas à pas, solutions de pilotes et fiches des pièces.",
@@ -52,7 +55,7 @@ export default function RootLayout({
       lang="fr"
       className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col bg-fond text-black">{children}<PiedDePage /></body>
+      <body className="min-h-full flex flex-col bg-fond text-black">{children}<PiedDePage /><script src="/installer.js?v=1" data-sw="/sw.js" defer /></body>
     </html>
   );
 }
