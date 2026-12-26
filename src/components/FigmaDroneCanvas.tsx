@@ -91,7 +91,7 @@ export function FigmaDroneCanvas({
           </span>
           <span className="flex items-center gap-1 text-zinc-700">
             <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
-            Signalement d atelier participatif
+            Signalement d’atelier participatif
           </span>
         </div>
       </div>

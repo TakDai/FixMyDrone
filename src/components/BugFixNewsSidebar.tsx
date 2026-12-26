@@ -51,7 +51,7 @@ export function BugFixNewsSidebar({ onSelectNews }: BugFixNewsSidebarProps) {
     <aside className="w-full lg:w-[260px] xl:w-[290px] shrink-0 border-r-[1.5px] border-dashed border-black pr-4 sm:pr-6 py-6 select-none">
       {/* Titre BugFixe News souligné d'une ligne pleine fine */}
       <div className="border-b border-black pb-2 mb-6">
-        <h2 className="text-2xl font-light italic tracking-tight text-black font-sans">
+        <h2 className="text-2xl font-light italic text-black font-sans">
           BugFixe News
         </h2>
       </div>
@@ -66,7 +66,7 @@ export function BugFixNewsSidebar({ onSelectNews }: BugFixNewsSidebarProps) {
               index !== NEWS_DATA.length - 1 ? 'border-b border-zinc-200 pb-5' : ''
             }`}
           >
-            <h3 className="text-sm font-medium italic uppercase tracking-wider text-black group-hover:underline">
+            <h3 className="text-sm font-medium italic text-black group-hover:underline">
               {item.title}
             </h3>
             <ul className="mt-2 space-y-1">
@@ -85,12 +85,12 @@ export function BugFixNewsSidebar({ onSelectNews }: BugFixNewsSidebarProps) {
       </div>
 
       {/* Badge statut domaine SEEWORLD */}
-      <div className="mt-12 pt-6 border-t-[1.5px] border-dashed border-black/40 text-[11px] text-zinc-500 space-y-1">
+      <div className="mt-12 pt-6 border-t-[1.5px] border-dashed border-black/40 text-[14px] text-zinc-500 space-y-1">
         <div className="flex items-center gap-1.5 font-mono text-black font-bold">
           <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
           <span>fixmydrone.fr</span>
         </div>
-        <p className="italic text-[10px]">Charte SEEWORLD • Minimaliste & Filaire</p>
+        <p className="italic text-[13px]">Charte SEEWORLD • Minimaliste & Filaire</p>
       </div>
     </aside>
   );

@@ -25,12 +25,12 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Recommandé',
     popularFor: 'Freestyle agressif & Racing 5 pouces haute vitesse',
     commonBugs: [
-      'Vis d axe inférieure M2 à resserrer au frein-filet après 30 packs',
+      'Vis d’axe inférieure M2 à resserrer au frein-filet après 30 packs',
       'Cloche sensible aux chocs latéraux directs sur cailloux',
     ],
     latestFix: {
       issue: 'Léger jeu axial dans la cloche après 50 packs intensifs',
-      fix: 'Ajout d une rondelle de calage en laiton 0.1mm sous le clip circlip.',
+      fix: 'Ajout d’une rondelle de calage en laiton 0.1mm sous le clip circlip.',
       author: 'JulienFPV_77',
       date: 'Il y a 3 jours',
     },
@@ -55,7 +55,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Recommandé',
     popularFor: 'Meilleur rapport réactivité/prix en 6S Freestyle',
     commonBugs: [
-      'Vibrations résiduelles sous Betaflight 4.5 si le nombre de pôles n est pas forcé à 14',
+      'Vibrations résiduelles sous Betaflight 4.5 si le nombre de pôles n’est pas forcé à 14',
     ],
     latestFix: {
       issue: 'RPM Filter décalé sous Betaflight 4.5',
@@ -89,7 +89,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     ],
     latestFix: {
       issue: 'Jeu axial de cloche après choc moyen',
-      fix: 'Remplacement de la rondelle d usine par une rondelle inox 3x5x0.1mm sous la vis d axe.',
+      fix: 'Remplacement de la rondelle d’usine par une rondelle inox 3x5x0.1mm sous la vis d’axe.',
       author: 'OldSchoolFlyer',
       date: 'Il y a 2 jours',
     },
@@ -114,7 +114,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Recommandé',
     popularFor: 'Douceur cinématique et tolérance aux impacts sur béton',
     commonBugs: [
-      'Vis de montage d origine un peu courtes pour bras carbone 6mm',
+      'Vis de montage d’origine un peu courtes pour bras carbone 6mm',
     ],
     latestFix: {
       issue: 'Moteur qui se desserre du bras en vol',
@@ -148,7 +148,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Fiable',
     popularFor: 'Meilleur rapport équipement/prix pour premier ou second montage',
     commonBugs: [
-      'Condensateur d origine à remplacer par 1000uF en 6S pour éviter les desyncs',
+      'Condensateur d’origine à remplacer par 1000uF en 6S pour éviter les desyncs',
       'Nappe 8 broches à bien clipser avant montage de la top-plate',
     ],
     latestFix: {
@@ -178,7 +178,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Recommandé',
     popularFor: 'Machines Long-Range autonomes, INAV 7 et Betaflight 4.5',
     commonBugs: [
-      'Chauffe CPU sur l établi en intérieur sans flux d air (normal à 480MHz)',
+      'Chauffe CPU sur l’établi en intérieur sans flux d’air (normal à 480MHz)',
     ],
     latestFix: {
       issue: 'Interférence gyro sur second capteur',
@@ -210,7 +210,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
       'Bug de mélodie AM32 qui réinitialise la puissance de démarrage à 0.4%',
     ],
     latestFix: {
-      issue: 'Moteur qui saccade au ralenti et refuse d armer',
+      issue: 'Moteur qui saccade au ralenti et refuse d’armer',
       fix: 'Ouvrir ESC-Configurator pour AM32 et remettre le Ramp-up Power à 16%.',
       author: 'Bando_Destroyer',
       date: 'Il y a 2 jours',
@@ -241,10 +241,10 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     popularFor: 'Qualité cinéma 4K sans GoPro embarquée',
     commonBugs: [
       'Blocage en Low Power Mode 25mW si UART TX/RX non croisé',
-      'Surchauffe rapide à l arrêt sur l établi',
+      'Surchauffe rapide à l’arrêt sur l’établi',
     ],
     latestFix: {
-      issue: 'Low Power State permanent et tension 0.0V dans l OSD',
+      issue: 'Low Power State permanent et tension 0.0V dans l’OSD',
       fix: 'Croiser FC TX <-> O3 RX et FC RX <-> O3 TX, activer VTX (MSP + Displayport) à 115200.',
       author: 'Cinematic_Flow',
       date: 'Hier',
@@ -274,7 +274,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     ],
     latestFix: {
       issue: 'Coupure vidéo thermique après 90 secondes au sol',
-      fix: 'Activer l option "Low Power Disarm" (Standby Mode) dans le menu OSD des lunettes.',
+      fix: 'Activer l’option "Low Power Disarm" (Standby Mode) dans le menu OSD des lunettes.',
       author: 'HD_Cruiser',
       date: 'Il y a 3 jours',
     },
@@ -303,7 +303,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     ],
     latestFix: {
       issue: 'Perte de trames vidéo sur fortes accélérations',
-      fix: 'Alimenter directement sur les pads batterie de l ESC avec condo 1000uF dédié.',
+      fix: 'Alimenter directement sur les pads batterie de l’ESC avec condo 1000uF dédié.',
       author: 'ZeroLat_Racer',
       date: 'Il y a 4 jours',
     },
@@ -337,7 +337,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     ],
     latestFix: {
       issue: 'Écran noir soudain lors du positionnement sur le visage',
-      fix: 'Désactiver le capteur à l aveugle via joystick 5D : Bas -> Droite -> Droite -> Bas -> Bas -> Gauche -> Bas -> Avant -> Bas.',
+      fix: 'Désactiver le capteur à l’aveugle via joystick 5D : Bas -> Droite -> Droite -> Bas -> Bas -> Gauche -> Bas -> Avant -> Bas.',
       author: 'GogglesMaster',
       date: 'Hier',
     },
@@ -395,7 +395,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Recommandé',
     popularFor: 'Le format compact idéal pour les pincheurs et pouces',
     commonBugs: [
-      'Carte MicroSD d origine fournie sensible à la corruption',
+      'Carte MicroSD d’origine fournie sensible à la corruption',
       'Alerte vocale Telemetry Lost en boucle si Dynamic Power mal configuré',
     ],
     latestFix: {
@@ -423,7 +423,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     reportedIssuesCount: 16,
     verifiedFixesCount: 16,
     status: 'Recommandé',
-    popularFor: 'Prendre l avion ou randonner avec une radio légère dans le sac',
+    popularFor: 'Prendre l’avion ou randonner avec une radio légère dans le sac',
     commonBugs: [
       'Gimbals nécessitant une calibration soignée lors du premier allumage',
     ],
@@ -486,11 +486,11 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Recommandé',
     popularFor: 'Le standard absolu de pénétration en montagne et bando dense',
     commonBugs: [
-      'LED rouge fixe (Solid Red) en cas d interruption de mise à jour OTA',
+      'LED rouge fixe (Solid Red) en cas d’interruption de mise à jour OTA',
     ],
     latestFix: {
-      issue: 'LED rouge fixe et échec d appairage',
-      fix: 'Maintenir le bouton bind 30s sous tension pour forcer l Emergency Bootloader (LED rouge/vert).',
+      issue: 'LED rouge fixe et échec d’appairage',
+      fix: 'Maintenir le bouton bind 30s sous tension pour forcer l’Emergency Bootloader (LED rouge/vert).',
       author: 'LongRange_Rider',
       date: 'Hier',
     },
@@ -569,7 +569,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     categoryName: 'Buzzer Autonome',
     specs: {
       'Volume': '105 dB haute puissance',
-      'Batterie autonome': 'LiPo intégrée assurant jusqu à 30h de bips',
+      'Batterie autonome': 'LiPo intégrée assurant jusqu’à 30h de bips',
       'Capteur optique': 'LED stroboscopique clignotante dans la nuit',
       'Désarmement': 'Bouton physique pour couper le bip lors du changement de pack',
       'Poids': '4.5g',
@@ -581,10 +581,10 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Recommandé',
     popularFor: 'Ne plus jamais perdre un drone dans les hautes herbes après éjection de LiPo',
     commonBugs: [
-      'Oubli de désarmer avant débranchement LiPo déclenchant le bip d urgence',
+      'Oubli de désarmer avant débranchement LiPo déclenchant le bip d’urgence',
     ],
     latestFix: {
-      issue: 'Buzzer qui sonne dès qu on débranche la LiPo au stand',
+      issue: 'Buzzer qui sonne dès qu’on débranche la LiPo au stand',
       fix: 'Maintenir le bouton poussoir du Vifly pendant 3 secondes juste après avoir débranché la LiPo.',
       author: 'Bando_Searcher',
       date: 'Il y a 4 jours',
@@ -604,7 +604,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
       'Capacité': '1100 mAh',
       'Configuration': '6S1P / 22.2V',
       'Taux de décharge': '100C continu (200C burst)',
-      'Prise de puissance': 'Amass XT60 mâle d origine',
+      'Prise de puissance': 'Amass XT60 mâle d’origine',
       'Poids': '198g',
     },
     rating: 4.79,
@@ -614,7 +614,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     status: 'Fiable',
     popularFor: 'Le meilleur compromis punch / longévité / prix en 6S',
     commonBugs: [
-      'Micro-coupures de courant si les broches XT60 s écrasent avec le temps',
+      'Micro-coupures de courant si les broches XT60 s’écrasent avec le temps',
     ],
     latestFix: {
       issue: 'Micro-coupure et reboot FC lors des fortes accélérations',
@@ -634,7 +634,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     category: 'frame',
     categoryName: 'Châssis & Frame',
     specs: {
-      'Taille d hélices': '5 à 5.2 pouces',
+      'Taille d’hélices': '5 à 5.2 pouces',
       'Épaisseur bras': '5.5 mm Carbone Toray T700',
       'Top plate': '2.0 mm',
       'Poids nu': '128g',
@@ -673,7 +673,7 @@ export const CATALOG_PRODUCTS: ProductCatalogItem[] = [
     reportedIssuesCount: 9,
     verifiedFixesCount: 9,
     status: 'Recommandé',
-    popularFor: 'Vidéos cinématographiques propres sans hélice à l écran',
+    popularFor: 'Vidéos cinématographiques propres sans hélice à l’écran',
     commonBugs: [
       'Vis alu de cage caméra à ne pas trop forcer',
     ],

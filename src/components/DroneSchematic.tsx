@@ -56,10 +56,10 @@ export function DroneSchematic({
       <div className="text-center max-w-3xl mx-auto mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-semibold uppercase tracking-wider mb-4">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Architecture Interactive d un Quad FPV</span>
+          <span>Architecture Interactive d’un Quad FPV</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Explorez l anatomie complète de votre drone
+          Explorez l’anatomie complète de votre drone
         </h2>
         <p className="mt-3 text-base text-zinc-400">
           Chaque composant physique correspond à une catégorie de dépannage. Cliquez ou survolez une pièce pour révéler les pannes courantes, les tensions critiques et les tutoriels de fix validés.
@@ -146,7 +146,7 @@ export function DroneSchematic({
             {/* Corps central en carbone (Bottom / Top Plate) */}
             <rect x="215" y="160" width="70" height="180" rx="14" fill="#18181b" stroke="#71717a" strokeWidth="2" />
             
-            {/* Cage caméra FPV à l avant */}
+            {/* Cage caméra FPV à l’avant */}
             <rect x="225" y="125" width="50" height="40" rx="6" fill="#09090b" stroke="#727272" strokeWidth="2" />
             <circle cx="250" cy="142" r="10" fill="#191919" stroke="#999999" strokeWidth="1.5" />
             <circle cx="250" cy="142" r="4" fill="#727272" />
@@ -164,7 +164,7 @@ export function DroneSchematic({
             {/* Prise XT60 Jaune */}
             <rect x="240" y="340" width="20" height="12" rx="2" fill="#b2b2b2" stroke="#8e8e8e" strokeWidth="1" />
 
-            {/* Antenne T ELRS arrière */}
+            {/* Antenne T’ELRS arrière */}
             <line x1="210" y1="375" x2="290" y2="375" stroke="#919191" strokeWidth="3" strokeLinecap="round" />
             <line x1="250" y1="345" x2="250" y2="375" stroke="#919191" strokeWidth="2" />
 

@@ -574,7 +574,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 6,
     rarityLabel: 'Panne de firmware (6/10)',
-    solutionSummary: 'Bug connu lors de l application d une mélodie personnalisée dans le configurateur AM32 qui réinitialise la puissance de démarrage (Startup Ramp-Up Power) à 0.4% au lieu de 16%. Reconnecter l ESC à l ESC-Configurator pour AM32, réajuster la valeur "Ramp-up Power" à 16% et vérifier que le "Motor Timing" est positionné sur "Auto" ou 22.5° pour les moteurs 2207 1950KV.',
+    solutionSummary: 'Bug connu lors de l’application d’une mélodie personnalisée dans le configurateur AM32 qui réinitialise la puissance de démarrage (Startup Ramp-Up Power) à 0.4% au lieu de 16%. Reconnecter l’ESC à l’ESC-Configurator pour AM32, réajuster la valeur "Ramp-up Power" à 16% et vérifier que le "Motor Timing" est positionné sur "Auto" ou 22.5° pour les moteurs 2207 1950KV.',
     tags: ["Foxeer","Reaper 65A","AM32","Moteur Saccade","Ramp-up Power","WEareFPV"],
   },
   {
@@ -598,7 +598,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 9,
     rarityLabel: 'Panne très fréquente (9/10)',
-    solutionSummary: 'Corruption des fichiers système sur la carte MicroSD d origine fournie avec la radio. Remplacer impérativement la carte par une SanDisk ou Samsung classe 10 (16 ou 32Go max formatée en FAT32). Télécharger le pack "SD Card Contents" correspondant exactement à la version EdgeTX (ex: v2.10.x), copier les dossiers `MODELS`, `RADIO`, `SOUNDS` et `THEMES`. Vérifier également l absence de nappe interne débranchée.',
+    solutionSummary: 'Corruption des fichiers système sur la carte MicroSD d’origine fournie avec la radio. Remplacer impérativement la carte par une SanDisk ou Samsung classe 10 (16 ou 32Go max formatée en FAT32). Télécharger le pack "SD Card Contents" correspondant exactement à la version EdgeTX (ex: v2.10.x), copier les dossiers `MODELS`, `RADIO`, `SOUNDS` et `THEMES`. Vérifier également l’absence de nappe interne débranchée.',
     tags: ["RadioMaster","EdgeTX","Emergency Mode","Carte MicroSD","Corruption","RCGroups"],
   },
   {
@@ -622,7 +622,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 7,
     rarityLabel: 'Panne connue (7/10)',
-    solutionSummary: 'Le capteur infrarouge entre les lentilles est trompé par la mousse faciale aftermarket ou la transpiration et éteint les dalles OLED. Séquence de déblocage à l aveugle via le joystick 5D (sans écran) : Bas (clic) -> Droite -> Droite -> Bas (clic) -> Bas (clic) -> Gauche -> Bas (clic) -> Avant -> Bas (clic) pour désactiver le sensor. Pour les versions chauffantes, contacter Caddx pour le kit dissipateur thermique noir.',
+    solutionSummary: 'Le capteur infrarouge entre les lentilles est trompé par la mousse faciale aftermarket ou la transpiration et éteint les dalles OLED. Séquence de déblocage à l’aveugle via le joystick 5D (sans écran) : Bas (clic) -> Droite -> Droite -> Bas (clic) -> Bas (clic) -> Gauche -> Bas (clic) -> Avant -> Bas (clic) pour désactiver le sensor. Pour les versions chauffantes, contacter Caddx pour le kit dissipateur thermique noir.',
     tags: ["Walksnail","Goggles X","Écran Noir","Capteur Proximité","Joystick 5D","Reddit r/fpv"],
   },
   {
@@ -646,7 +646,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 8,
     rarityLabel: 'Panne fréquente (8/10)',
-    solutionSummary: 'Incompatibilité du protocole binaire M10 sous ancien firmware et interférences VTX. Mettre à jour vers Betaflight 4.5 qui gère nativement l Auto-Config M10. Dans le CLI : `set gps_provider = UBLOX`, `set gps_auto_config = ON`, `set gps_ublox_use_galileo = ON`. Si l acquisition échoue sur F405, forcer la vitesse du port UART à 57600 bauds au lieu de 115200 et éloigner le GPS du VTX d au moins 4cm.',
+    solutionSummary: 'Incompatibilité du protocole binaire M10 sous ancien firmware et interférences VTX. Mettre à jour vers Betaflight 4.5 qui gère nativement l’Auto-Config M10. Dans le CLI : `set gps_provider = UBLOX`, `set gps_auto_config = ON`, `set gps_ublox_use_galileo = ON`. Si l’acquisition échoue sur F405, forcer la vitesse du port UART à 57600 bauds au lieu de 115200 et éloigner le GPS du VTX d’au moins 4cm.',
     tags: ["Matek","M10Q","GPS","0 Satellites","Betaflight 4.5","UBLOX","Baud 57600","RCGroups"],
   },
   {
@@ -670,12 +670,12 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 8,
     rarityLabel: 'Panne fréquente (8/10)',
-    solutionSummary: 'Asymétrie de puissance de transmission entre le TX radio (250mW+) et le petit récepteur (10-50mW) : la liaison montante reste à 100% mais la liaison descendante de télémétrie décroche. Dans le script LUA ExpressLRS de la radio, régler le Telemetry Ratio sur "Std" ou "1:64" (éviter Race ou Off avec le Dynamic Power). Vérifier que l interrupteur d armement est bien sur AUX1 High.',
+    solutionSummary: 'Asymétrie de puissance de transmission entre le TX radio (250mW+) et le petit récepteur (10-50mW) : la liaison montante reste à 100% mais la liaison descendante de télémétrie décroche. Dans le script LUA ExpressLRS de la radio, régler le Telemetry Ratio sur "Std" ou "1:64" (éviter Race ou Off avec le Dynamic Power). Vérifier que l’interrupteur d’armement est bien sur AUX1 High.',
     tags: ["RadioMaster","ExpressLRS","Telemetry Lost","Dynamic Power","EdgeTX","AUX1","IntoFPV"],
   },
   {
     id: 'post-watch-1795370099801-474',
-    title: '[VEILLE Reddit r/fpv] DJI O3 Air Unit : Bloqué en "Low Power State" permanent et 0.0V affiché dans l OSD',
+    title: '[VEILLE Reddit r/fpv] DJI O3 Air Unit : Bloqué en "Low Power State" permanent et 0.0V affiché dans l’OSD',
     category: 'vtx',
     categoryName: 'Système Vidéo FPV',
     productName: 'DJI O3 Air Unit HD',
@@ -694,12 +694,12 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 9,
     rarityLabel: 'Erreur de câblage très courante (9/10)',
-    solutionSummary: 'L O3 ne reçoit pas la télémétrie MSP d armement depuis la FC. Cause : inversion des fils série ou mauvais UART. Brancher impérativement FC TX vers O3 RX et FC RX vers O3 TX. Dans l onglet Ports de Betaflight, activer "VTX (MSP + Displayport)" sur l UART correspondant à 115200 bauds. Si la tension OSD indique 0.0V, la liaison série est rompue.',
+    solutionSummary: 'L O3 ne reçoit pas la télémétrie MSP d’armement depuis la FC. Cause : inversion des fils série ou mauvais UART. Brancher impérativement FC TX vers O3 RX et FC RX vers O3 TX. Dans l’onglet Ports de Betaflight, activer "VTX (MSP + Displayport)" sur l’UART correspondant à 115200 bauds. Si la tension OSD indique 0.0V, la liaison série est rompue.',
     tags: ["DJI O3","Low Power Mode","OSD 0.0V","MSP Displayport","UART TX RX","Reddit r/fpv"],
   },
   {
     id: 'post-watch-1795362866755-550',
-    title: '[VEILLE GitHub Betaflight] FC F405 / F722 : Empêchement d armement "RPMFILTER" au branchement LiPo 6S',
+    title: '[VEILLE GitHub Betaflight] FC F405 / F722 : Empêchement d’armement "RPMFILTER" au branchement LiPo 6S',
     category: 'fc',
     categoryName: 'Contrôleur de Vol (FC)',
     productName: 'Contrôleur de Vol Betaflight F405 / F722',
@@ -718,7 +718,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 9,
     rarityLabel: 'Panne de configuration classique (9/10)',
-    solutionSummary: 'L ESC ne transmet pas le retour télémétrie eRPM sur les 4 phases avant le timeout d armement. Dans Betaflight, passer en DSHOT300 au lieu de DSHOT600 pour réduire les erreurs de trames UART sur les processeurs F405 sous forte charge CPU.',
+    solutionSummary: 'L ESC ne transmet pas le retour télémétrie eRPM sur les 4 phases avant le timeout d’armement. Dans Betaflight, passer en DSHOT300 au lieu de DSHOT600 pour réduire les erreurs de trames UART sur les processeurs F405 sous forte charge CPU.',
     tags: ["Betaflight","RPMFILTER","Arming Flags","DSHOT300","Télémétrie ESC","GitHub"],
   },
   {
@@ -741,8 +741,8 @@ export const FORUM_POSTS: CommunityPost[] = [
     isResolved: true,
     resolvedWithAI: true,
     rarityIndex: 5,
-    rarityLabel: 'Panne d usure mécanique (5/10)',
-    solutionSummary: 'Rondelle de calage en laiton au pied de la cloche écrasée par la pression axiale des hélices. Remplacer la rondelle d origine par une rondelle de calage inox de précision 3x5x0.1mm sous la vis de retenue d axe pour supprimer le jeu sans freiner les roulements 684zz.',
+    rarityLabel: 'Panne d’usure mécanique (5/10)',
+    solutionSummary: 'Rondelle de calage en laiton au pied de la cloche écrasée par la pression axiale des hélices. Remplacer la rondelle d’origine par une rondelle de calage inox de précision 3x5x0.1mm sous la vis de retenue d’axe pour supprimer le jeu sans freiner les roulements 684zz.',
     tags: ["EMAX","ECO II","Multi-Motors","Jeu Axial","Roulements 684zz","Rondelle Calage","RCGroups"],
   },
   {
@@ -766,7 +766,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 8,
     rarityLabel: 'Panne fréquente (8/10)',
-    solutionSummary: 'Perte de synchronisation de démagnétisation sur les moteurs 2207. Flasher les ESCs sous Bluejay 48kHz, régler Demag Compensation = High, remonter le Motor Idle Throttle de 5.5% à 6.8% dans Betaflight et s assurer de la présence du condensateur Low-ESR 35V 1000uF soudé au plus près des pads d alimentation.',
+    solutionSummary: 'Perte de synchronisation de démagnétisation sur les moteurs 2207. Flasher les ESCs sous Bluejay 48kHz, régler Demag Compensation = High, remonter le Motor Idle Throttle de 5.5% à 6.8% dans Betaflight et s’assurer de la présence du condensateur Low-ESR 35V 1000uF soudé au plus près des pads d’alimentation.',
     tags: ["SpeedyBee","Desync","Death Roll","Bluejay","Demag","Condensateur","RCGroups"],
   },
   {
@@ -795,7 +795,7 @@ export const FORUM_POSTS: CommunityPost[] = [
   },
   {
     id: 'post-watch-1795362866755-494',
-    title: '[VEILLE Reddit r/fpv] Walksnail Avatar HD Pro / V2 : Écran noir et coupure thermique au sol sans flux d air',
+    title: '[VEILLE Reddit r/fpv] Walksnail Avatar HD Pro / V2 : Écran noir et coupure thermique au sol sans flux d’air',
     category: 'vtx',
     categoryName: 'Système Vidéo FPV',
     productName: 'Walksnail Avatar HD Pro VTX V2',
@@ -814,7 +814,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 8,
     rarityLabel: 'Panne classique (8/10)',
-    solutionSummary: 'Mise en sécurité thermique du VTX dépassant 100°C au sol. Activer l option "Low Power Disarm" (Standby Mode) dans les paramètres OSD des lunettes pour réduire la puissance à 25mW tant que le quad n est pas armé, et vérifier que la nappe MIPI de la caméra est fermement verrouillée par la bague noire avec un point de colle B7000.',
+    solutionSummary: 'Mise en sécurité thermique du VTX dépassant 100 °C au sol. Activer l’option "Low Power Disarm" (Standby Mode) dans les paramètres OSD des lunettes pour réduire la puissance à 25mW tant que le quad n’est pas armé, et vérifier que la nappe MIPI de la caméra est fermement verrouillée par la bague noire avec un point de colle B7000.',
     tags: ["Walksnail","Avatar HD","Écran Noir","Surchauffe","Low Power Disarm","MIPI","Reddit r/fpv"],
   },
   {
@@ -838,7 +838,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 7,
     rarityLabel: 'Panne courante (7/10)',
-    solutionSummary: 'Firmware mismatch entre l émetteur TX et le récepteur d usine. Procédure de secours : maintenir le bouton bind enfoncé pendant 30 secondes sous tension pour forcer le mode Emergency Recovery Bootloader (LED alternant rouge/vert), puis lancer la mise à jour OTA automatique depuis TBS Agent X ou le script LUA de la radio.',
+    solutionSummary: 'Firmware mismatch entre l’émetteur TX et le récepteur d’usine. Procédure de secours : maintenir le bouton bind enfoncé pendant 30 secondes sous tension pour forcer le mode Emergency Recovery Bootloader (LED alternant rouge/vert), puis lancer la mise à jour OTA automatique depuis TBS Agent X ou le script LUA de la radio.',
     tags: ["TBS","Crossfire","Nano RX","Solid Red LED","Emergency Bootloader","Bind","IntoFPV"],
   },
   {
@@ -861,8 +861,8 @@ export const FORUM_POSTS: CommunityPost[] = [
     isResolved: true,
     resolvedWithAI: true,
     rarityIndex: 6,
-    rarityLabel: 'Panne d usure mécanique (6/10)',
-    solutionSummary: 'Rondelle de calage (shim washer) d origine usée au pied de la cloche. Ajout d une rondelle de calage inox 3x5x0.1mm sous le clip C / vis de retenue d axe pour éliminer le jeu axial sans bloquer la rotation.',
+    rarityLabel: 'Panne d’usure mécanique (6/10)',
+    solutionSummary: 'Rondelle de calage (shim washer) d’origine usée au pied de la cloche. Ajout d’une rondelle de calage inox 3x5x0.1mm sous le clip C / vis de retenue d’axe pour éliminer le jeu axial sans bloquer la rotation.',
     tags: ["EMAX","ECO II","Jeu Axial","Roulements","Rondelle Calage","RCGroups"],
   },
   {
@@ -886,7 +886,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 5,
     rarityLabel: 'Panne modérée (5/10)',
-    solutionSummary: 'Le câble coaxial MIPI entre le capteur caméra et le Vista s est déconnecté du connecteur ZIF suite à un choc sans arrachement. Reclipser fermement la bague plastique noire du connecteur avec un point de colle B7000.',
+    solutionSummary: 'Le câble coaxial MIPI entre le capteur caméra et le Vista s’est déconnecté du connecteur ZIF suite à un choc sans arrachement. Reclipser fermement la bague plastique noire du connecteur avec un point de colle B7000.',
     tags: ["Caddx","Vista","Câble MIPI","Écran Noir","DJI HD","Reddit r/fpv"],
   },
   {
@@ -934,7 +934,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 7,
     rarityLabel: 'Panne courante (7/10)',
-    solutionSummary: 'Antenne en T d usine pincée contre le carbone du bras arrière créant un court-circuit capacitif. Remplacement de l antenne U.FL 2.4GHz avec support TPU sur le standoff arrière et mise à jour ExpressLRS en v3.3.2.',
+    solutionSummary: 'Antenne en T d’usine pincée contre le carbone du bras arrière créant un court-circuit capacitif. Remplacement de l’antenne U.FL 2.4GHz avec support TPU sur le standoff arrière et mise à jour ExpressLRS en v3.3.2.',
     tags: ["RadioMaster","RP1","ELRS","Failsafe","Antenne","IntoFPV"],
   },
   {
@@ -982,7 +982,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 8, // 8/10 : Panne classique / fréquente
     rarityLabel: 'Panne fréquente (8/10)',
-    solutionSummary: 'Problème de demag compensation sur l ESC. Flash Bluejay 48kHz avec PWM frequency synchronisée à 24kHz pour moteurs à fort couple 2207 et Demag réglé sur High.',
+    solutionSummary: 'Problème de demag compensation sur l’ESC. Flash Bluejay 48kHz avec PWM frequency synchronisée à 24kHz pour moteurs à fort couple 2207 et Demag réglé sur High.',
     tags: ['Betaflight', 'Bluejay', 'Desync', 'ESC 4in1', 'Crash'],
   },
   {
@@ -1006,7 +1006,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 9, // 9/10 : Panne très fréquente (mauvais paramétrage Low Power)
     rarityLabel: 'Panne très fréquente (9/10)',
-    solutionSummary: 'Activer le mode Low Power au sol dans les lunettes DJI Goggles (paramètres Transmission > Low Power State: ON jusqu à armement de la FC via liaison MSP Betaflight).',
+    solutionSummary: 'Activer le mode Low Power au sol dans les lunettes DJI Goggles (paramètres Transmission > Low Power State: ON jusqu’à armement de la FC via liaison MSP Betaflight).',
     tags: ['DJI O3', 'Surchauffe', 'HD', 'Goggles 2', 'Betaflight MSP'],
   },
   {
@@ -1030,7 +1030,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 2, // 2/10 : Panne très rare (décollement d'aimant net)
     rarityLabel: 'Panne très rare (2/10)',
-    solutionSummary: 'L aimant n°4 avait glissé d un demi-millimètre suite à un choc contre un pilier sans casser la cloche. Recollage précis à l époxy araldite 2 composants après alignement mécanique.',
+    solutionSummary: 'L aimant n°4 avait glissé d’un demi-millimètre suite à un choc contre un pilier sans casser la cloche. Recollage précis à l’époxy araldite 2 composants après alignement mécanique.',
     tags: ['T-Motor', 'F60 PRO', 'Aimant', 'Vibration', 'Réparation Cloche'],
   },
   {
@@ -1054,7 +1054,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 10, // 10/10 : Panne ultra-fréquente
     rarityLabel: 'Panne classique (10/10)',
-    solutionSummary: 'Soudure froide sur la phase centrale (B). Refaite au fer 380°C avec étain plombé 60/40 et apport de flux. Vérifier également dans Bluejay que le Startup Power est à 0.125 minimum.',
+    solutionSummary: 'Soudure froide sur la phase centrale (B). Refaite au fer 380 °C avec étain plombé 60/40 et apport de flux. Vérifier également dans Bluejay que le Startup Power est à 0.125 minimum.',
     tags: ['T-Motor', 'Stuttering', 'Soudure', 'Phase', 'Bluejay'],
   },
   {
@@ -1078,12 +1078,12 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 1, // 1/10 : Panne ultra-rare
     rarityLabel: 'Panne ultra-rare (1/10)',
-    solutionSummary: 'Diagnostic IA validé au microscope : micro-fissure radiale dans la cage interne du roulement inférieur suite à une onde de choc sur l axe titane. Remplacement par roulement EZO haute vitesse.',
+    solutionSummary: 'Diagnostic IA validé au microscope : micro-fissure radiale dans la cage interne du roulement inférieur suite à une onde de choc sur l’axe titane. Remplacement par roulement EZO haute vitesse.',
     tags: ['RCinPower', 'GTS V3', 'Roulement', 'Micro-fissure', 'Exotique'],
   },
   {
     id: 'post-6',
-    title: '[RÉSOLU AVEC IA] EMAX ECO II 2207 : Broutement à bas régime après atterrissage dans l herbe humide',
+    title: '[RÉSOLU AVEC IA] EMAX ECO II 2207 : Broutement à bas régime après atterrissage dans l’herbe humide',
     category: 'motors',
     categoryName: 'Moteurs Brushless',
     productName: 'EMAX ECO II 2207 1900KV',
@@ -1102,7 +1102,7 @@ export const FORUM_POSTS: CommunityPost[] = [
     resolvedWithAI: true,
     rarityIndex: 7, // 7/10 : Panne courante
     rarityLabel: 'Panne courante (7/10)',
-    solutionSummary: 'Oxydation superficielle entre deux brins de cuivre au niveau de la sortie de bobinage. Nettoyage à l alcool isopropylique (IPA 99.9%) avec brosse douce et séchage complet.',
+    solutionSummary: 'Oxydation superficielle entre deux brins de cuivre au niveau de la sortie de bobinage. Nettoyage à l’alcool isopropylique (IPA 99.9%) avec brosse douce et séchage complet.',
     tags: ['EMAX', 'Humidité', 'Oxydation', 'Nettoyage'],
   },
   {

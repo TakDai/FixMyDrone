@@ -34,7 +34,7 @@ const COMMON_FPV_TOOLS = [
   'Smoke Stopper / Fusible LiPo',
   'Betaflight Configurator (CLI)',
   'Pince brucelle de précision',
-  'Loupe d atelier / Microscope',
+  'Loupe d’atelier / Microscope',
   'Frein filet bleu (Loctite 243)',
   'Gaine thermorétractable',
   'Testeur de moteur servo',
@@ -99,8 +99,8 @@ export function DetailedFixReportModal({
   };
 
   const modalContent = (
-    <div className="fixed inset-0 z-[99999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white rounded-3xl border-2 border-black max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-[99999] bg-black/75 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+      <div className="bg-white rounded-3xl border-2 border-dashed border-trait max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
         {/* EN-TÊTE DE LA MODALE */}
         <div className="p-4 sm:p-5 border-b border-neutral-200 bg-neutral-50/90 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
@@ -109,10 +109,10 @@ export function DetailedFixReportModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-black text-white">
-                  RAPPORT D ATELIER PILOTE
+                <span className="text-[13px] font-black px-2 py-0.5 rounded bg-black text-white">
+                  RAPPORT D’ATELIER PILOTE
                 </span>
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 border border-emerald-500/30">
+                <span className="text-[13px] font-black px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 border border-emerald-500/30">
                   +150 XP & BADGE À LA CLÉ
                 </span>
               </div>
@@ -135,29 +135,29 @@ export function DetailedFixReportModal({
           {/* Rappel du matériel dépanné */}
           <div className="p-3.5 rounded-2xl bg-neutral-900 text-white flex items-center justify-between gap-3 text-xs">
             <div>
-              <span className="text-[10px] uppercase font-bold text-neutral-400 block">
+              <span className="text-[13px] font-bold text-neutral-400 block">
                 Composant Dépanné :
               </span>
               <span className="font-black text-sm text-white">
                 {modelExact || componentName}
               </span>
               {serialNumber && (
-                <span className="text-[10px] font-mono text-amber-300 block">
+                <span className="text-[13px] font-mono text-amber-300 block">
                   Lot / S/N : {serialNumber}
                 </span>
               )}
             </div>
             <div className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-right">
-              <span className="text-[10px] text-neutral-300 block">Récompense Pilote</span>
+              <span className="text-[13px] text-neutral-300 block">Récompense Pilote</span>
               <span className="text-xs font-black text-emerald-400">+150 XP</span>
             </div>
           </div>
 
           {/* 1. Cause exacte de la panne */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-neutral-800 flex items-center justify-between">
+            <label className="text-xs font-black text-neutral-800 flex items-center justify-between">
               <span>1. Cause exacte constatée lors du dépannage * :</span>
-              <span className="text-[10px] text-neutral-400 font-normal">Chirurgical et précis</span>
+              <span className="text-[13px] text-neutral-400 font-normal">Chirurgical et précis</span>
             </label>
             <textarea
               required
@@ -172,7 +172,7 @@ export function DetailedFixReportModal({
           {/* 2. Difficulté ressentie (1 à 10) & Temps passé */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-black uppercase tracking-wider text-neutral-800 flex items-center justify-between">
+              <label className="text-xs font-black text-neutral-800 flex items-center justify-between">
                 <span>2. Difficulté éprouvée (1 à 10) :</span>
                 <span className="font-mono font-bold text-black">{perceivedDifficulty}/10</span>
               </label>
@@ -184,7 +184,7 @@ export function DetailedFixReportModal({
                 onChange={(e) => setPerceivedDifficulty(Number(e.target.value))}
                 className="w-full accent-black cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-neutral-400 font-semibold">
+              <div className="flex justify-between text-[13px] text-neutral-400 font-semibold">
                 <span>1/10 (Très facile)</span>
                 <span>5/10 (Moyen)</span>
                 <span>10/10 (Expert)</span>
@@ -192,7 +192,7 @@ export function DetailedFixReportModal({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-black uppercase tracking-wider text-neutral-800 flex items-center justify-between">
+              <label className="text-xs font-black text-neutral-800 flex items-center justify-between">
                 <span>3. Temps passé pour réparer :</span>
                 <span className="font-mono font-bold text-black">{timeSpentMinutes} min</span>
               </label>
@@ -211,7 +211,7 @@ export function DetailedFixReportModal({
 
           {/* 4. Outils et matériel utilisés */}
           <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-wider text-neutral-800 block">
+            <label className="text-xs font-black text-neutral-800 block">
               4. Outils & matériel ayant servi à la résolution :
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-2 gap-2">
@@ -222,9 +222,9 @@ export function DetailedFixReportModal({
                     type="button"
                     key={tool}
                     onClick={() => toggleTool(tool)}
-                    className={`p-2 rounded-xl text-[11px] font-bold border text-left transition-all flex items-center gap-2 ${
+                    className={`p-2 rounded-xl text-[14px] font-bold border text-left transition-all flex items-center gap-2 ${
                       isChecked
-                        ? 'border-black bg-neutral-50 text-black shadow-2xs'
+                        ? 'border-black bg-neutral-50 text-black'
                         : 'border-neutral-200 text-neutral-600 hover:border-neutral-400 bg-white'
                     }`}
                   >
@@ -244,7 +244,7 @@ export function DetailedFixReportModal({
 
           {/* 5. Astuce / Conseil clé pour la communauté */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-neutral-800 block">
+            <label className="text-xs font-black text-neutral-800 block">
               5. Astuce clé pour sauver un autre pilote ayant cette même panne :
             </label>
             <input
@@ -258,9 +258,9 @@ export function DetailedFixReportModal({
 
           {/* 6. Pièce de remplacement (facultatif) */}
           <div className="space-y-1.5">
-            <label className="text-xs font-black uppercase tracking-wider text-neutral-800 flex items-center justify-between">
+            <label className="text-xs font-black text-neutral-800 flex items-center justify-between">
               <span>6. Pièce de remplacement exacte (facultatif) :</span>
-              <span className="text-[10px] text-neutral-400">Pour le suivi des pièces</span>
+              <span className="text-[13px] text-neutral-400">Pour le suivi des pièces</span>
             </label>
             <input
               type="text"
@@ -289,7 +289,7 @@ export function DetailedFixReportModal({
               <button
                 type="submit"
                 disabled={isSubmitting || !exactRootCause.trim()}
-                className="flex-1 sm:flex-initial px-5 py-2.5 text-xs font-black uppercase tracking-wider bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center justify-center gap-2 shadow-xs"
+                className="flex-1 sm:flex-initial px-5 py-2.5 text-xs font-black bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>

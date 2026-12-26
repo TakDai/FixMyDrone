@@ -49,7 +49,7 @@ export function FigmaHeader({
         <div className="flex items-center">
           <button
             onClick={onOpenFPVIntro}
-            className="px-6 py-2.5 rounded-xl border-[1.5px] border-dashed border-black text-black text-lg sm:text-xl font-light italic tracking-tight hover:bg-zinc-50 transition-colors cursor-pointer shadow-sm"
+            className="px-6 py-2.5 rounded-xl border-[1.5px] border-dashed border-black text-black text-lg sm:text-xl font-light italic hover:bg-zinc-50 transition-colors cursor-pointer"
           >
             C&apos;est quoi le FPV ?
           </button>
@@ -57,10 +57,10 @@ export function FigmaHeader({
 
         {/* Partie Centrale : Logo FixMyQuad / FixMyDrone */}
         <div className="text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extralight tracking-tight text-black font-sans">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extralight text-black font-sans">
             FixMy<span className="font-light">Quad</span>
           </h1>
-          <div className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 -mt-1 font-mono">
+          <div className="text-[13px] text-zinc-400 -mt-1 font-mono">
             fixmydrone.fr • Community & Fixes
           </div>
         </div>
@@ -95,11 +95,11 @@ export function FigmaHeader({
                 <span className="text-sm font-semibold text-black leading-tight">
                   {currentUser.callsign}
                 </span>
-                <span className="text-[10px] text-zinc-500 font-mono">Pilote connecté</span>
+                <span className="text-[13px] text-zinc-500 font-mono">Pilote connecté</span>
               </div>
               <button
                 onClick={onLogout}
-                className="px-3 py-1.5 rounded-lg bg-[#ededed] hover:bg-[#dcdcdc] text-black border border-black text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-[#ededed] hover:bg-[#dcdcdc] text-black border border-black text-xs font-bold transition-colors cursor-pointer"
               >
                 DÉCONNEXION
               </button>
@@ -110,7 +110,7 @@ export function FigmaHeader({
               <div className="flex flex-col space-y-1">
                 {/* Champ Utilisateur */}
                 <div className="flex items-center gap-1.5">
-                  <label className="text-[11px] font-bold text-black w-20 text-right">
+                  <label className="text-[14px] font-bold text-black w-20 text-right">
                     Utilisateur
                   </label>
                   <input
@@ -124,7 +124,7 @@ export function FigmaHeader({
 
                 {/* Champ mot de passe */}
                 <div className="flex items-center gap-1.5">
-                  <label className="text-[11px] font-bold text-black w-20 text-right">
+                  <label className="text-[14px] font-bold text-black w-20 text-right">
                     mot de passe
                   </label>
                   <input
@@ -141,7 +141,7 @@ export function FigmaHeader({
                   <a
                     href="#forgot"
                     onClick={(e) => { e.preventDefault(); alert("Un lien de réinitialisation vous sera envoyé."); }}
-                    className="text-[9px] text-zinc-500 italic hover:underline"
+                    className="text-[13px] text-zinc-500 italic hover:underline"
                   >
                     mot de passe oublié ?
                   </a>
@@ -152,14 +152,14 @@ export function FigmaHeader({
               <div className="flex flex-col space-y-1 ml-1">
                 <button
                   type="submit"
-                  className="px-3 py-1 rounded-lg bg-[#ededed] hover:bg-[#dcdcdc] text-black border border-black text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
+                  className="px-3 py-1 rounded-lg bg-[#ededed] hover:bg-[#dcdcdc] text-black border border-black text-[14px] font-bold transition-colors cursor-pointer"
                 >
                   CONNEXION
                 </button>
                 <button
                   type="button"
                   onClick={onOpenRegisterModal}
-                  className="px-3 py-1 rounded-lg bg-[#ffffff] hover:bg-[#ededed] text-black border border-black text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-xs"
+                  className="px-3 py-1 rounded-lg bg-[#ffffff] hover:bg-[#ededed] text-black border border-black text-[14px] font-bold transition-colors cursor-pointer"
                 >
                   S&apos;INSCRIRE
                 </button>

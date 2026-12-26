@@ -190,12 +190,12 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
       </button>
 
       <div className="border-b-[1.5px] border-dashed border-black pb-4 mb-5 pr-8">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1">
+        <div className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-1">
           <span>{component.category}</span>
           <span>•</span>
           <span className="font-bold text-black">{component.model}</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-black">
+        <h2 className="text-2xl sm:text-3xl font-light text-black">
           {component.name}
         </h2>
         <p className="text-xs text-zinc-600 mt-1 italic">
@@ -240,7 +240,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
     return (
       <div
         onClick={onClose}
-        className="fixed inset-0 z-50 flex items-start lg:items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none overflow-y-auto"
+        className="fixed inset-0 z-50 flex items-start lg:items-center justify-center p-4 bg-black/60 select-none overflow-y-auto"
       >
         <TroubleshootWizard
           component={component}
@@ -260,11 +260,11 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 select-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 sm:p-8 shadow-2xl animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto transition-all"
+        className="relative w-full max-w-2xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 sm:p-8 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto transition-all"
       >
         {headerBlock}
 
@@ -272,10 +272,10 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
         {selectedIntent === null && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-mono uppercase tracking-wider font-bold text-black">
+              <p className="text-xs font-mono font-bold text-black">
                 Que recherchez-vous pour ce composant ?
               </p>
-              <span className="text-[10px] font-mono text-zinc-500">
+              <span className="text-[13px] font-mono text-zinc-500">
                 Étape 1 / 2
               </span>
             </div>
@@ -286,7 +286,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                   key={cat.id}
                   onClick={() => setSelectedIntent(cat.id)}
                   className={`group w-full text-left p-4 rounded-2xl border-[1.5px] border-dashed border-black/70 hover:border-solid hover:border-black transition-all cursor-pointer flex items-center justify-between gap-4 ${
-                    cat.accentClass || 'bg-zinc-50/70 hover:bg-white hover:shadow-md'
+                    cat.accentClass || 'bg-zinc-50/70 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
@@ -299,7 +299,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                           {cat.title}
                         </h3>
                         {cat.badge && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black text-white">
+                          <span className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-black text-white">
                             {cat.badge}
                           </span>
                         )}
@@ -329,7 +329,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                     <Cpu className="w-4 h-4" />
                     <span>Renseignez la marque et le modèle</span>
                   </div>
-                  <p className="text-[11px] text-zinc-600 leading-relaxed">
+                  <p className="text-[14px] text-zinc-600 leading-relaxed">
                     Accédez à la fiche technique récapitulative complète (KV, poids, dimensions, alimentation) et au lien direct vers Multi-Motors.fr ou le site constructeur.
                   </p>
 
@@ -340,7 +340,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                           key={b.id}
                           type="button"
                           onClick={() => setSpecsBrand(b.name)}
-                          className={`px-2.5 py-1 rounded-full border text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                          className={`px-2.5 py-1 rounded-full border text-[13px] font-mono font-bold transition-colors cursor-pointer ${
                             specsBrand.toLowerCase() === b.name.toLowerCase()
                               ? 'bg-black text-white border-black'
                               : 'bg-white text-black border-zinc-300 hover:border-black'
@@ -354,7 +354,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[10px] font-mono uppercase text-zinc-500 mb-1">
+                      <label className="block text-[13px] font-mono text-zinc-500 mb-1">
                         Marque
                       </label>
                       <input
@@ -366,7 +366,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-mono uppercase text-zinc-500 mb-1">
+                      <label className="block text-[13px] font-mono text-zinc-500 mb-1">
                         Modèle / Référence
                       </label>
                       <input
@@ -421,7 +421,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
 
                 {targetId === 'motors' && matchingSpecMotors.length > 0 && (
                   <div className="space-y-2">
-                    <div className="text-[10px] font-mono uppercase font-bold text-zinc-500">
+                    <div className="text-[13px] font-mono font-bold text-zinc-500">
                       Moteurs correspondants (cliquez pour ouvrir la fiche récapitulative)
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1">
@@ -440,10 +440,10 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                             className="w-9 h-9 rounded-lg object-contain bg-zinc-50 border border-zinc-200 p-0.5 shrink-0"
                           />
                           <div className="min-w-0 flex-1">
-                            <div className="font-bold text-black text-[11px] truncate">
+                            <div className="font-bold text-black text-[14px] truncate">
                               {m.fullName}
                             </div>
-                            <div className="text-[10px] font-mono text-zinc-500">
+                            <div className="text-[13px] font-mono text-zinc-500">
                               {m.classe} • {m.kv}KV • {m.lipo} • {m.poids}
                             </div>
                           </div>
@@ -455,7 +455,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                 )}
 
                 <div className="pt-2 border-t border-zinc-200 space-y-2">
-                  <div className="text-[10px] font-mono uppercase font-bold text-zinc-500">
+                  <div className="text-[13px] font-mono font-bold text-zinc-500">
                     Repères généraux ({component.name})
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -478,19 +478,19 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
               <div className="space-y-4 text-xs">
                 <div className="grid grid-cols-3 gap-3">
                   <div className="p-3.5 rounded-2xl border border-black/20 bg-zinc-50 text-center">
-                    <div className="text-[10px] font-mono uppercase text-zinc-500">Fiabilité</div>
+                    <div className="text-[13px] font-mono text-zinc-500">Fiabilité</div>
                     <div className="text-xl font-black text-black mt-0.5">
                       {reliabilityStats.overallReliabilityScore}/10
                     </div>
                   </div>
                   <div className="p-3.5 rounded-2xl border border-black/20 bg-zinc-50 text-center">
-                    <div className="text-[10px] font-mono uppercase text-zinc-500">Taux de résolution</div>
+                    <div className="text-[13px] font-mono text-zinc-500">Taux de résolution</div>
                     <div className="text-xl font-black text-emerald-700 mt-0.5">
                       {reliabilityStats.resolutionSuccessRate}%
                     </div>
                   </div>
                   <div className="p-3.5 rounded-2xl border border-black/20 bg-zinc-50 text-center">
-                    <div className="text-[10px] font-mono uppercase text-zinc-500">Retours terrain</div>
+                    <div className="text-[13px] font-mono text-zinc-500">Retours terrain</div>
                     <div className="text-xl font-black text-black mt-0.5">
                       {reliabilityStats.totalReportedIncidents}
                     </div>
@@ -512,14 +512,14 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                 )}
 
                 {reliabilityStats.topFailureCauses.length > 0 && (
-                  <div className="p-4 rounded-2xl border border-zinc-200 bg-zinc-50/70 space-y-2.5">
+                  <div className="p-4 rounded-2xl border-2 border-dashed border-trait bg-zinc-50/70 space-y-2.5">
                     <div className="font-bold text-black flex items-center gap-1.5">
                       <TrendingUp className="w-4 h-4" />
                       <span>Ce qui revient le plus souvent dans les avis</span>
                     </div>
                     <div className="space-y-2">
                       {reliabilityStats.topFailureCauses.slice(0, 3).map((cause, idx) => (
-                        <div key={idx} className="flex items-center justify-between gap-3 text-[11px]">
+                        <div key={idx} className="flex items-center justify-between gap-3 text-[14px]">
                           <span className="text-zinc-700">{cause.cause}</span>
                           <span className="font-mono font-bold text-black shrink-0">
                             {cause.percentage}%
@@ -544,17 +544,17 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <h4 className="font-bold text-sm text-black">{guide.title}</h4>
-                          <p className="text-[11px] text-zinc-500 mt-0.5">{guide.tagline}</p>
+                          <p className="text-[14px] text-zinc-500 mt-0.5">{guide.tagline}</p>
                         </div>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black text-white shrink-0">
+                        <span className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-black text-white shrink-0">
                           {guide.globalIndexLabel}
                         </span>
                       </div>
                       <p className="text-zinc-700 leading-relaxed">{guide.description}</p>
                       {guide.keyRules.length > 0 && (
                         <div className="p-3 rounded-xl bg-white border border-black/15 space-y-1">
-                          <div className="font-bold text-black text-[11px]">Règles clés à vérifier :</div>
-                          <ul className="list-disc pl-4 space-y-1 text-[11px] text-zinc-700">
+                          <div className="font-bold text-black text-[14px]">Règles clés à vérifier :</div>
+                          <ul className="list-disc pl-4 space-y-1 text-[14px] text-zinc-700">
                             {guide.keyRules.map((rule, rIdx) => (
                               <li key={rIdx}>{rule}</li>
                             ))}
@@ -571,7 +571,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
                     <p className="text-zinc-600 leading-relaxed">
                       {component.description}
                     </p>
-                    <p className="text-[11px] text-zinc-500">
+                    <p className="text-[14px] text-zinc-500">
                       Astuce : consultez l’onglet <strong>Specs</strong> pour vérifier les tensions et compatibilités avant câblage, ou lancez le diagnostic guidé ci-dessous pour obtenir une procédure pas-à-pas.
                     </p>
                   </div>
@@ -637,7 +637,7 @@ export function ComponentDetailModal({ component, onClose }: ComponentDetailModa
 
                     <button
                       type="submit"
-                      className="w-full py-3 rounded-xl bg-[#ededed] hover:bg-[#dcdcdc] text-black font-bold border border-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full py-3 rounded-xl bg-[#ededed] hover:bg-[#dcdcdc] text-black font-bold border border-black transition-colors cursor-pointer flex items-center justify-center gap-2"
                     >
                       <Send className="w-4 h-4" />
                       <span>Publier sur FixMyDrone</span>

@@ -48,8 +48,8 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
       ],
       keyRules: [
         'Sur ExpressLRS, la version majeure doit être identique entre radio et RX (ex: v3.x avec v3.x).',
-        'Si vous utilisez une Passphrase de binding, le récepteur se lie automatiquement dès qu il démarre sans manipulation physique.',
-        'Ne jamais alimenter un récepteur avec antenne non clipsée pour éviter d endommager l amplificateur RF.'
+        'Si vous utilisez une Passphrase de binding, le récepteur se lie automatiquement dès qu’il démarre sans manipulation physique.',
+        'Ne jamais alimenter un récepteur avec antenne non clipsée pour éviter d’endommager l’amplificateur RF.'
       ],
       examplesByModel: [
         {
@@ -59,20 +59,20 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
           protocolBadge: 'ExpressLRS 2.4GHz',
           difficultyIndex: 2, // 2/10 : Très simple (WiFi ou 3-Power Cycle)
           difficultyLabel: 'Très facile (2/10)',
-          methodName: 'Méthode WiFi WebUI (10.0.0.1) ou 3 cycles d alimentation',
+          methodName: 'Méthode WiFi WebUI (10.0.0.1) ou 3 cycles d’alimentation',
           estimatedTime: '2 minutes',
           ledBehavior: {
-            binding: 'Double clignotement rapide suivi d une pause',
+            binding: 'Double clignotement rapide suivi d’une pause',
             bound: 'LED orange/bleue allumée fixe continue',
             wifiOrLost: 'Clignotement ultra-rapide (500ms = mode WiFi actif)'
           },
           steps: [
             'Méthode 1 (Recommandée - Passphrase WiFi) : Alimenter le drone et attendre 60 secondes sans allumer la radio. Le récepteur bascule automatiquement en mode WiFi (la LED clignote très vite).',
             'Sur votre smartphone ou PC, connectez-vous au réseau WiFi "ExpressLRS RX" (Mot de passe par défaut : expresslrs).',
-            'Ouvrez le navigateur à l adresse http://10.0.0.1. Dans l onglet Options, renseignez votre "Binding Phrase" identique à celle de votre radio, puis cliquez sur "Save & Reboot".',
-            'Méthode 2 (3 cycles d alimentation) : Branchez et débranchez la LiPo 3 fois de suite rapidement (1s branché, 1s débranché). Au 3ème branchement, la LED fait un double-clignotement : appuyez sur [Bind] dans le script LUA ExpressLRS de votre radio.'
+            'Ouvrez le navigateur à l’adresse http://10.0.0.1. Dans l’onglet Options, renseignez votre "Binding Phrase" identique à celle de votre radio, puis cliquez sur "Save & Reboot".',
+            'Méthode 2 (3 cycles d’alimentation) : Branchez et débranchez la LiPo 3 fois de suite rapidement (1s branché, 1s débranché). Au 3ème branchement, la LED fait un double-clignotement : appuyez sur [Bind] dans le script LUA ExpressLRS de votre radio.'
           ],
-          proTip: 'Avec la Passphrase définie en WiFi, vous n aurez plus jamais besoin de rebinder physiquement ce récepteur même après un crash ou mise à jour.'
+          proTip: 'Avec la Passphrase définie en WiFi, vous n’aurez plus jamais besoin de rebinder physiquement ce récepteur même après un crash ou mise à jour.'
         },
         {
           id: 'rx-betafpv-nano',
@@ -81,7 +81,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
           protocolBadge: 'ExpressLRS 2.4G / 868M',
           difficultyIndex: 3,
           difficultyLabel: 'Facile (3/10)',
-          methodName: 'Cycle d alimentation 3x ou WiFi AP',
+          methodName: 'Cycle d’alimentation 3x ou WiFi AP',
           estimatedTime: '2 minutes',
           ledBehavior: {
             binding: 'Double clignotement synchrone',
@@ -89,7 +89,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
             wifiOrLost: 'Clignotement continu 1 Hz'
           },
           steps: [
-            'Brancher et débrancher l alimentation LiPo 2 fois, puis brancher une 3ème fois.',
+            'Brancher et débrancher l’alimentation LiPo 2 fois, puis brancher une 3ème fois.',
             'Observer la LED verte : elle effectue deux clignotements rapides répétés pour signaler le mode Bind.',
             'Sur la radiocommande, ouvrir le script LUA "ExpressLRS" et sélectionner la ligne [Bind].',
             'La LED verte passe au fixe instantanément pour confirmer la liaison.'
@@ -113,10 +113,10 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
           steps: [
             'Alimenter le récepteur Crossfire. Appuyer brièvement sur le bouton physique "Bind" situé sur le circuit imprimé du Nano RX (la LED verte clignote rapidement).',
             'Sur votre radiocommande (dans le menu Tools > Crossfire LUA), sélectionner votre émetteur Crossfire Micro/Lite TX puis cliquer sur [Bind].',
-            'Si l émetteur affiche "Update Micro RX?", valider OUI : la radiocommande met à jour le firmware du récepteur sans fil (OTA).',
-            'Patienter pendant le transfert (la LED passe au bleu/orange puis redevient verte fixe une fois l appairage validé).'
+            'Si l’émetteur affiche "Update Micro RX?", valider OUI : la radiocommande met à jour le firmware du récepteur sans fil (OTA).',
+            'Patienter pendant le transfert (la LED passe au bleu/orange puis redevient verte fixe une fois l’appairage validé).'
           ],
-          proTip: 'Ne coupez jamais l alimentation pendant la mise à jour OTA automatique entre la radio et le Nano RX.'
+          proTip: 'Ne coupez jamais l’alimentation pendant la mise à jour OTA automatique entre la radio et le Nano RX.'
         },
         {
           id: 'rx-happymodel-ep1',
@@ -133,7 +133,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
             wifiOrLost: 'Flash continu rapide 20Hz'
           },
           steps: [
-            'Alimenter 3 fois de suite pour entrer en mode d appairage matériel.',
+            'Alimenter 3 fois de suite pour entrer en mode d’appairage matériel.',
             'Lancer la commande [Bind] sur le module radio ExpressLRS.',
             'La LED rouge reste allumée fixe dès que la clé de chiffrement est échangée.'
           ],
@@ -155,7 +155,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
           },
           steps: [
             'Maintenir enfoncé le minuscule bouton physique "F/S" sur le récepteur avec une pointe de cure-dent.',
-            'Tout en maintenant le bouton appuyé, brancher la LiPo : les LEDs rouge et verte s allument ensemble pour confirmer le mode Bind.',
+            'Tout en maintenant le bouton appuyé, brancher la LiPo : les LEDs rouge et verte s’allument ensemble pour confirmer le mode Bind.',
             'Relâcher le bouton F/S.',
             'Sur la radiocommande, dans le menu MODEL > Internal RF, sélectionner ACCST D16 puis cliquer sur [Bnd].',
             'Débrancher et rebrancher le drone : seule la LED verte doit rester allumée fixe.'
@@ -173,17 +173,17 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
       componentId: 'motors',
       title: 'Guide Général : Sens de rotation, ordre des 4 moteurs & protocole DSHOT',
       tagline: 'Configuration dans Betaflight et Bluejay / BLHeli pour un vol parfaitement équilibré',
-      description: 'Sur un drone quadricoptère, 2 moteurs tournent en sens horaire (CW) et 2 en sens anti-horaire (CCW). Une inversion d ordre ou de sens de rotation provoque un retournement immédiat dès l armement. Ce guide résume les règles universelles et les réglages de timing.',
+      description: 'Sur un drone quadricoptère, 2 moteurs tournent en sens horaire (CW) et 2 en sens anti-horaire (CCW). Une inversion d’ordre ou de sens de rotation provoque un retournement immédiat dès l’armement. Ce guide résume les règles universelles et les réglages de timing.',
       globalIndex: 4,
       globalIndexLabel: 'Procédure standard (4/10)',
       prerequisites: [
         'Drone connecté en USB à Betaflight Configurator',
         'Hélices OBLIGATOIREMENT retirées des 4 moteurs',
-        'Batterie LiPo branchée pour alimenter l ESC lors du test des moteurs'
+        'Batterie LiPo branchée pour alimenter l’ESC lors du test des moteurs'
       ],
       keyRules: [
-        'Règle d or absolue : Toujours démonter les hélices avant de tester les moteurs sur l établi.',
-        'Vérifier si votre quad est configuré en "Moteurs sens normal" (Standard) ou "Sens inversé" (Props Out). Le mode Props Out évite de projeter de l herbe sur la lentille de la caméra.',
+        'Règle d’or absolue : Toujours démonter les hélices avant de tester les moteurs sur l’établi.',
+        'Vérifier si votre quad est configuré en "Moteurs sens normal" (Standard) ou "Sens inversé" (Props Out). Le mode Props Out évite de projeter de l’herbe sur la lentille de la caméra.',
         'L ordre des moteurs sous Betaflight est toujours : 1=Arrière-Droit, 2=Avant-Droit, 3=Arrière-Gauche, 4=Avant-Gauche.'
       ],
       examplesByModel: [
@@ -202,7 +202,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
             wifiOrLost: 'Arrêt immédiat au Failsafe'
           },
           steps: [
-            'Dans Betaflight, aller dans l onglet "Moteurs". Cocher la case "Je comprends les risques (hélices retirées)".',
+            'Dans Betaflight, aller dans l’onglet "Moteurs". Cocher la case "Je comprends les risques (hélices retirées)".',
             'Cliquer sur "Réordonner les moteurs" : faire tourner chaque moteur un à un et cliquer sur son numéro réel.',
             'Cliquer sur "Sens de rotation des moteurs" : passer le doigt délicatement sur la cloche pour sentir le sens, et cliquer sur le moteur pour inverser son sens sans dessouder les fils.',
             'Vérifier que le curseur "Sens inversé des hélices (Props Out)" correspond exactement au montage de vos pales.'
@@ -221,7 +221,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
           ledBehavior: {
             binding: 'Mélodie personnalisée Bluejay au démarrage',
             bound: 'Régime régulier à bas gaz',
-            wifiOrLost: 'Bips d alerte balise après 1 minute'
+            wifiOrLost: 'Bips d’alerte balise après 1 minute'
           },
           steps: [
             'Ouvrir esc-configurator.com dans un navigateur Chromium avec le drone branché en USB et LiPo connectée.',
@@ -229,7 +229,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
             'Régler le Startup Power minimum à 0.125 pour garantir un démarrage net des petits moteurs sans broutement.',
             'Vérifier que le DSHOT bidirectionnel est activé dans Betaflight pour le filtrage RPM dynamique.'
           ],
-          proTip: 'Passer les Tiny Whoops en 48kHz ou 96kHz augmente l autonomie de vol de 20% à 30% en réduisant les pertes thermiques par commutation.'
+          proTip: 'Passer les Tiny Whoops en 48kHz ou 96kHz augmente l’autonomie de vol de 20% à 30% en réduisant les pertes thermiques par commutation.'
         }
       ]
     }
@@ -242,7 +242,7 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
       componentId: 'fc',
       title: 'Guide Général : Comprendre les Arming Disable Flags sous Betaflight',
       tagline: 'Identifier en 10 secondes pourquoi votre drone refuse de décoller',
-      description: 'Lorsque votre drone ne réagit pas à l interrupteur d armement, ce n est pas une panne matérielle mais une protection logicielle active. La commande "status" dans le CLI révèle instantanément le verrou.',
+      description: 'Lorsque votre drone ne réagit pas à l’interrupteur d’armement, ce n’est pas une panne matérielle mais une protection logicielle active. La commande "status" dans le CLI révèle instantanément le verrou.',
       globalIndex: 2,
       globalIndexLabel: 'Très facile (2/10)',
       prerequisites: [
@@ -250,8 +250,8 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
         'Betaflight Configurator ouvert sur ordinateur'
       ],
       keyRules: [
-        'Ne jamais tenter d armer en USB avec des hélices montées.',
-        'La commande "status" est l outil de diagnostic N°1 de tout pilote FPV.'
+        'Ne jamais tenter d’armer en USB avec des hélices montées.',
+        'La commande "status" est l’outil de diagnostic N°1 de tout pilote FPV.'
       ],
       examplesByModel: [
         {
@@ -269,12 +269,12 @@ export const COMPONENT_GENERAL_GUIDES: Record<string, ComponentGeneralGuide[]> =
             wifiOrLost: 'LED verte RX éteinte si perte radio'
           },
           steps: [
-            'Ouvrir l onglet "CLI" tout en bas du menu Betaflight.',
+            'Ouvrir l’onglet "CLI" tout en bas du menu Betaflight.',
             'Taper "status" puis appuyer sur Entrée.',
             'Lire la dernière ligne intitulée "Arming disable flags:".',
             'Exemples courants : THROTTLE (gaz pas à zéro), RX_LOSS (radio éteinte ou non liée), ANGLE (drone pas à plat), BAD_RX (protocole mal configuré).'
           ],
-          proTip: 'Le flag "CLI" et "MSP" est normal lorsque le drone est branché en USB à l ordinateur.'
+          proTip: 'Le flag "CLI" et "MSP" est normal lorsque le drone est branché en USB à l’ordinateur.'
         }
       ]
     }

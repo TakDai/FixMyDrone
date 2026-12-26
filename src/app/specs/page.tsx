@@ -3,24 +3,12 @@
 import React, { useMemo, useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { BOUTON, CHAMP, SECOND } from '@/components/formes';
 import { EcosystemTopNav } from '@/components/EcosystemTopNav';
 import { FIGMA_COMPONENTS } from '@/data/figmaComponents';
 import { ECOSYSTEM_SITES } from '@/data/ecosystem';
 import { MULTI_MOTORS_CATALOGUE, MultiMotorsItem } from '@/data/multiMotorsCatalogueList';
-import {
-  ArrowLeft,
-  ExternalLink,
-  Cpu,
-  Zap,
-  Scale,
-  BatteryCharging,
-  Ruler,
-  Layers,
-  Hash,
-  Search,
-  CheckCircle2,
-  Wrench,
-} from 'lucide-react';
+import { Search } from 'lucide-react';
 
 function getManufacturerUrl(brand: string, query: string): { url: string; label: string } {
   const b = brand.trim().toUpperCase();
@@ -146,243 +134,86 @@ function SpecsPageContent() {
     ? `https://multi-motors.fr/#m/${encodeURIComponent(matchedMotor.ref)}`
     : 'https://multi-motors.fr/';
 
-  return (
-    <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
-      {/* Navigation haut */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-black hover:underline"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Retour au schéma interactif du drone</span>
-        </Link>
-        <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-zinc-200/80 text-black font-bold">
-          Fiche Technique & Specs
-        </span>
-      </div>
+  const lignes: [string, string][] = matchedMotor
+    ? ([
+        ['Vitesse', matchedMotor.kv ? `${matchedMotor.kv} KV` : ''],
+        ['Stator', matchedMotor.classe],
+        ['Batterie', matchedMotor.lipo],
+        ['Poids', matchedMotor.poids],
+        ['Axe', matchedMotor.shaft],
+        ['Gamme', matchedMotor.gamme],
+        ['Référence', matchedMotor.ref],
+      ] as [string, string | undefined][]).filter((l): l is [string, string] => Boolean(l[1]))
+    : Object.entries(component.specifications);
 
-      {/* Barre de recherche rapide si moteur */}
+  return (
+    <main className="w-full max-w-[1432px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-20">
       {isMotorComponent && (
-        <div className="bg-white border border-zinc-200 rounded-2xl p-4 shadow-xs space-y-2 relative">
-          <div className="flex items-center gap-2">
-            <Search className="w-4 h-4 text-zinc-400 shrink-0" />
-            <input
-              type="text"
-              value={quickQuery}
-              onChange={(e) => setQuickQuery(e.target.value)}
-              placeholder="Changer de moteur (ex: T-Motor Pacer 2207, Xing2, BetaFPV 1102...)"
-              className="w-full text-xs sm:text-sm bg-transparent text-black placeholder:text-zinc-400 focus:outline-none"
-            />
-          </div>
+        <div className="relative mb-12">
+          <Search className="w-5 h-5 absolute left-4 top-6 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
+          <input
+            type="search"
+            aria-label="Chercher un autre moteur"
+            value={quickQuery}
+            onChange={(e) => setQuickQuery(e.target.value)}
+            placeholder="Chercher un autre moteur"
+            className={`${CHAMP} pl-12`}
+          />
           {quickSuggestions.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-zinc-100">
+            <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-12">
               {quickSuggestions.map((m) => (
-                <Link
-                  key={m.id}
-                  href={`/specs/?component=motor&ref=${encodeURIComponent(m.ref)}`}
-                  onClick={() => setQuickQuery('')}
-                  className="p-2.5 rounded-xl border border-zinc-200 hover:border-black bg-zinc-50 hover:bg-white flex items-center gap-2.5 transition-all"
-                >
-                  <img
-                    src={m.img || '/images/components/motor.svg?v=6'}
-                    alt={m.fullName}
-                    onError={(e) => {
-                      e.currentTarget.src = '/images/components/motor.svg?v=6';
-                    }}
-                    className="w-9 h-9 rounded-lg object-contain bg-white border border-zinc-200 p-0.5 shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold text-black truncate">{m.fullName}</div>
-                    <div className="text-[10px] font-mono text-zinc-500">
-                      {m.classe} • {m.kv}KV • {m.lipo} • {m.poids}
-                    </div>
-                  </div>
-                </Link>
+                <li key={m.id} className="border-b border-[#dcdcdc]">
+                  <Link href={`/specs/?component=motor&ref=${encodeURIComponent(m.ref)}`} onClick={() => setQuickQuery('')} className="group flex items-center gap-4 py-3">
+                    <img
+                      src={m.img || '/images/components/motor.svg?v=6'}
+                      alt=""
+                      onError={(e) => {
+                        e.currentTarget.src = '/images/components/motor.svg?v=6';
+                      }}
+                      className="w-14 h-14 object-contain shrink-0"
+                    />
+                    <span className="min-w-0">
+                      <b className="block truncate group-hover:underline decoration-2 underline-offset-4">{m.fullName}</b>
+                      <span className="text-[15px] text-zinc-600">{[m.classe, m.kv && `${m.kv} KV`, m.poids].filter(Boolean).join(', ')}</span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       )}
 
-      {/* FICHE RÉCAPITULATIVE PRINCIPALE */}
-      <section className="bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-zinc-200">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-zinc-50 border border-zinc-200 flex items-center justify-center p-2 shrink-0 overflow-hidden">
-            <img
-              src={matchedMotor?.img || `/images/components/${component.id}.svg?v=6`}
-              alt={activeModel}
-              onError={(e) => {
-                e.currentTarget.src = '/images/components/motor.svg?v=6';
-              }}
-              className="w-full h-full object-contain"
-            />
-          </div>
-
-          <div className="min-w-0 flex-1 space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-black text-white font-mono text-[10px] font-bold uppercase">
-                {component.name}
-              </span>
-              {activeBrand && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#ededed] border border-black/20 text-black font-mono text-[10px] font-bold uppercase">
-                  {activeBrand}
-                </span>
-              )}
-              {matchedMotor?.ref && (
-                <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-700 font-mono text-[10px]">
-                  REF : {matchedMotor.ref}
-                </span>
-              )}
-            </div>
-
-            <h1 className="text-xl sm:text-3xl font-extrabold text-black tracking-tight leading-snug">
-              {activeModel}
-            </h1>
-            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
-              {matchedMotor
-                ? `Fiche technique récapitulative issue de la base Multi-Motors.fr (${matchedMotor.brand} · Gamme ${matchedMotor.gamme || 'Standard'}).`
-                : component.description}
-            </p>
-          </div>
-        </div>
-
-        {/* GRILLE SPECS TECHNIQUES */}
-        {matchedMotor ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
-              <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1">
-                <Zap className="w-3.5 h-3.5 text-amber-600" />
-                <span>Vitesse (KV)</span>
-              </div>
-              <div className="text-lg font-black text-black font-mono">
-                {matchedMotor.kv ? `${matchedMotor.kv} KV` : 'N/C'}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
-              <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1">
-                <Cpu className="w-3.5 h-3.5 text-black" />
-                <span>Format Stator</span>
-              </div>
-              <div className="text-lg font-black text-black font-mono">
-                {matchedMotor.classe || 'N/C'}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
-              <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1">
-                <BatteryCharging className="w-3.5 h-3.5 text-emerald-700" />
-                <span>Tension LiPo</span>
-              </div>
-              <div className="text-lg font-black text-black font-mono">
-                {matchedMotor.lipo || 'N/C'}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
-              <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1">
-                <Scale className="w-3.5 h-3.5 text-sky-700" />
-                <span>Poids</span>
-              </div>
-              <div className="text-lg font-black text-black font-mono">
-                {matchedMotor.poids || 'N/C'}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
-              <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1">
-                <Ruler className="w-3.5 h-3.5 text-violet-700" />
-                <span>Diamètre d’axe</span>
-              </div>
-              <div className="text-lg font-black text-black font-mono">
-                {matchedMotor.shaft || 'N/C'}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-1">
-              <div className="text-[10px] font-mono uppercase text-zinc-500 flex items-center gap-1">
-                <Layers className="w-3.5 h-3.5 text-zinc-700" />
-                <span>Gamme</span>
-              </div>
-              <div className="text-lg font-black text-black font-mono truncate">
-                {matchedMotor.gamme || 'Standard'}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            {Object.entries(component.specifications).map(([key, val]) => (
-              <div
-                key={key}
-                className="p-3.5 rounded-2xl border border-zinc-200 bg-zinc-50 flex justify-between gap-3"
-              >
-                <span className="text-zinc-500 font-medium">{key} :</span>
-                <span className="font-bold text-black font-mono text-right">{val}</span>
+      <div className="grid gap-x-16 gap-y-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start">
+        <img
+          src={matchedMotor?.img || `/images/components/${component.id}.svg?v=6`}
+          alt={activeModel}
+          onError={(e) => {
+            e.currentTarget.src = '/images/components/motor.svg?v=6';
+          }}
+          className="w-full max-h-[420px] object-contain rounded-xl bg-bloc p-8"
+        />
+        <div>
+          <p className="text-lg text-zinc-600">{[component.name, activeBrand].filter(Boolean).join(', ')}</p>
+          <h1 className="mt-1 text-[38px] sm:text-5xl font-bold leading-[1.05] tracking-[-0.03em] text-balance">{activeModel}</h1>
+          {!matchedMotor && <p className="mt-4 max-w-[52ch] text-lg leading-snug">{component.description}</p>}
+          <dl className="mt-8 border-t-2 border-dashed border-trait pt-2 text-lg">
+            {lignes.map(([cle, val]) => (
+              <div key={cle} className="flex justify-between gap-6 py-2.5 border-b border-[#dcdcdc]">
+                <dt className="text-zinc-600">{cle}</dt>
+                <dd className="font-bold text-right">{val}</dd>
               </div>
             ))}
-          </div>
-        )}
-
-        {/* BOUTONS DE REDIRECTION DIRECTE (MULTI-MOTORS / PARTENAIRE & CONSTRUCTEUR) */}
-        <div className="pt-4 border-t border-zinc-200 space-y-3">
-          <div className="text-xs font-mono uppercase font-bold text-zinc-500 flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Accès direct fiche complète & constructeur</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {isMotorComponent ? (
-              <a
-                href={multiMotorsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 px-4 rounded-2xl bg-black hover:bg-zinc-800 text-white font-bold text-xs flex items-center justify-between gap-2 transition-colors shadow-sm"
-              >
-                <span>Voir ce moteur sur Multi-Motors.fr</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            ) : (
-              <a
-                href={partnerSite.domain}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 px-4 rounded-2xl bg-black hover:bg-zinc-800 text-white font-bold text-xs flex items-center justify-between gap-2 transition-colors shadow-sm"
-              >
-                <span>Consulter sur {partnerSite.name}</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            )}
-
-            <a
-              href={manufacturerInfo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 rounded-2xl bg-[#ededed] hover:bg-[#dcdcdc] border border-black text-black font-bold text-xs flex items-center justify-between gap-2 transition-colors"
-            >
-              <span>Site constructeur ({manufacturerInfo.label})</span>
-              <ExternalLink className="w-4 h-4 shrink-0" />
+          </dl>
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            <a href={isMotorComponent ? multiMotorsUrl : partnerSite.domain} target="_blank" rel="noopener noreferrer" className={BOUTON}>
+              Voir sur {isMotorComponent ? 'Multi-Motors' : partnerSite.name}
             </a>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
-            <Link
-              href="/forum"
-              className="inline-flex items-center gap-1.5 font-bold text-zinc-700 hover:text-black underline"
-            >
-              <Hash className="w-3.5 h-3.5" />
-              <span>Voir les retours pilotes sur le forum</span>
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 font-bold text-black hover:underline"
-            >
-              <Wrench className="w-3.5 h-3.5" />
-              <span>Lancer un diagnostic sur ce composant →</span>
-            </Link>
+            <a href={manufacturerInfo.url} target="_blank" rel="noopener noreferrer" className={SECOND}>Chercher chez le fabricant</a>
+            <Link href="/" className={SECOND}>Diagnostiquer</Link>
           </div>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
@@ -390,13 +221,13 @@ function SpecsPageContent() {
 export default function SpecsPage() {
   return (
     <div className="min-h-screen bg-fond text-black flex flex-col font-sans">
-      <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
+      <header className="sticky top-0 bg-fond border-b-2 border-dashed border-trait z-30">
         <EcosystemTopNav activeTab="catalogue" />
       </header>
       <Suspense
         fallback={
-          <div className="max-w-5xl mx-auto p-8 text-sm font-mono text-zinc-500">
-            Chargement de la fiche technique...
+          <div className="max-w-[1432px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-14">
+            La fiche arrive…
           </div>
         }
       >

@@ -81,7 +81,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
     }
 
     if (password.length < 8) {
-      setError('Pour votre sécurité, choisissez un mot de passe d au moins 8 caractères.');
+      setError('Pour votre sécurité, choisissez un mot de passe d’au moins 8 caractères.');
       return;
     }
 
@@ -122,8 +122,8 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="relative w-full max-w-md rounded-3xl bg-zinc-950 border border-zinc-800 shadow-2xl p-6 sm:p-8 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
+      <div className="relative w-full max-w-md rounded-3xl bg-zinc-950 border border-zinc-800 p-6 sm:p-8 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Glow de fond */}
         <div className="absolute top-0 right-0 w-48 h-48 bg-orange-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -138,7 +138,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
 
         {/* Header Modal */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-black shadow-lg shadow-orange-500/30 mb-3">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-black mb-3">
             <Lock className="w-6 h-6" />
           </div>
           <h3 className="text-2xl font-black text-white">
@@ -154,7 +154,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
           <button
             onClick={() => { setTab('login'); setError(''); }}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-              tab === 'login' ? 'bg-gris text-black shadow-md' : 'text-zinc-400 hover:text-white'
+              tab === 'login' ? 'bg-gris text-black' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Connexion
@@ -162,7 +162,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
           <button
             onClick={() => { setTab('register'); setError(''); }}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-              tab === 'register' ? 'bg-gris text-black shadow-md' : 'text-zinc-400 hover:text-white'
+              tab === 'register' ? 'bg-gris text-black' : 'text-zinc-400 hover:text-white'
             }`}
           >
             Créer un compte
@@ -201,7 +201,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
                 <label className="text-xs font-bold text-zinc-300">
                   Mot de passe
                 </label>
-                <a href="#" className="text-[11px] text-orange-400 hover:underline">
+                <a href="#" className="text-[14px] text-orange-400 hover:underline">
                   Oublié ?
                 </a>
               </div>
@@ -221,7 +221,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-black font-extrabold text-xs transition-all cursor-pointer flex items-center justify-center gap-2"
             >
               {loading ? (
                 <span>Vérification sécurisée...</span>
@@ -307,7 +307,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 mt-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-orange-500/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 mt-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-black font-extrabold text-xs transition-all cursor-pointer flex items-center justify-center gap-2"
             >
               {loading ? (
                 <span>Création de votre hangar...</span>
@@ -334,7 +334,7 @@ export function AuthModal({ isOpen, onClose, onLoginSuccess }: AuthModalProps) {
         </div>
 
         {/* Note sécurité */}
-        <div className="mt-4 flex items-center justify-center gap-1.5 text-[10px] text-zinc-500">
+        <div className="mt-4 flex items-center justify-center gap-1.5 text-[13px] text-zinc-500">
           <ShieldCheck className="w-3 h-3 text-emerald-500" />
           <span>Protection SSL 256-bit • Sessions chiffrées fixmydrone.fr</span>
         </div>

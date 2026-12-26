@@ -9,8 +9,8 @@ export function FPVIntroModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none">
-      <div className="relative w-full max-w-xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 shadow-2xl animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 select-none">
+      <div className="relative w-full max-w-xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 animate-in fade-in duration-150">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-xl text-black hover:bg-zinc-100 transition-colors"
@@ -18,7 +18,7 @@ export function FPVIntroModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
           <X className="w-5 h-5" />
         </button>
 
-        <h2 className="text-3xl font-light italic tracking-tight text-black mb-4">
+        <h2 className="text-3xl font-light italic text-black mb-4">
           C&apos;est quoi le FPV ?
         </h2>
 
@@ -27,17 +27,17 @@ export function FPVIntroModal({ isOpen, onClose }: { isOpen: boolean; onClose: (
             Le <strong className="text-black">FPV (First Person View)</strong>, ou vol en immersion, permet de piloter un drone en temps réel comme si vous étiez assis dans le cockpit, grâce à une micro-caméra embarquée et des lunettes ou un masque vidéo.
           </p>
           <p>
-            Contrairement aux drones stabilisés avec GPS automatique (type drones de prise de vue classiques), les quads FPV se pilotent en <strong className="text-black">mode Acro (manuel pur)</strong> : sans assistance d horizon automatique, permettant des figures de voltige aérienne, du freestyle, de la course (racing) ou des vols cinématiques rasants.
+            Contrairement aux drones stabilisés avec GPS automatique (type drones de prise de vue classiques), les quads FPV se pilotent en <strong className="text-black">mode Acro (manuel pur)</strong> : sans assistance d’horizon automatique, permettant des figures de voltige aérienne, du freestyle, de la course (racing) ou des vols cinématiques rasants.
           </p>
           <p>
-            Parce que les pilotes FPV poussent leurs machines à la limite et réparent eux-mêmes chaque composant, <strong className="text-black">FixMyDrone (FixMyQuad)</strong> a été créé pour mutualiser tous les diagnostics de pannes et solutions de l atelier.
+            Parce que les pilotes FPV poussent leurs machines à la limite et réparent eux-mêmes chaque composant, <strong className="text-black">FixMyDrone (FixMyQuad)</strong> a été créé pour mutualiser tous les diagnostics de pannes et solutions de l’atelier.
           </p>
         </div>
 
         <div className="mt-6 pt-4 border-t border-dashed border-black/40 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#ededed] border border-black text-black font-bold text-xs uppercase tracking-wider hover:bg-[#dcdcdc] transition-colors"
+            className="px-5 py-2 rounded-xl bg-[#ededed] border border-black text-black font-bold text-xs hover:bg-[#dcdcdc] transition-colors"
           >
             Fermer
           </button>
@@ -59,8 +59,8 @@ export function GuidesModal({ isOpen, onClose, onSelectComponent }: { isOpen: bo
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none">
-      <div className="relative w-full max-w-2xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 shadow-2xl animate-in fade-in duration-150 max-h-[85vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 select-none">
+      <div className="relative w-full max-w-2xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 animate-in fade-in duration-150 max-h-[85vh] overflow-y-auto">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-xl text-black hover:bg-zinc-100 transition-colors"
@@ -68,8 +68,8 @@ export function GuidesModal({ isOpen, onClose, onSelectComponent }: { isOpen: bo
           <X className="w-5 h-5" />
         </button>
 
-        <h2 className="text-3xl font-light tracking-tight text-black mb-2">
-          Guides d Atelier FPV
+        <h2 className="text-3xl font-light text-black mb-2">
+          Guides d’Atelier FPV
         </h2>
         <p className="text-xs text-zinc-500 mb-6 italic">
           Tutoriels pas à pas pour réparer et fiabiliser votre drone.
@@ -86,7 +86,7 @@ export function GuidesModal({ isOpen, onClose, onSelectComponent }: { isOpen: bo
                 <h4 className="font-semibold text-black text-sm">{g.title}</h4>
                 <p className="text-xs text-zinc-600 mt-0.5">{g.desc}</p>
               </div>
-              <span className="text-[11px] font-bold px-3 py-1 rounded-lg bg-[#ffffff] border border-black shrink-0">
+              <span className="text-[14px] font-bold px-3 py-1 rounded-lg bg-[#ffffff] border border-black shrink-0">
                 Consulter
               </span>
             </div>
@@ -102,8 +102,8 @@ export function ForumModal({ isOpen, onClose }: { isOpen: boolean; onClose: () =
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none">
-      <div className="relative w-full max-w-2xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 shadow-2xl animate-in fade-in duration-150 max-h-[85vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 select-none">
+      <div className="relative w-full max-w-2xl bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 animate-in fade-in duration-150 max-h-[85vh] overflow-y-auto">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-xl text-black hover:bg-zinc-100 transition-colors"
@@ -111,7 +111,7 @@ export function ForumModal({ isOpen, onClose }: { isOpen: boolean; onClose: () =
           <X className="w-5 h-5" />
         </button>
 
-        <h2 className="text-3xl font-light tracking-tight text-black mb-2">
+        <h2 className="text-3xl font-light text-black mb-2">
           Forum Communautaire
         </h2>
         <p className="text-xs text-zinc-500 mb-6 italic">
@@ -121,20 +121,20 @@ export function ForumModal({ isOpen, onClose }: { isOpen: boolean; onClose: () =
         <div className="p-4 rounded-2xl bg-[#ededed]/20 border border-emerald-600/40 mb-4 text-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-bold text-black">[RÉSOLU] Desync Nazgul5 après changement de moteur</span>
-            <span className="text-[10px] bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-mono">14 réponses</span>
+            <span className="text-[13px] bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded font-mono">14 réponses</span>
           </div>
           <p className="text-zinc-700">
             « Le problème venait du timing Bluejay réglé à 16° au lieu de 24° pour les 2207. Merci à la commu ! »
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl border border-zinc-200 bg-zinc-50 text-xs space-y-2">
+        <div className="p-4 rounded-2xl border-2 border-dashed border-trait bg-zinc-50 text-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="font-bold text-black">Perte de signal vidéo DJI O3 à 50m</span>
-            <span className="text-[10px] bg-zinc-200 text-zinc-800 px-2 py-0.5 rounded font-mono">6 réponses</span>
+            <span className="text-[13px] bg-zinc-200 text-zinc-800 px-2 py-0.5 rounded font-mono">6 réponses</span>
           </div>
           <p className="text-zinc-600">
-            « Vérifie que ton antenne double n est pas pliée sous la top plate. »
+            « Vérifie que ton antenne double n’est pas pliée sous la top plate. »
           </p>
         </div>
       </div>
@@ -176,8 +176,8 @@ export function RegisterModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs select-none">
-      <div className="relative w-full max-w-md bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 shadow-2xl animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 select-none">
+      <div className="relative w-full max-w-md bg-white border-[1.5px] border-dashed border-black rounded-3xl p-6 sm:p-8 animate-in fade-in duration-150">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-xl text-black hover:bg-zinc-100 transition-colors"
@@ -185,7 +185,7 @@ export function RegisterModal({
           <X className="w-5 h-5" />
         </button>
 
-        <h3 className="text-2xl font-light tracking-tight text-black mb-1">
+        <h3 className="text-2xl font-light text-black mb-1">
           Créer un compte Pilote
         </h3>
         <p className="text-xs text-zinc-500 mb-6 italic">
@@ -195,7 +195,7 @@ export function RegisterModal({
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div>
             <label className="block font-bold text-black mb-1">
-              Nom d utilisateur / Callsign *
+              Nom d’utilisateur / Callsign *
             </label>
             <input
               type="text"
@@ -238,7 +238,7 @@ export function RegisterModal({
           {/* Bouton CREER en bleu ciel pastel exact de la maquette Figma */}
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-[#ededed] hover:bg-[#dcdcdc] text-black font-bold border border-black uppercase tracking-wider transition-colors cursor-pointer shadow-xs mt-2"
+            className="w-full py-3 rounded-xl bg-[#ededed] hover:bg-[#dcdcdc] text-black font-bold border border-black transition-colors cursor-pointer mt-2"
           >
             CRÉER
           </button>

@@ -37,14 +37,14 @@ export function Header({
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-zinc-800 bg-zinc-950/90">
       {/* Top Banner de domaine */}
       <div className="bg-gradient-to-r from-emerald-950/80 via-zinc-900 to-emerald-950/80 border-b border-emerald-900/40 text-xs py-1.5 px-4 text-center flex items-center justify-center gap-2 text-zinc-300">
         <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
         <span className="font-semibold text-emerald-400">fixmydrone.fr</span>
         <span className="hidden sm:inline text-zinc-500">•</span>
-        <span className="hidden sm:inline">Plateforme & Forum communautaire d entraide FPV France</span>
-        <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] px-2 py-0.5 rounded-full font-mono">
+        <span className="hidden sm:inline">Plateforme & Forum communautaire d’entraide FPV France</span>
+        <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[13px] px-2 py-0.5 rounded-full font-mono">
           v1.0 Ready
         </span>
       </div>
@@ -57,14 +57,14 @@ export function Header({
             <FixMyDroneLogo size={36} className="text-white group-hover:scale-105 transition-transform duration-200" />
             <div className="flex flex-col">
               <div className="flex items-center gap-1.5">
-                <span className="text-xl font-black tracking-tight text-white">
+                <span className="text-xl font-black text-white">
                   FixMy<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">Drone</span>
                 </span>
-                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-orange-500/10 text-orange-400 border border-orange-500/30 font-mono">
+                <span className="text-[13px] font-bold px-1.5 py-0.2 rounded bg-orange-500/10 text-orange-400 border border-orange-500/30 font-mono">
                   .FR
                 </span>
               </div>
-              <span className="text-[10px] text-zinc-400 -mt-0.5 font-medium tracking-wide">
+              <span className="text-[13px] text-zinc-400 -mt-0.5 font-medium">
                 Dépannage & Catalogue FPV
               </span>
             </div>
@@ -102,7 +102,7 @@ export function Header({
             </a>
             <a href="#catalogue" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
               <span>Catalogue</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded bg-zinc-800 text-orange-300 border border-zinc-700">
+              <span className="text-[13px] px-1.5 py-0.2 rounded bg-zinc-800 text-orange-300 border border-zinc-700">
                 Multi-Motors
               </span>
             </a>
@@ -136,7 +136,7 @@ export function Header({
                     <span className="text-xs font-bold text-zinc-200">
                       {currentUser.callsign}
                     </span>
-                    <span className="text-[10px] text-orange-400">
+                    <span className="text-[13px] text-orange-400">
                       {currentUser.badge}
                     </span>
                   </div>
@@ -144,11 +144,11 @@ export function Header({
                 </button>
 
                 {userDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-xl bg-zinc-900 border border-zinc-800 shadow-2xl py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-56 rounded-xl bg-zinc-900 border border-zinc-800 py-2 z-50">
                     <div className="px-4 py-2 border-b border-zinc-800">
                       <p className="text-xs text-zinc-400">Connecté en tant que</p>
                       <p className="text-sm font-bold text-white">{currentUser.callsign}</p>
-                      <p className="text-[11px] text-zinc-500">{currentUser.email}</p>
+                      <p className="text-[14px] text-zinc-500">{currentUser.email}</p>
                     </div>
                     <div className="px-4 py-2 text-xs text-zinc-300 space-y-1">
                       <div className="flex justify-between">
@@ -178,7 +178,7 @@ export function Header({
             ) : (
               <button
                 onClick={onOpenAuth}
-                className="flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-black shadow-md shadow-orange-500/20 transition-all cursor-pointer"
+                className="flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-black transition-all cursor-pointer"
               >
                 <User className="w-3.5 h-3.5" />
                 <span>Espace Pilote</span>

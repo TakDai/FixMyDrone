@@ -43,7 +43,7 @@ export function BrandLogo({ brandId, className = '', size = 36, width, height }:
       <img
         src={src}
         alt={brandId}
-        className="max-w-full max-h-full object-contain select-none pointer-events-none"
+        className="max-w-full max-h-full object-contain select-none pointer-events-none grayscale contrast-125 brightness-50"
       />
     </div>
   );

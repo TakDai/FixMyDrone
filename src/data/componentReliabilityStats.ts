@@ -59,7 +59,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         typicalSymptom: 'Court-circuit franc au branchement LiPo, étincelle pad ESC',
       },
       {
-        cause: 'Décollement ou éclat d aimant néodyme N52H dans la cloche',
+        cause: 'Décollement ou éclat d’aimant néodyme N52H dans la cloche',
         percentage: 8,
         rarityIndex: 4,
         rarityLabel: 'Panne rare (4/10)',
@@ -83,7 +83,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
     resolutionSuccessRate: 95,
     averageResolutionDuration: '10-15 min',
     knownBatchBulletins: [
-      'Firmware ExpressLRS : s assurer que l émetteur (TX) et le récepteur (RX) partagent la même version majeure (ex: v3.x avec v3.x).',
+      'Firmware ExpressLRS : s’assurer que l’émetteur (TX) et le récepteur (RX) partagent la même version majeure (ex: v3.x avec v3.x).',
       'Antenne 2.4GHz en T : ne pas pincer le câble coaxial contre les tranches en carbone brut sans protection TPU.',
     ],
     topFailureCauses: [
@@ -102,7 +102,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         typicalSymptom: 'Récepteur lié à la radio mais aucun mouvement de stick dans Betaflight',
       },
       {
-        cause: 'Câble coaxial d antenne cisaillé ou coupé par les hélices',
+        cause: 'Câble coaxial d’antenne cisaillé ou coupé par les hélices',
         percentage: 14,
         rarityIndex: 6,
         rarityLabel: 'Panne physique modérée (6/10)',
@@ -133,16 +133,16 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
     resolutionSuccessRate: 92,
     averageResolutionDuration: '20-30 min',
     knownBatchBulletins: [
-      'Gommes d amortissement (Grommets) : ne pas serrer les écrous de stack à fond pour préserver le gyro des vibrations.',
+      'Gommes d’amortissement (Grommets) : ne pas serrer les écrous de stack à fond pour préserver le gyro des vibrations.',
       'Régulateur 5V / 9V BEC : ne pas surcharger le circuit avec un VTX de 2W alimenté sur le 5V.',
     ],
     topFailureCauses: [
       {
-        cause: 'Empêchement d armement Betaflight (Arming Flags : THROTTLE, RPMFILTER, CALIB)',
+        cause: 'Empêchement d’armement Betaflight (Arming Flags : THROTTLE, RPMFILTER, CALIB)',
         percentage: 48,
         rarityIndex: 10,
         rarityLabel: 'Panne classique de configuration (10/10)',
-        typicalSymptom: 'Le drone refuse d armer sans aucun bip d erreur',
+        typicalSymptom: 'Le drone refuse d’armer sans aucun bip d’erreur',
       },
       {
         cause: 'Gyroscope saturé ou gommes anti-vibration trop écrasées',
@@ -156,10 +156,10 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 18,
         rarityIndex: 5,
         rarityLabel: 'Panne électrique modérée (5/10)',
-        typicalSymptom: 'La FC s allume en USB mais s éteint sur batterie LiPo',
+        typicalSymptom: 'La FC s’allume en USB mais s’éteint sur batterie LiPo',
       },
       {
-        cause: 'Microcontrôleur MCU STM32 brické lors d un flashage interrompu',
+        cause: 'Microcontrôleur MCU STM32 brické lors d’un flashage interrompu',
         percentage: 8,
         rarityIndex: 3,
         rarityLabel: 'Panne logicielle rare (3/10)',
@@ -170,7 +170,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 4,
         rarityIndex: 2,
         rarityLabel: 'Panne rare (2/10)',
-        typicalSymptom: 'Pas d incrustation OSD dans les lunettes, altitude bloquée',
+        typicalSymptom: 'Pas d’incrustation OSD dans les lunettes, altitude bloquée',
       },
     ],
   },
@@ -199,7 +199,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 24,
         rarityIndex: 8,
         rarityLabel: 'Panne courante (8/10)',
-        typicalSymptom: 'Bips répétés d alerte tension, extinction subite',
+        typicalSymptom: 'Bips répétés d’alerte tension, extinction subite',
       },
       {
         cause: 'Mismatch de version firmware entre lunettes et émetteur vidéo VTX',
@@ -209,14 +209,14 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         typicalSymptom: 'Impossible de lier le casque au quad, écran en recherche infinie',
       },
       {
-        cause: 'Surchauffe thermique de la carte mère au sol sans flux d air',
+        cause: 'Surchauffe thermique de la carte mère au sol sans flux d’air',
         percentage: 14,
         rarityIndex: 6,
         rarityLabel: 'Panne thermique (6/10)',
         typicalSymptom: 'Lignes de glitchs colorés puis extinction des dalles OLED',
       },
       {
-        cause: 'Connecteur d antenne SMA ou RP-SMA desserré',
+        cause: 'Connecteur d’antenne SMA ou RP-SMA desserré',
         percentage: 6,
         rarityIndex: 4,
         rarityLabel: 'Défaut mécanique (4/10)',
@@ -233,12 +233,12 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
     resolutionSuccessRate: 95,
     averageResolutionDuration: '15-20 min',
     knownBatchBulletins: [
-      'Carte MicroSD d origine : remplacement impératif par une SanDisk Ultra 32Go classe 10 formatée FAT32 pour prévenir l Emergency Mode EdgeTX.',
+      'Carte MicroSD d’origine : remplacement impératif par une SanDisk Ultra 32Go classe 10 formatée FAT32 pour prévenir l’Emergency Mode EdgeTX.',
       'ExpressLRS Dynamic Power : maintenir le Telemetry Ratio sur "Std" ou "1:64" pour éviter les alertes en boucle.',
     ],
     topFailureCauses: [
       {
-        cause: 'Corruption des fichiers système sur carte MicroSD d origine (Emergency Mode)',
+        cause: 'Corruption des fichiers système sur carte MicroSD d’origine (Emergency Mode)',
         percentage: 42,
         rarityIndex: 9,
         rarityLabel: 'Panne logicielle très fréquente (9/10)',
@@ -256,10 +256,10 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 16,
         rarityIndex: 6,
         rarityLabel: 'Déréglage matériel (6/10)',
-        typicalSymptom: 'Le centre des sticks n est plus à 1500µs dans Betaflight',
+        typicalSymptom: 'Le centre des sticks n’est plus à 1500µs dans Betaflight',
       },
       {
-        cause: 'Connecteur interne U.FL d antenne RF débranché ou nappe déboîtée',
+        cause: 'Connecteur interne U.FL d’antenne RF débranché ou nappe déboîtée',
         percentage: 10,
         rarityIndex: 4,
         rarityLabel: 'Panne matérielle (4/10)',
@@ -292,10 +292,10 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 36,
         rarityIndex: 8,
         rarityLabel: 'Panne fréquente (8/10)',
-        typicalSymptom: 'Le quad vrille violemment et coupe lors d un coup de gaz brusque',
+        typicalSymptom: 'Le quad vrille violemment et coupe lors d’un coup de gaz brusque',
       },
       {
-        cause: 'MOSFET de puissance claqué suite à blocage d hélice ou mode turtle prolongé',
+        cause: 'MOSFET de puissance claqué suite à blocage d’hélice ou mode turtle prolongé',
         percentage: 28,
         rarityIndex: 7,
         rarityLabel: 'Panne matérielle sévère (7/10)',
@@ -306,21 +306,21 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 18,
         rarityIndex: 8,
         rarityLabel: 'Problème de connectique (8/10)',
-        typicalSymptom: 'Un des 4 moteurs refuse de tourner ou n émet que les 3 premiers bips',
+        typicalSymptom: 'Un des 4 moteurs refuse de tourner ou n’émet que les 3 premiers bips',
       },
       {
         cause: 'Condensateur Low-ESR manquant ou broche cassée par les vibrations',
         percentage: 12,
         rarityIndex: 9,
         rarityLabel: 'Erreur de filtrage (9/10)',
-        typicalSymptom: 'Lignes de bruit sur la vidéo et reboot de l OSD aux reprises de gaz',
+        typicalSymptom: 'Lignes de bruit sur la vidéo et reboot de l’OSD aux reprises de gaz',
       },
       {
         cause: 'Capteur de courant (Current Shunt) mal calibré dans Betaflight',
         percentage: 6,
         rarityIndex: 5,
         rarityLabel: 'Erreur de calibration (5/10)',
-        typicalSymptom: 'Consommation en mAh totalement fausse dans l OSD',
+        typicalSymptom: 'Consommation en mAh totalement fausse dans l’OSD',
       },
     ],
   },
@@ -333,7 +333,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
     resolutionSuccessRate: 93,
     averageResolutionDuration: '15-25 min',
     knownBatchBulletins: [
-      'Ne jamais mettre sous tension un VTX sans antenne 5.8GHz vissée : risque d échauffement destructeur de l étage RF.',
+      'Ne jamais mettre sous tension un VTX sans antenne 5.8GHz vissée : risque d’échauffement destructeur de l’étage RF.',
       'Activer systématiquement Low Power Disarm pour réduire la puissance à 25mW au sol.',
     ],
     topFailureCauses: [
@@ -349,10 +349,10 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 26,
         rarityIndex: 9,
         rarityLabel: 'Erreur de câblage classique (9/10)',
-        typicalSymptom: 'DJI O3 bloqué en Low Power Mode avec 0.0V affiché dans l OSD',
+        typicalSymptom: 'DJI O3 bloqué en Low Power Mode avec 0.0V affiché dans l’OSD',
       },
       {
-        cause: 'Câble coaxial d antenne U.FL ou connecteur MMCX arraché au crash',
+        cause: 'Câble coaxial d’antenne U.FL ou connecteur MMCX arraché au crash',
         percentage: 18,
         rarityIndex: 7,
         rarityLabel: 'Dommage physique (7/10)',
@@ -406,7 +406,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 18,
         rarityIndex: 6,
         rarityLabel: 'Défaut optique (6/10)',
-        typicalSymptom: 'Image complètement floue à l infini',
+        typicalSymptom: 'Image complètement floue à l’infini',
       },
       {
         cause: 'Alimentation surtension (injection de 12V ou VBAT sur caméra 5V stricte)',
@@ -416,11 +416,11 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         typicalSymptom: 'Composant grillé avec odeur de brûlé immédiate',
       },
       {
-        cause: 'Capteur CMOS fêlé lors d un choc violent contre les montants alu',
+        cause: 'Capteur CMOS fêlé lors d’un choc violent contre les montants alu',
         percentage: 5,
         rarityIndex: 2,
         rarityLabel: 'Dommage physique rare (2/10)',
-        typicalSymptom: 'Lignes fixes verticales colorées sur l image',
+        typicalSymptom: 'Lignes fixes verticales colorées sur l’image',
       },
     ],
   },
@@ -434,15 +434,15 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
     averageResolutionDuration: '10-15 min',
     knownBatchBulletins: [
       'Auto-Config Betaflight 4.5 : activer UBLOX et le support Galileo dans le CLI.',
-      'Éloigner le GPS d au moins 4cm de toute antenne VTX numérique haute puissance.',
+      'Éloigner le GPS d’au moins 4cm de toute antenne VTX numérique haute puissance.',
     ],
     topFailureCauses: [
       {
         cause: 'Test réalisé en intérieur sans vue dégagée vers les satellites',
         percentage: 44,
         rarityIndex: 9,
-        rarityLabel: 'Erreur d environnement (9/10)',
-        typicalSymptom: '0 satellites captés et logo GPS éteint sur l établi',
+        rarityLabel: 'Erreur d’environnement (9/10)',
+        typicalSymptom: '0 satellites captés et logo GPS éteint sur l’établi',
       },
       {
         cause: 'Baud rate UART inadapté (115200 au lieu de 57600 sur FC F405)',
@@ -456,7 +456,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 18,
         rarityIndex: 7,
         rarityLabel: 'Parasitage RF (7/10)',
-        typicalSymptom: 'Perte de satellites dès l armement et la montée en puissance du VTX',
+        typicalSymptom: 'Perte de satellites dès l’armement et la montée en puissance du VTX',
       },
       {
         cause: 'Fils TX et RX non croisés vers le contrôleur de vol',
@@ -483,7 +483,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
     resolutionSuccessRate: 92,
     averageResolutionDuration: '10-15 min',
     knownBatchBulletins: [
-      'Résistance interne : vérifier qu aucune cellule ne dépasse 20 mΩ.',
+      'Résistance interne : vérifier qu’aucune cellule ne dépasse 20 mΩ.',
       'Connecteur XT60 : resserrer délicatement les 4 quartiers des broches mâles au cutter.',
     ],
     topFailureCauses: [
@@ -502,18 +502,18 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         typicalSymptom: 'Alarme batterie basse dès 50% de gaz sur pack fatigué',
       },
       {
-        cause: 'Déséquilibre critique d une cellule descendue sous 3.2V',
+        cause: 'Déséquilibre critique d’une cellule descendue sous 3.2V',
         percentage: 20,
         rarityIndex: 7,
         rarityLabel: 'Décharge profonde (7/10)',
         typicalSymptom: 'Le chargeur refuse de lancer la charge (Cell Low Voltage)',
       },
       {
-        cause: 'Câble d équilibrage cisaillé ou arraché par les hélices en vol',
+        cause: 'Câble d’équilibrage cisaillé ou arraché par les hélices en vol',
         percentage: 12,
         rarityIndex: 6,
         rarityLabel: 'Dommage mécanique (6/10)',
-        typicalSymptom: 'Prise blanche d équilibrage coupée au niveau des fils',
+        typicalSymptom: 'Prise blanche d’équilibrage coupée au niveau des fils',
       },
       {
         cause: 'Gonflement physique du pack suite à surchauffe ou stockage chargé à 100%',
@@ -533,7 +533,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
     resolutionSuccessRate: 96,
     averageResolutionDuration: '15-25 min',
     knownBatchBulletins: [
-      'Frein-filet bleu (Loctite 243) indispensable sur toutes les vis métalliques dans l alu.',
+      'Frein-filet bleu (Loctite 243) indispensable sur toutes les vis métalliques dans l’alu.',
       'Softmount TPU : isoler la caméra et la stack pour filtrer les résonances mécaniques.',
     ],
     topFailureCauses: [
@@ -556,10 +556,10 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 18,
         rarityIndex: 9,
         rarityLabel: 'Panne ultra-courante (9/10)',
-        typicalSymptom: 'Jello (effet d ondulation gelée) visible sur la vidéo',
+        typicalSymptom: 'Jello (effet d’ondulation gelée) visible sur la vidéo',
       },
       {
-        cause: 'Taraudage d entretoise aluminium foiré suite à serrage excessif',
+        cause: 'Taraudage d’entretoise aluminium foiré suite à serrage excessif',
         percentage: 10,
         rarityIndex: 5,
         rarityLabel: 'Défaut mécanique (5/10)',
@@ -599,7 +599,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         percentage: 24,
         rarityIndex: 10,
         rarityLabel: 'Erreur matérielle classique (10/10)',
-        typicalSymptom: 'La FC s allume mais aucun port COM n apparaît dans le menu',
+        typicalSymptom: 'La FC s’allume mais aucun port COM n’apparaît dans le menu',
       },
       {
         cause: 'Conflit DMA entre DSHOT bidirectionnel et UARTs sous processeur F405',
@@ -609,7 +609,7 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         typicalSymptom: 'Charge CPU supérieure à 70% et erreurs de paquets moteur',
       },
       {
-        cause: 'Restauration d un dump CLI d une ancienne version majeure sur firmware récent',
+        cause: 'Restauration d’un dump CLI d’une ancienne version majeure sur firmware récent',
         percentage: 10,
         rarityIndex: 8,
         rarityLabel: 'Incompatibilité de paramètres (8/10)',
@@ -619,8 +619,8 @@ const CATEGORY_DEFAULT_STATS: Record<string, ComponentReliabilityData> = {
         cause: 'Version du configurateur obsolète par rapport au firmware embarqué',
         percentage: 4,
         rarityIndex: 6,
-        rarityLabel: 'Mismatch d interface (6/10)',
-        typicalSymptom: 'Onglets manquants ou messages d avertissement de version',
+        rarityLabel: 'Mismatch d’interface (6/10)',
+        typicalSymptom: 'Onglets manquants ou messages d’avertissement de version',
       },
     ],
   },

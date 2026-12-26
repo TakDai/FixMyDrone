@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@font-face { font-family: "Glacial Indifference"; src: url("/fonts/glacial-indifference-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Glacial Indifference"; src: url("/fonts/glacial-indifference-400italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Glacial Indifference"; src: url("/fonts/glacial-indifference-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
 /* Le site est en noir et blanc. Les teintes vives de Tailwind sont ramenées au gris ici, une fois pour tout le site.
    Une réussite ou une erreur se lit à son signe et à son mot. */
 @theme {
@@ -7,6 +11,14 @@
   --color-bloc: #ededed;
   --color-gris: #cfcfcf;
   --color-encre: #000000;
+  --color-trait: #8c8c8c;
+  /* Charte Seeworld : une police, deux graisses, trois arrondis, aucune ombre. */
+  --font-sans: "Glacial Indifference", "Century Gothic", Futura, "Trebuchet MS", sans-serif;
+  --font-mono: var(--font-sans);
+  --font-weight-medium: 400; --font-weight-semibold: 700; --font-weight-extrabold: 700; --font-weight-black: 700;
+  --text-xs: 0.875rem; --text-xs--line-height: 1.45;
+  --text-sm: 1rem; --text-sm--line-height: 1.5;
+  --radius-md: 8px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 12px; --radius-3xl: 12px;
   --color-red-50: #f7f7f7; --color-red-100: #efefef; --color-red-200: #e2e2e2; --color-red-300: #cfcfcf; --color-red-400: #b8b8b8; --color-red-500: #5b5b5b; --color-red-600: #333333; --color-red-700: #262626; --color-red-800: #1c1c1c; --color-red-900: #121212; --color-red-950: #080808;
   --color-rose-50: #f7f7f7; --color-rose-100: #efefef; --color-rose-200: #e2e2e2; --color-rose-300: #cfcfcf; --color-rose-400: #b8b8b8; --color-rose-500: #5b5b5b; --color-rose-600: #333333; --color-rose-700: #262626; --color-rose-800: #1c1c1c; --color-rose-900: #121212; --color-rose-950: #080808;
   --color-orange-50: #f7f7f7; --color-orange-100: #efefef; --color-orange-200: #e2e2e2; --color-orange-300: #cfcfcf; --color-orange-400: #b8b8b8; --color-orange-500: #5b5b5b; --color-orange-600: #333333; --color-orange-700: #262626; --color-orange-800: #1c1c1c; --color-orange-900: #121212; --color-orange-950: #080808;
@@ -31,7 +43,7 @@
 :root {
   --background: #ffffff;
   --foreground: #000000;
-  --font-seeworld: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-seeworld: "Glacial Indifference", "Century Gothic", Futura, "Trebuchet MS", sans-serif;
 }
 
 body {

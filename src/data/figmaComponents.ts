@@ -64,8 +64,8 @@ export const GOGGLE_BRANDS: ComponentBrandOption[] = [
       },
       {
         title: 'Lignes de balayage ou parasites horizontaux',
-        symptoms: 'Parasites blancs qui défilent sur l écran en analogique.',
-        cause: 'Filtre LC insuffisant sur l alimentation du récepteur.',
+        symptoms: 'Parasites blancs qui défilent sur l’écran en analogique.',
+        cause: 'Filtre LC insuffisant sur l’alimentation du récepteur.',
         fix: 'Vérifier la tension de la batterie de lunettes ou installer un module RapidFIRE.',
         successRate: 96,
       },
@@ -87,14 +87,14 @@ export const GOGGLE_BRANDS: ComponentBrandOption[] = [
     commonIssues: [
       {
         title: 'Alerte "Low Power Mode" qui persiste au décollage',
-        symptoms: 'Le bitrate reste bridé à 25Mbps et l image se pixelise.',
-        cause: 'L O3 Air Unit attend le signal d armement via le protocole MSP.',
+        symptoms: 'Le bitrate reste bridé à 25Mbps et l’image se pixelise.',
+        cause: 'L O3 Air Unit attend le signal d’armement via le protocole MSP.',
         fix: 'Vérifier que les ports UART TX/RX entre la FC et le Air Unit sont bien inversés.',
         successRate: 98,
       },
       {
         title: 'Écran noir après mise à jour firmware',
-        symptoms: 'Les lunettes bipent en continu et refusent d afficher le retour.',
+        symptoms: 'Les lunettes bipent en continu et refusent d’afficher le retour.',
         cause: 'Décalage de version de firmware entre les lunettes et le Air Unit.',
         fix: 'Relancer DJI Assistant 2 (Consumer Drones Series) et reflasher la même version.',
         successRate: 99,
@@ -116,7 +116,7 @@ export const GOGGLE_BRANDS: ComponentBrandOption[] = [
     },
     commonIssues: [
       {
-        title: 'Déconnexion du flux vidéo lors d un coup de gaz violent',
+        title: 'Déconnexion du flux vidéo lors d’un coup de gaz violent',
         symptoms: 'Écran figé une seconde avec message "Link Lost".',
         cause: 'Chute de tension sur le VTX Walksnail alimenté directement en VTX sans condo.',
         fix: 'Ajouter un condensateur Low ESR 1000µF 35V directement aux bornes de la LiPo.',
@@ -162,7 +162,7 @@ export const GOGGLE_BRANDS: ComponentBrandOption[] = [
     },
     commonIssues: [
       {
-        title: 'Désynchronisation de l image en mode Diversity standard',
+        title: 'Désynchronisation de l’image en mode Diversity standard',
         symptoms: 'L image saute lors des transitions entre deux antennes.',
         cause: 'Mode Diversity basique sélectionné au lieu de Steadyview.',
         fix: 'Activer le mode Steadyview Mix dans le menu système des lunettes.',
@@ -179,7 +179,7 @@ export const RADIO_BRANDS: ComponentBrandOption[] = [
     brand: 'RadioMaster',
     model: 'Boxer MAX / Pocket ELRS (EdgeTX)',
     badge: 'RADIOMASTER',
-    description: 'La référence mondiale des radiocommandes FPV open-source sous EdgeTX avec ExpressLRS natif jusqu à 1000mW.',
+    description: 'La référence mondiale des radiocommandes FPV open-source sous EdgeTX avec ExpressLRS natif jusqu’à 1000mW.',
     specifications: {
       'Système': 'EdgeTX 2.10 multi-langues',
       'Protocole RF': 'ExpressLRS 2.4GHz natif 1000mW',
@@ -188,8 +188,8 @@ export const RADIO_BRANDS: ComponentBrandOption[] = [
     },
     commonIssues: [
       {
-        title: 'Erreur "Emergency Mode" sur l écran au démarrage',
-        symptoms: 'La radio démarre en boucle avec fond d écran d urgence.',
+        title: 'Erreur "Emergency Mode" sur l’écran au démarrage',
+        symptoms: 'La radio démarre en boucle avec fond d’écran d’urgence.',
         cause: 'Fichier de modèle ou script LUA corrompu sur la carte MicroSD.',
         fix: 'Sauvegarder et formater la carte SD en FAT32, puis réinstaller les sons et thèmes EdgeTX.',
         successRate: 99,
@@ -198,7 +198,7 @@ export const RADIO_BRANDS: ComponentBrandOption[] = [
         title: 'Gimbal qui ne revient pas exactement à 1500us dans Betaflight',
         symptoms: 'Léger drift persistant sur le roulis ou l lacet.',
         cause: 'Étalonnage des sticks non effectué après changement de ressort.',
-        fix: 'Lancer l étalonnage des axes dans le menu Hardware d EdgeTX.',
+        fix: 'Lancer l’étalonnage des axes dans le menu Hardware d’EdgeTX.',
         successRate: 100,
       },
     ],
@@ -248,7 +248,7 @@ export const RADIO_BRANDS: ComponentBrandOption[] = [
     commonIssues: [
       {
         title: 'Surchauffe du module RF à 1000mW',
-        symptoms: 'Avertissement de température radio après 15 minutes d utilisation.',
+        symptoms: 'Avertissement de température radio après 15 minutes d’utilisation.',
         cause: 'Ventilateur réglé en mode silencieux ou obstrué.',
         fix: 'Activer le déclenchement automatique du ventilateur à partir de 250mW dans le script LUA.',
         successRate: 97,
@@ -302,10 +302,10 @@ export const CONFIGURATOR_BRANDS: ComponentBrandOption[] = [
         successRate: 98,
       },
       {
-        title: 'Le drone refuse d armer (Arming Flags bloquants)',
-        symptoms: 'Rien ne tourne quand on active l interrupteur ARM sur la radio.',
+        title: 'Le drone refuse d’armer (Arming Flags bloquants)',
+        symptoms: 'Rien ne tourne quand on active l’interrupteur ARM sur la radio.',
         cause: 'Sécurité logicielle (gaz non nuls, accéléromètre désaligné, bad RX).',
-        fix: 'Taper "status" dans le CLI de Betaflight pour identifier l arming flag bloquant.',
+        fix: 'Taper "status" dans le CLI de Betaflight pour identifier l’arming flag bloquant.',
         successRate: 99,
       },
     ],
@@ -327,7 +327,7 @@ export const CONFIGURATOR_BRANDS: ComponentBrandOption[] = [
         title: 'Le drone fait des cercles ("Toilet Bowling") en stationnaire GPS',
         symptoms: 'Le quad spirale de plus en plus vite en mode PosHold.',
         cause: 'Calibration de la boussole erronée ou magnétisme des câbles de puissance.',
-        fix: 'Éloigner le compas magnétique des fils de batterie et recalibrer sur 6 axes à l extérieur.',
+        fix: 'Éloigner le compas magnétique des fils de batterie et recalibrer sur 6 axes à l’extérieur.',
         successRate: 96,
       },
     ],
@@ -347,7 +347,7 @@ export const CONFIGURATOR_BRANDS: ComponentBrandOption[] = [
     commonIssues: [
       {
         title: 'Perte de télémétrie ESC OneWire',
-        symptoms: 'Consommation mAh et régime RPM non affichés dans l OSD.',
+        symptoms: 'Consommation mAh et régime RPM non affichés dans l’OSD.',
         cause: 'Câble OneWire RX/TX croisé ou soudure froide.',
         fix: 'Vérifier la ligne OneWire et flasher le firmware FETtec ESC correspondant.',
         successRate: 98,
@@ -363,14 +363,14 @@ export const CONFIGURATOR_BRANDS: ComponentBrandOption[] = [
     description: 'Fork spécialisé dans le filtrage dynamique IMU-F pour une réactivité instantanée sur les quads légers.',
     specifications: {
       'Filtrage': 'Filtres IMU-F dynamiques',
-      'Spécialité': 'Reprise d accroche immédiate en sortie de powerloop',
+      'Spécialité': 'Reprise d’accroche immédiate en sortie de powerloop',
     },
     commonIssues: [
       {
         title: 'Oscillations rapides sur les arrêts nets de figures (Bounceback)',
         symptoms: 'Vibrations sonores sur les roll stops.',
-        cause: 'Gain D trop élevé ou dynamique d hélice non amortie.',
-        fix: 'Activer le curseur "Dynamic D" dans l onglet PID d EmuFlight.',
+        cause: 'Gain D trop élevé ou dynamique d’hélice non amortie.',
+        fix: 'Activer le curseur "Dynamic D" dans l’onglet PID d’EmuFlight.',
         successRate: 95,
       },
     ],
@@ -381,16 +381,16 @@ export const CONFIGURATOR_BRANDS: ComponentBrandOption[] = [
     brand: 'ArduPilot',
     model: 'ArduCopter 4.5 Pro Missions',
     badge: 'ARDUPILOT',
-    description: 'Le standard professionnel de l industrie pour les drones de cartographie, surveillance et missions programmées.',
+    description: 'Le standard professionnel de l’industrie pour les drones de cartographie, surveillance et missions programmées.',
     specifications: {
-      'Capacités': 'Télémétrie MAVLink, évitement d obstacles, LiDAR',
+      'Capacités': 'Télémétrie MAVLink, évitement d’obstacles, LiDAR',
       'Missions': 'Grilles de photogrammétrie automatiques',
     },
     commonIssues: [
       {
         title: 'Alerte "PreArm: EKF attitude divergence"',
         symptoms: 'Refus de décoller en mode automatique.',
-        cause: 'Conflit de données entre l accéléromètre et le GPS.',
+        cause: 'Conflit de données entre l’accéléromètre et le GPS.',
         fix: 'Attendre le HDOP < 1.2 et vérifier la fixation anti-vibration de la FC.',
         successRate: 99,
       },
@@ -411,7 +411,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       height: '62%',
     },
     description: 'Châssis en fibre de carbone T700 haute rigidité pour quad 5 pouces.',
-    role: 'Structure principale protégeant l électronique et maintenant les 4 bras moteurs.',
+    role: 'Structure principale protégeant l’électronique et maintenant les 4 bras moteurs.',
     specifications: {
       'Épaisseur bras': '5.5 mm',
       'Top plate': '2.0 mm',
@@ -451,14 +451,14 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
     specifications: {
       'Puissance max': '1000 mW (1W)',
       'Canaux': '48 CH (Raceband inclus)',
-      'Tension d entrée': '7V - 26V (2S-6S)',
+      'Tension d’entrée': '7V - 26V (2S-6S)',
       'Afficheur': 'LED 7 segments direct',
     },
     commonIssues: [
       {
         title: 'Surchauffe rapide au sol avant décollage',
         symptoms: 'La vidéo devient bruitée ou coupe après 1 minute posé au sol.',
-        cause: 'Émission à 800mW sans flux d air des hélices.',
+        cause: 'Émission à 800mW sans flux d’air des hélices.',
         fix: 'Activer le PitMode via Betaflight ou régler Low Power Disarm à 25mW.',
         successRate: 98,
       },
@@ -485,9 +485,9 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
     commonIssues: [
       {
         title: 'Moins de 4 satellites trouvés après 5 minutes',
-        symptoms: 'Impossible d armer avec GPS Rescue obligatoire actif.',
+        symptoms: 'Impossible d’armer avec GPS Rescue obligatoire actif.',
         cause: 'Interférences magnétiques créées par le VTX HD ou la nappe caméra trop proche de la céramique.',
-        fix: 'Surélever le GPS sur un support TPU à 35mm minimum de l électronique centrale.',
+        fix: 'Surélever le GPS sur un support TPU à 35mm minimum de l’électronique centrale.',
         successRate: 96,
       },
     ],
@@ -532,7 +532,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       height: '8%',
     },
     description: 'Condensateur électrolytique à faible résistance série pour absorber les pics de tension.',
-    role: 'Lissage de la tension batterie et protection des MOSFETs de l ESC contre les surtensions.',
+    role: 'Lissage de la tension batterie et protection des MOSFETs de l’ESC contre les surtensions.',
     specifications: {
       'Capacité': '1000 µF',
       'Tension max': '35V (compatible 6S)',
@@ -559,17 +559,17 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       height: '15%',
     },
     description: 'Carte maîtresse embarquant le gyroscope ICM42688P et le processeur STM32.',
-    role: 'Calcul des corrections de vol en temps réel (8kHz), gestion de l OSD et des sécurités.',
+    role: 'Calcul des corrections de vol en temps réel (8kHz), gestion de l’OSD et des sécurités.',
     specifications: {
       'MCU': 'STM32F405 / F722',
       'Gyro': 'ICM42688P faible bruit',
     },
     commonIssues: [
       {
-        title: 'Le drone refuse d armer (Arming Flags)',
-        symptoms: 'Rien ne tourne quand on active l interrupteur ARM.',
+        title: 'Le drone refuse d’armer (Arming Flags)',
+        symptoms: 'Rien ne tourne quand on active l’interrupteur ARM.',
         cause: 'Sécurité logicielle (gaz non nuls, accéléromètre désaligné).',
-        fix: 'Taper "status" dans le CLI de Betaflight pour identifier l arming flag bloquant.',
+        fix: 'Taper "status" dans le CLI de Betaflight pour identifier l’arming flag bloquant.',
         successRate: 99,
       },
     ],
@@ -586,7 +586,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       height: '15%',
     },
     description: 'Variateur de vitesse électronique 4 canaux délivrant le courant triphasé aux 4 moteurs.',
-    role: 'Contrôle précis de la vitesse de chaque moteur d après les signaux DSHOT300/600.',
+    role: 'Contrôle précis de la vitesse de chaque moteur d’après les signaux DSHOT300/600.',
     specifications: {
       'Courant continu': '55A par moteur',
       'Firmware': 'Bluejay 48kHz / BLHeli_S',
@@ -594,7 +594,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
     commonIssues: [
       {
         title: 'Desync moteur sous grosse accélération (Death Roll)',
-        symptoms: 'Le drone part en vrille incontrôlable lors d un snap throttle.',
+        symptoms: 'Le drone part en vrille incontrôlable lors d’un snap throttle.',
         cause: 'Perte de synchronisation rotorique sur moteur fort couple 6S.',
         fix: 'Flasher le firmware Bluejay en 24kHz ou 48kHz avec PWM timing à 22°.',
         successRate: 95,
@@ -641,15 +641,15 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       height: '10%',
     },
     description: 'Caméra analogique faible latence avec capteur CMOS HDR et lentille grand angle.',
-    role: 'Capture de l environnement en temps réel pour le pilotage immersif.',
+    role: 'Capture de l’environnement en temps réel pour le pilotage immersif.',
     specifications: {
       'Capteur': '1/3" CMOS 1200TVL',
       'Latence': '< 6 ms',
     },
     commonIssues: [
       {
-        title: 'Image totalement noire mais OSD visible à l écran',
-        symptoms: 'Tension batterie et horizon affichés, mais fond d image noir.',
+        title: 'Image totalement noire mais OSD visible à l’écran',
+        symptoms: 'Tension batterie et horizon affichés, mais fond d’image noir.',
         cause: 'Alimentation 5V caméra coupée ou câble jaune vidéo déconnecté.',
         fix: 'Vérifier la continuité du fil jaune signal reliant CAM à la FC.',
         successRate: 98,
@@ -667,7 +667,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       width: '4%',
       height: '8%',
     },
-    description: 'Buzzer d urgence avec batterie LiPo 1S intégrée et LED stroboscopique.',
+    description: 'Buzzer d’urgence avec batterie LiPo 1S intégrée et LED stroboscopique.',
     role: 'Continue à sonner à 105 dB même si la batterie principale du drone est éjectée au crash.',
     specifications: {
       'Volume sonore': '105 dB',
@@ -675,9 +675,9 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
     },
     commonIssues: [
       {
-        title: 'Le buzzer se déclenche dès qu on débranche la LiPo au sol',
-        symptoms: 'Alarme perçante dès qu on change de batterie.',
-        cause: 'Procédure d arrêt manuel non respectée.',
+        title: 'Le buzzer se déclenche dès qu’on débranche la LiPo au sol',
+        symptoms: 'Alarme perçante dès qu’on change de batterie.',
+        cause: 'Procédure d’arrêt manuel non respectée.',
         fix: 'Maintenir le bouton latéral 2 secondes ou rebrancher brièvement la LiPo 1 sec pour acquitter.',
         successRate: 100,
       },
@@ -695,7 +695,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       height: '6%',
     },
     description: 'Antenne dipôle omnidirectionnelle souple renforcée en caoutchouc.',
-    role: 'Rayonnement optimal du signal radio de commande sans zone d ombre.',
+    role: 'Rayonnement optimal du signal radio de commande sans zone d’ombre.',
     specifications: {
       'Format': 'Dipôle T-Antenna',
       'Connecteur': 'IPEX U.FL',
@@ -705,7 +705,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
         title: 'Brin actif coupé par les hélices en vol',
         symptoms: 'Failsafe soudain à 80 mètres seulement.',
         cause: 'Antenne pendante non fixée dans un support TPU.',
-        fix: 'Remplacer l antenne ou redénuder exactement 31.2 mm de blindage coaxial.',
+        fix: 'Remplacer l’antenne ou redénuder exactement 31.2 mm de blindage coaxial.',
         successRate: 96,
       },
     ],
@@ -732,7 +732,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
         title: 'Capsule plastique déboîtée après collision',
         symptoms: 'Portée vidéo divisée par 3, VTX qui chauffe anormalement.',
         cause: 'Choc mécanique brisant la symétrie des pétales internes.',
-        fix: 'Remplacer l antenne pour éviter de griller l étage de puissance RF du VTX.',
+        fix: 'Remplacer l’antenne pour éviter de griller l’étage de puissance RF du VTX.',
         successRate: 95,
       },
     ],
@@ -806,17 +806,17 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       height: '35%',
     },
     description: 'Batterie Lithium-Polymère 6 cellules délivrant plus de 130 ampères instantanés.',
-    role: 'Alimentation générale de l ensemble du quadricoptère.',
+    role: 'Alimentation générale de l’ensemble du quadricoptère.',
     specifications: {
       'Configuration': '6S1P (22.2V nominal / 25.2V max)',
       'Capacité': '1300 mAh',
     },
     commonIssues: [
       {
-        title: 'Cellule qui s effondre sous 3.2V lors des gros coups de gaz',
+        title: 'Cellule qui s’effondre sous 3.2V lors des gros coups de gaz',
         symptoms: 'Alerte OSD "LAND NOW" après seulement 1 minute de vol.',
         cause: 'Résistance interne trop élevée sur une cellule endommagée.',
-        fix: 'Tester la résistance interne sur chargeur. Si > 20mΩ, déclasser la batterie pour le banc d essai.',
+        fix: 'Tester la résistance interne sur chargeur. Si > 20mΩ, déclasser la batterie pour le banc d’essai.',
         successRate: 90,
       },
     ],
@@ -832,7 +832,7 @@ export const FIGMA_COMPONENTS: FigmaComponentData[] = [
       width: '30%',
       height: '25%',
     },
-    description: 'Masque et lunettes d immersion avec écrans OLED haute résolution et réception temps réel.',
+    description: 'Masque et lunettes d’immersion avec écrans OLED haute résolution et réception temps réel.',
     role: 'Affichage plein champ du flux vidéo FPV pour une immersion totale à la première personne.',
     specifications: {
       'Écrans': 'Double dalles OLED 1080p',

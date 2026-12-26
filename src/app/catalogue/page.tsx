@@ -3,27 +3,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  Search,
-  SlidersHorizontal,
-  Wrench,
-  CheckCircle2,
-  AlertTriangle,
-  Star,
-  ExternalLink,
-  PlusCircle,
-  MessageSquare,
-  ShieldCheck,
-  Cpu,
-  Layers,
-  Sparkles,
-  ArrowRight,
-  ChevronRight,
-  Filter,
-  Tag,
-  Radio,
-  Eye,
-} from 'lucide-react';
+import { Search } from 'lucide-react';
+import { BOUTON, CHAMP, SECOND } from '@/components/formes';
 import { EcosystemTopNav } from '@/components/EcosystemTopNav';
 import { EcosystemAuthModal } from '@/components/EcosystemAuthModal';
 import { DetailedFixReportModal } from '@/components/DetailedFixReportModal';
@@ -36,6 +17,7 @@ import {
   DetailedFixReport,
   getLevelFromXp,
 } from '@/data/pilotGamification';
+
 
 export default function CataloguePage() {
   const router = useRouter();
@@ -68,17 +50,17 @@ export default function CataloguePage() {
 
   // Catégories du catalogue
   const categoriesList = [
-    { id: 'all', label: 'Tous composants', count: CATALOG_PRODUCTS.length },
-    { id: 'motors', label: 'Moteurs Brushless', slug: 'motors' },
-    { id: 'esc-stack', label: 'Stacks & ESCs', slug: 'esc' },
-    { id: 'vtx-camera', label: 'Systèmes Vidéo VTX', slug: 'vtx' },
-    { id: 'goggle', label: 'Lunettes & Masques', slug: 'goggle' },
-    { id: 'radio', label: 'Radios & Émetteurs', slug: 'radio' },
-    { id: 'receiver-rx', label: 'Récepteurs RX', slug: 'rx' },
-    { id: 'cam', label: 'Caméras FPV', slug: 'cam' },
-    { id: 'gps-rescue', label: 'GPS & Buzzers', slug: 'gps' },
-    { id: 'battery-lipo', label: 'Batteries LiPo', slug: 'lipo' },
-    { id: 'frame', label: 'Châssis & Hélices', slug: 'frame' },
+    { id: 'all', label: 'Tout', count: CATALOG_PRODUCTS.length },
+    { id: 'motors', label: 'Moteurs', slug: 'motors' },
+    { id: 'esc-stack', label: 'ESC et stacks', slug: 'esc' },
+    { id: 'vtx-camera', label: 'Émetteurs vidéo', slug: 'vtx' },
+    { id: 'goggle', label: 'Lunettes', slug: 'goggle' },
+    { id: 'radio', label: 'Radios', slug: 'radio' },
+    { id: 'receiver-rx', label: 'Récepteurs', slug: 'rx' },
+    { id: 'cam', label: 'Caméras', slug: 'cam' },
+    { id: 'gps-rescue', label: 'GPS et buzzers', slug: 'gps' },
+    { id: 'battery-lipo', label: 'Batteries', slug: 'lipo' },
+    { id: 'frame', label: 'Châssis et hélices', slug: 'frame' },
   ];
 
   // Liste unique des marques répertoriées
@@ -189,283 +171,117 @@ export default function CataloguePage() {
   return (
     <div className="min-h-screen bg-fond text-black flex flex-col font-sans selection:bg-black selection:text-white">
       {/* Header Sticky Navigation */}
-      <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
+      <header className="sticky top-0 bg-fond border-b-2 border-dashed border-trait z-30">
         <EcosystemTopNav activeTab="catalogue" />
       </header>
 
-      {/* Main Container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
-        
-        {/* En-tête Catalogue Blueprint */}
-        <div className="border-b-2 border-zinc-200 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <main className="flex-1 w-full max-w-[1432px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="px-2 py-0.5 rounded-[6px] bg-amber-400 text-black font-mono text-[10px] font-black uppercase tracking-wider">
-                Catalogue Matériel
-              </span>
-              <span className="text-xs font-mono text-zinc-500 font-semibold uppercase">
-                {CATALOG_PRODUCTS.length} Références Indexées • Multi-Boutiques
-              </span>
-              <span className="px-2 py-0.5 rounded-[6px] bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">
-                Interconnecté au Forum & Diagnostic IA
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-mono font-black uppercase tracking-tight text-black">
-              Matériel FPV, Pannes Répertoriées & Fiches Techniques
-            </h1>
-            <p className="text-sm text-zinc-600 mt-1 max-w-3xl font-normal">
-              Explorez les composants officiels de l écosystème FPV. Chaque matériel dispose de ses spécifications fines, de ses taux de panne constatés et de ses solutions de réparation vérifiées par la communauté.
+            <h1 className="text-[42px] sm:text-6xl font-bold leading-none tracking-[-0.03em]">Catalogue</h1>
+            <p className="mt-4 max-w-[46ch] text-lg leading-snug">
+              Les pièces FPV les plus courantes, leurs caractéristiques et leurs pannes connues.
             </p>
           </div>
+          <button type="button" onClick={() => { setPrefilledProductForReport(null); setReportModalOpen(true); }} className={BOUTON}>
+            Signaler une panne
+          </button>
+        </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+        <div className="mt-10 grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px_220px]">
+          <div className="relative">
+            <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Rechercher dans le catalogue"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Une pièce, une marque, un symptôme"
+              className={`${CHAMP} pl-12`}
+            />
+          </div>
+          <select aria-label="Marque" value={selectedBrand} onChange={(e) => setSelectedBrand(e.target.value)} className={CHAMP}>
+            <option value="all">Toutes les marques</option>
+            {allBrands.map((b) => (
+              <option key={b} value={b}>{b}</option>
+            ))}
+          </select>
+          <select aria-label="Avis de l’atelier" value={selectedStatus} onChange={(e) => setSelectedStatus(e.target.value)} className={CHAMP}>
+            <option value="all">Tous les avis</option>
+            <option value="Recommandé">Recommandé</option>
+            <option value="Fiable">Fiable</option>
+            <option value="Attention Firmware">Firmware à vérifier</option>
+          </select>
+        </div>
+
+        <div className="mt-4 -mx-1 flex flex-wrap gap-1.5" role="group" aria-label="Type de pièce">
+          {categoriesList.map((cat) => (
             <button
-              onClick={() => {
-                setPrefilledProductForReport(null);
-                setReportModalOpen(true);
-              }}
-              className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-black text-white hover:bg-zinc-800 font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
+              key={cat.id}
+              type="button"
+              aria-pressed={selectedCategory === cat.id}
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`min-h-10 px-3 border-2 rounded-[15px] text-[15px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                selectedCategory === cat.id ? 'border-black' : 'border-transparent hover:border-dashed hover:border-trait'
+              }`}
             >
-              <PlusCircle className="w-4 h-4 text-amber-400" />
-              <span>Signaler un retour (+150 XP)</span>
+              {cat.label}
             </button>
-          </div>
+          ))}
         </div>
 
-        {/* Barre de Recherche & Filtres rapides */}
-        <div className="bg-white rounded-2xl border-2 border-black p-4 sm:p-5 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher une référence, marque, processeur, symptôme (ex: O3, F60, SpeedyBee, EdgeTX)..."
-                className="w-full pl-10 pr-4 py-2.5 bg-zinc-50 border-2 border-zinc-200 rounded-xl font-mono text-xs text-black placeholder:text-zinc-400 focus:outline-none focus:border-black transition-colors"
-              />
-            </div>
-
-            {/* Sélecteur de Marque */}
-            <div className="sm:w-56">
-              <select
-                aria-label="Marque"
-                value={selectedBrand}
-                onChange={(e) => setSelectedBrand(e.target.value)}
-                className="w-full px-3 py-2.5 bg-zinc-50 border-2 border-zinc-200 rounded-xl font-mono text-xs text-black focus:outline-none focus:border-black transition-colors cursor-pointer"
-              >
-                <option value="all">Toutes les marques ({allBrands.length})</option>
-                {allBrands.map((b) => (
-                  <option key={b} value={b}>
-                    {b}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Sélecteur de Statut */}
-            <div className="sm:w-52">
-              <select
-                aria-label="Fiabilité"
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value)}
-                className="w-full px-3 py-2.5 bg-zinc-50 border-2 border-zinc-200 rounded-xl font-mono text-xs text-black focus:outline-none focus:border-black transition-colors cursor-pointer"
-              >
-                <option value="all">Tous statuts fiabilité</option>
-                <option value="Recommandé">Recommandé</option>
-                <option value="Fiable">Fiable</option>
-                <option value="Attention Firmware">Attention Firmware</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Pilules de Catégories */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 scrollbar-none">
-            {categoriesList.map((cat) => {
-              const isSelected = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3 py-1.5 rounded-[10px] font-mono text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
-                    isSelected
-                      ? 'bg-black text-white shadow-xs'
-                      : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700 hover:text-black border border-zinc-200'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Compteur de résultats */}
-        <div className="flex items-center justify-between text-xs font-mono text-zinc-500">
-          <span>{filteredProducts.length} référence(s) trouvée(s)</span>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 border-t-2 border-dashed border-trait pt-4 text-zinc-600">
+          <p aria-live="polite">
+            {filteredProducts.length === 0 ? 'Aucune pièce ne correspond.' : `${filteredProducts.length} pièce${filteredProducts.length > 1 ? 's' : ''}`}
+          </p>
           {(searchQuery || selectedCategory !== 'all' || selectedBrand !== 'all' || selectedStatus !== 'all') && (
             <button
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('all');
-                setSelectedBrand('all');
-                setSelectedStatus('all');
-              }}
-              className="text-red-600 hover:underline font-bold"
+              type="button"
+              onClick={() => { setSearchQuery(''); setSelectedCategory('all'); setSelectedBrand('all'); setSelectedStatus('all'); }}
+              className="min-h-10 text-black font-bold underline decoration-2 underline-offset-4 cursor-pointer"
             >
-              Réinitialiser les filtres
+              Tout afficher
             </button>
           )}
         </div>
 
-        {/* Grille des Cartes Produits du Catalogue */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredProducts.map((prod) => {
-            const diagSlug = getDiagnosticSlug(prod.category);
-            const successRate = prod.reportedIssuesCount > 0
-              ? Math.round((prod.verifiedFixesCount / prod.reportedIssuesCount) * 100)
-              : 100;
-
-            return (
-              <div
-                key={prod.id}
-                className="bg-white rounded-2xl border-2 border-black p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition-all group"
-              >
-                {/* Header Carte */}
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-300 font-mono text-[9px] font-black uppercase text-zinc-800">
-                          {prod.categoryName}
-                        </span>
-                        <span
-                          className={`px-2 py-0.5 rounded font-mono text-[9px] font-black uppercase ${
-                            prod.status === 'Recommandé'
-                              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                              : prod.status === 'Fiable'
-                              ? 'bg-blue-100 text-blue-800 border border-blue-300'
-                              : 'bg-amber-100 text-amber-800 border border-amber-300'
-                          }`}
-                        >
-                          {prod.status}
-                        </span>
-                      </div>
-                      <h3 className="font-mono text-sm font-black uppercase text-black tracking-tight leading-snug group-hover:text-red-600 transition-colors">
-                        {prod.name}
-                      </h3>
-                      <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-500">
-                        <span className="font-bold text-black">{prod.brand}</span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1 text-amber-600 font-bold">
-                          <Star className="w-3 h-3 fill-amber-400 text-amber-500" />
-                          {prod.rating} ({prod.reviewCount} avis)
-                        </span>
-                      </div>
-                    </div>
+        <ul className="mt-2 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-12">
+          {filteredProducts.map((prod) => (
+            <li key={prod.id} className="flex flex-col py-8 border-b-2 border-dashed border-trait">
+              <p className="text-[15px] text-zinc-600">
+                {prod.categoryName}
+                {prod.status === 'Attention Firmware' ? ', ! firmware à vérifier' : prod.status === 'Recommandé' ? ', recommandé' : ''}
+              </p>
+              <h2 className="mt-1 text-2xl font-bold leading-tight tracking-[-0.01em] text-balance">{prod.name}</h2>
+              <p className="mt-2 text-zinc-600">{prod.popularFor}</p>
+              <dl className="mt-5 text-[15px]">
+                {Object.entries(prod.specs).slice(0, 4).map(([cle, val]) => (
+                  <div key={cle} className="flex justify-between gap-5 py-1.5 border-b border-[#dcdcdc]">
+                    <dt className="text-zinc-600">{cle}</dt>
+                    <dd className="font-bold text-right">{val}</dd>
                   </div>
-
-                  <p className="text-xs text-zinc-600 font-normal italic">
-                    « {prod.popularFor} »
-                  </p>
-
-                  {/* Tableau des Spécifications Clés */}
-                  <div className="bg-zinc-50 rounded-xl p-3 border border-zinc-200 space-y-1 text-[11px] font-mono">
-                    {Object.entries(prod.specs).slice(0, 4).map(([key, val]) => (
-                      <div key={key} className="flex items-center justify-between gap-2">
-                        <span className="text-zinc-500">{key} :</span>
-                        <span className="font-bold text-zinc-800 truncate max-w-[65%] text-right">
-                          {val}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Bloc Fiabilité & Retours Atelier */}
-                  <div className="p-3 rounded-xl border border-zinc-200 bg-zinc-50/60 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-zinc-600 font-bold flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        Pannes identifiées :
-                      </span>
-                      <span className="font-black text-black">
-                        {prod.reportedIssuesCount} signalées • {prod.verifiedFixesCount} résolues ({successRate}%)
-                      </span>
-                    </div>
-
-                    {/* Dernier Fix Communautaire */}
-                    {prod.latestFix && (
-                      <div className="pt-2 border-t border-zinc-200 text-[10.5px] font-mono text-zinc-700">
-                        <div className="text-zinc-500 font-bold mb-0.5">Dernière astuce vérifiée :</div>
-                        <div className="text-zinc-900 font-medium line-clamp-2">
-                          « {prod.latestFix.fix} »
-                        </div>
-                        <div className="text-[9.5px] text-zinc-400 mt-1">
-                          Par {prod.latestFix.author} • {prod.latestFix.date}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Actions Cartes */}
-                <div className="pt-4 mt-4 border-t border-zinc-100 flex items-center justify-between gap-2">
-                  <Link
-                    href={`/diagnostic/${diagSlug}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black text-white hover:bg-zinc-800 font-mono text-[10.5px] font-bold uppercase tracking-wider transition-colors"
-                  >
-                    <Wrench className="w-3 h-3 text-amber-400" />
-                    <span>Diagnostiquer</span>
-                  </Link>
-
-                  <Link
-                    href={`/forum`}
-                    className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-zinc-300 hover:border-black text-zinc-700 hover:text-black font-mono text-[10.5px] font-bold uppercase transition-colors"
-                    title="Voir les discussions du forum sur cette référence"
-                  >
-                    <MessageSquare className="w-3 h-3" />
-                    <span>Forum</span>
-                  </Link>
-
-                  <button
-                    onClick={() => handleOpenReport(prod)}
-                    className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-zinc-300 hover:border-black text-zinc-700 hover:text-black font-mono text-[10.5px] font-bold uppercase transition-colors cursor-pointer"
-                    title="Soumettre un rapport d atelier sur cette pièce pour gagner +150 XP"
-                  >
-                    <span>+150 XP</span>
-                  </button>
-                </div>
+                ))}
+              </dl>
+              {prod.commonBugs?.[0] && (
+                <p className="mt-5"><b>À surveiller.</b> {prod.commonBugs[0]}.</p>
+              )}
+              {prod.latestFix && (
+                <p className="mt-2"><b>Le remède.</b> {prod.latestFix.issue} : {prod.latestFix.fix.charAt(0).toLowerCase() + prod.latestFix.fix.slice(1)}</p>
+              )}
+              <div className="mt-auto pt-6 flex flex-wrap gap-2.5">
+                <Link href={`/diagnostic/${getDiagnosticSlug(prod.category)}`} className={BOUTON}>Diagnostiquer</Link>
+                <button type="button" onClick={() => handleOpenReport(prod)} className={SECOND}>Signaler une panne</button>
               </div>
-            );
-          })}
-        </div>
+            </li>
+          ))}
+        </ul>
 
-        {/* Bannière d'interconnexion Écosystème */}
-        <div className="p-6 sm:p-8 rounded-2xl border-2 border-black bg-zinc-900 text-white flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-gris text-black font-mono text-[10px] font-black uppercase tracking-wider">
-              Réseau FPV Interconnecté
-            </div>
-            <h3 className="text-xl font-mono font-black uppercase tracking-tight text-white">
-              Une pièce n est pas répertoriée dans le catalogue ?
-            </h3>
-            <p className="text-xs text-zinc-300 max-w-xl">
-              Soumettez votre référence ou votre rapport d atelier pour la faire indexer par l IA, enrichir la base commune et débloquer des points d expérience (XP) immédiats.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={() => {
-                setPrefilledProductForReport(null);
-                setReportModalOpen(true);
-              }}
-              className="px-5 py-3 rounded-xl bg-white text-black hover:bg-zinc-100 font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer flex items-center gap-2"
-            >
-              <PlusCircle className="w-4 h-4 text-red-600" />
-              <span>Soumettre une nouvelle pièce</span>
-            </button>
-          </div>
+        <div className="mt-16 grid gap-5 justify-items-start rounded-xl bg-bloc p-7 sm:p-12">
+          <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-[-0.02em]">Il manque ta pièce ?</h2>
+          <p className="max-w-[52ch] text-lg leading-snug">Décris-la avec la panne que tu as rencontrée. Le prochain pilote gagnera du temps.</p>
+          <button type="button" onClick={() => { setPrefilledProductForReport(null); setReportModalOpen(true); }} className={BOUTON}>
+            Ajouter une pièce
+          </button>
         </div>
       </main>
 

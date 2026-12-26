@@ -58,7 +58,7 @@ export function ProductCatalogSection({
       issue: tempIssue,
       fix: tempFix,
       author: tempAuthor.trim() || 'Pilote_Anonyme',
-      date: 'À l instant',
+      date: 'À l’instant',
     };
 
     setAddedFixes((prev) => ({
@@ -77,7 +77,7 @@ export function ProductCatalogSection({
       {/* En-tête */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6 border-b border-zinc-800 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-400 mb-2">
+          <div className="flex items-center gap-2 text-xs font-bold text-orange-400 mb-2">
             <ShoppingBag className="w-4 h-4" />
             <span>Catalogue Interconnecté & Base Multi-Motors</span>
           </div>
@@ -94,7 +94,7 @@ export function ProductCatalogSection({
           <div className="w-3 h-3 rounded-full bg-emerald-500 animate-ping" />
           <div className="text-xs">
             <span className="font-semibold text-zinc-200 block">Flux Multi-Motors Connecté</span>
-            <span className="text-[11px] text-zinc-500">Synchronisation des retours atelier en direct</span>
+            <span className="text-[14px] text-zinc-500">Synchronisation des retours atelier en direct</span>
           </div>
         </div>
       </div>
@@ -147,20 +147,20 @@ export function ProductCatalogSection({
           return (
             <div
               key={prod.id}
-              className="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 transition-all flex flex-col justify-between overflow-hidden shadow-lg"
+              className="rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 transition-all flex flex-col justify-between overflow-hidden"
             >
               <div className="p-6">
                 {/* Header Produit */}
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
-                    <span className="text-[11px] font-bold text-orange-400 uppercase tracking-wider">
+                    <span className="text-[14px] font-bold text-orange-400 ">
                       {prod.brand} • {prod.categoryName}
                     </span>
                     <h3 className="text-lg font-black text-white mt-1 leading-snug">
                       {prod.name}
                     </h3>
                   </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap ${
+                  <span className={`text-[13px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap ${
                     prod.status === 'Recommandé' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' :
                     prod.status === 'Fiable' ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40' :
                     'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -176,7 +176,7 @@ export function ProductCatalogSection({
                 {/* Spécifications techniques */}
                 <div className="p-3 rounded-xl bg-zinc-950/70 border border-zinc-800/80 mb-4 space-y-1 text-xs">
                   {Object.entries(prod.specs).map(([key, value]) => (
-                    <div key={key} className="flex justify-between text-[11px]">
+                    <div key={key} className="flex justify-between text-[14px]">
                       <span className="text-zinc-500">{key} :</span>
                       <span className="font-mono text-zinc-300 font-semibold">{value}</span>
                     </div>
@@ -189,38 +189,38 @@ export function ProductCatalogSection({
                     <span className="block text-xs font-mono font-bold text-red-400">
                       {prod.reportedIssuesCount + (addedFixes[prod.id]?.length || 0)}
                     </span>
-                    <span className="text-[10px] text-zinc-400">Pannes signalées</span>
+                    <span className="text-[13px] text-zinc-400">Pannes signalées</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center">
                     <span className="block text-xs font-mono font-bold text-emerald-400">
                       {prod.verifiedFixesCount + (addedFixes[prod.id]?.length || 0)}
                     </span>
-                    <span className="text-[10px] text-zinc-400">Fixes validés</span>
+                    <span className="text-[13px] text-zinc-400">Fixes validés</span>
                   </div>
                 </div>
 
                 {/* Dernier Fix Communautaire Interconnecté */}
                 <div className="border-t border-zinc-800 pt-3">
-                  <span className="text-[11px] font-bold text-zinc-300 uppercase tracking-wide flex items-center justify-between mb-2">
+                  <span className="text-[14px] font-bold text-zinc-300 flex items-center justify-between mb-2">
                     <span className="flex items-center gap-1 text-emerald-400">
                       <CheckCircle className="w-3.5 h-3.5" />
                       Fix communautaire vérifié :
                     </span>
-                    <span className="text-[10px] text-zinc-500">
+                    <span className="text-[13px] text-zinc-500">
                       {productFixes.length} retours
                     </span>
                   </span>
 
                   {productFixes.length > 0 ? (
                     <div className="p-3 rounded-xl bg-zinc-950 border border-emerald-500/20 space-y-1.5 text-xs">
-                      <p className="font-semibold text-zinc-200 text-[11px]">
+                      <p className="font-semibold text-zinc-200 text-[14px]">
                         ⚠️ {productFixes[0].issue}
                       </p>
-                      <p className="text-[11px] text-zinc-400">
+                      <p className="text-[14px] text-zinc-400">
                         <strong className="text-emerald-400">Solution : </strong>
                         {productFixes[0].fix}
                       </p>
-                      <div className="flex items-center justify-between text-[10px] text-zinc-500 pt-1">
+                      <div className="flex items-center justify-between text-[13px] text-zinc-500 pt-1">
                         <span>Par <span className="text-zinc-300 font-mono">@{productFixes[0].author}</span></span>
                         <span>{productFixes[0].date}</span>
                       </div>

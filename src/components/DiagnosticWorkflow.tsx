@@ -50,6 +50,8 @@ import {
   ALL_PILOT_BADGES
 } from '@/data/pilotGamification';
 import { DetailedFixReportModal } from './DetailedFixReportModal';
+import { BOUTON, CHAMP, SECOND } from '@/components/formes';
+import { EcosystemTopNav } from '@/components/EcosystemTopNav';
 import { PilotProfileModal } from './PilotProfileModal';
 import { FORUM_POSTS } from '@/data/forumPosts';
 import { CommunityPost } from '@/types';
@@ -163,7 +165,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
     const newReport: DetailedFixReport = {
       ...reportData,
       id: `rep-${Date.now()}`,
-      createdAt: 'À l instant',
+      createdAt: 'À l’instant',
       xpEarned: 150,
     };
 
@@ -192,7 +194,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
     setXpToast({
       amount: 150,
-      message: 'Rapport d Atelier complet validé ! +150 XP et Badge Élite débloqué !',
+      message: 'Rapport d’Atelier complet validé ! +150 XP et Badge Élite débloqué !',
     });
     setTimeout(() => setXpToast(null), 5000);
   };
@@ -381,7 +383,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
     }
 
     return (
-      <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${colorClasses}`}>
+      <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[14px] font-bold border ${colorClasses}`}>
         <span className={`w-2 h-2 rounded-full ${dotColor}`} />
         <span>Indice {index}/10</span>
         {label && <span className="opacity-75 font-normal">({label})</span>}
@@ -391,164 +393,54 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
   return (
     <div className="min-h-screen w-full bg-fond text-black font-sans selection:bg-black selection:text-white flex flex-col">
-      {/* 1. HEADER CAD & BREADCRUMB */}
-      <header className="w-full border-b border-black/10 bg-white sticky top-0 z-30 backdrop-blur-md bg-white/95">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full border border-black/20 hover:border-black hover:bg-black hover:text-white transition-all duration-150"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Drone Interactif</span>
-              <span className="sm:hidden">Drone</span>
-            </Link>
-
-            <div className="hidden sm:flex items-center gap-2 text-xs text-neutral-500 font-medium">
-              <span>FixMyDrone.fr</span>
-              <span>/</span>
-              <span className="text-black font-bold uppercase tracking-wider">{def.componentName}</span>
-              <span>/</span>
-              <span className="text-neutral-700">Forum & Diagnostic</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              onClick={() => setGuideModalOpen(true)}
-              className="flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full border-2 border-black bg-black text-white hover:bg-neutral-800 transition-all shadow-xs"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span className="hidden sm:inline">Assistant Diagnostic</span>
-              <span className="sm:hidden">Assistant</span>
-            </button>
-
-            {/* Widget Compte Pilote, Niveaux & Récompenses */}
-            <button
-              onClick={() => setProfileModalOpen(true)}
-              className="flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full border border-black bg-white hover:bg-neutral-100 transition-all shadow-2xs group"
-              title="Consulter mon Profil Pilote, Niveau & Codes Récompenses"
-            >
-              <div className="w-5 h-5 rounded-full bg-black text-white text-[10px] flex items-center justify-center font-black group-hover:scale-110 transition-transform">
-                {pilotProfile.level}
-              </div>
-              <span className="text-neutral-900 font-black hidden sm:inline">
-                {pilotProfile.callsign}
-              </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-900 border border-amber-500/30">
-                {pilotProfile.xp} XP
-              </span>
-              <Gift className="w-3.5 h-3.5 text-purple-600" />
-            </button>
-
-            {sisterSite && (
-              <a
-                href={sisterSite.domain}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hidden lg:flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full border border-black/20 bg-neutral-50 hover:border-black text-neutral-800 transition-all"
-                title={`Catalogue géré par ${sisterSite.name}`}
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="font-mono text-[11px] text-neutral-500">BASE :</span>
-                <span>{sisterSite.name}</span>
-                <ExternalLink className="w-3 h-3 text-neutral-400" />
-              </a>
-            )}
-          </div>
-        </div>
+      <header className="sticky top-0 bg-fond border-b-2 border-dashed border-trait z-30">
+        <EcosystemTopNav activeTab="diagnostic" />
       </header>
 
       {/* TOAST FLOTTANT DE GAIN D'XP ET RÉCOMPENSES */}
       {xpToast && (
-        <div className="fixed top-20 right-4 z-50 bg-black text-white p-4 rounded-2xl border-2 border-amber-400 shadow-2xl flex items-center gap-3 animate-in slide-in-from-top-4 duration-200">
+        <div className="fixed top-20 right-4 z-50 bg-black text-white p-4 rounded-2xl border-2 border-amber-400 flex items-center gap-3 animate-in slide-in-from-top-4 duration-200">
           <div className="w-10 h-10 rounded-xl bg-amber-400 text-black flex items-center justify-center font-black text-sm shrink-0">
             +{xpToast.amount}
           </div>
           <div>
-            <div className="text-xs font-black uppercase text-amber-300">XP Pilote Encaissé !</div>
+            <div className="text-xs font-black text-amber-300">XP Pilote Encaissé !</div>
             <div className="text-xs font-semibold text-white">{xpToast.message}</div>
           </div>
         </div>
       )}
 
-      {/* 2. BANNIÈRE DU HUB */}
-      <div className="w-full border-b border-neutral-200 bg-neutral-50/80 py-6 sm:py-7">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex items-center gap-5">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 bg-white border border-black/15 rounded-2xl p-2 flex items-center justify-center shadow-xs shrink-0">
-                <img
-                  src={def.defaultImage}
-                  alt={def.componentName}
-                  onError={(e) => {
-                    e.currentTarget.src = '/images/components/fc.svg?v=6';
-                  }}
-                  className="max-h-full max-w-full object-contain filter drop-shadow-xs"
-                />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-black text-white">
-                    FORUM COMMUNAUTAIRE & IA
-                  </span>
-                  {isMotor ? (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-amber-500/10 text-amber-900 border border-amber-500/30">
-                      CATALOGUE MULTI-MOTORS (13 824 RÉF)
-                    </span>
-                  ) : sisterSite ? (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-blue-500/10 text-blue-900 border border-blue-500/30">
-                      RÉFÉRENCES {sisterSite.name.toUpperCase()}
-                    </span>
-                  ) : null}
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-purple-500/10 text-purple-900 border border-purple-500/30">
-                    INDICE DE RARETÉ 1 À 10
-                  </span>
-                </div>
-                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-neutral-900">
-                  Dépannage & Solutions : {def.frenchTitle}
-                </h1>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
-                  {isMotor
-                    ? "Recherchez votre moteur par marque, gamme et modèle tirés de Multi-Motors, puis laissez l IA et la communauté identifier la panne avec indice de rareté de 1 à 10."
-                    : `Consultez les procédures & guides techniques par modèle (ex: appairage BindMyQuad), ou laissez l IA et le forum diagnostiquer votre panne.`}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 self-start md:self-auto">
-              <button
-                onClick={() => setGuideModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl border border-black bg-white hover:bg-neutral-50 text-black text-xs font-bold transition-all flex items-center gap-2 shadow-xs"
-              >
-                <Sparkles className="w-4 h-4 text-black" />
-                <span>Guide pas-à-pas</span>
-              </button>
-              <button
-                onClick={() => setNewTopicModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl bg-black text-white hover:bg-neutral-800 text-xs font-bold transition-all flex items-center gap-2 shadow-xs"
-              >
-                <MessageSquare className="w-4 h-4 text-white" />
-                <span>Nouveau sujet</span>
-              </button>
+      <div className="w-full max-w-[1432px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+            <img
+              src={def.defaultImage}
+              alt=""
+              onError={(e) => {
+                e.currentTarget.src = '/images/components/fc.svg?v=6';
+              }}
+              className="w-24 h-24 sm:w-32 sm:h-32 object-contain shrink-0"
+            />
+            <div>
+              <h1 className="text-[42px] sm:text-6xl font-bold leading-none tracking-[-0.03em] text-balance">{def.componentName}</h1>
+              <p className="mt-4 max-w-[46ch] text-lg leading-snug">
+                {isMotor
+                  ? 'Choisis ton moteur, dis ce qu’il fait, et trouve la réparation.'
+                  : 'Dis ce qui se passe, et trouve la réparation ou le guide qui correspond.'}
+              </p>
             </div>
           </div>
+          <div className="flex flex-wrap gap-2.5 shrink-0">
+            <button type="button" onClick={() => setGuideModalOpen(true)} className={BOUTON}>Diagnostiquer</button>
+            <button type="button" onClick={() => setNewTopicModalOpen(true)} className={SECOND}>Poser une question</button>
+          </div>
+        </div>
 
-          {/* BARRE DE FILTRES ACTIFS */}
-          <div className="mt-5 pt-4 border-t border-neutral-200/80 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-neutral-500 font-bold uppercase tracking-wider text-[11px] flex items-center gap-1.5 mr-1">
-              <Filter className="w-3.5 h-3.5 text-neutral-400" />
-              <span>Filtres actifs :</span>
-            </span>
-
-            {/* Pill Composant */}
-            <span className="px-2.5 py-1 rounded-lg bg-black text-white font-bold text-[11px]">
-              {def.componentName}
-            </span>
-
+          {(selectedBrand || selectedGamme || selectedMotor || serialNumber) && (
+          <div className="mt-6 flex flex-wrap items-center gap-2">
             {/* Pill Marque */}
             {selectedBrand && (
-              <span className="px-2.5 py-1 rounded-lg bg-white border border-black text-black font-bold text-[11px] flex items-center gap-1.5 shadow-2xs">
+              <span className="min-h-10 px-3 rounded-[15px] border-2 border-black font-bold text-[15px] flex items-center gap-2">
                 <span>Marque : {selectedBrand}</span>
                 <button
                   onClick={() => {
@@ -565,7 +457,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
             {/* Pill Gamme */}
             {selectedGamme && (
-              <span className="px-2.5 py-1 rounded-lg bg-white border border-neutral-400 text-neutral-900 font-bold text-[11px] flex items-center gap-1.5 shadow-2xs">
+              <span className="min-h-10 px-3 rounded-[15px] border-2 border-black font-bold text-[15px] flex items-center gap-2">
                 <span>Gamme : {selectedGamme}</span>
                 <button
                   onClick={() => {
@@ -581,7 +473,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
             {/* Pill Moteur Multi-Motors exact */}
             {selectedMotor && (
-              <span className="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-950 font-bold text-[11px] flex items-center gap-1.5 shadow-2xs">
+              <span className="min-h-10 px-3 rounded-[15px] border-2 border-black font-bold text-[15px] flex items-center gap-2">
                 <span>Moteur : {selectedMotor.model} ({selectedMotor.classe} {selectedMotor.kv ? `${selectedMotor.kv}KV` : ''})</span>
                 <button
                   onClick={() => setSelectedMotor(null)}
@@ -592,40 +484,21 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
               </span>
             )}
 
-            {/* Bouton pour réinitialiser */}
-            {(selectedBrand || selectedGamme || selectedMotor || serialNumber) && (
-              <button
-                onClick={handleResetGuide}
-                className="text-neutral-500 hover:text-black underline text-[11px] ml-2"
-              >
-                Tout effacer
-              </button>
-            )}
+            <button type="button" onClick={handleResetGuide} className="min-h-10 ml-2 font-bold underline decoration-2 underline-offset-4 cursor-pointer">
+              Tout effacer
+            </button>
           </div>
-        </div>
+          )}
       </div>
 
       {/* 3. FLUX DU FORUM SOUS-JACENT */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full space-y-6">
+      <main className="max-w-[1432px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-20 flex-1 w-full space-y-6">
         {/* BANDEAU PRÉ-DIAGNOSTIC IA SI MOTEUR SÉLECTIONNÉ */}
         {selectedMotor && currentSymptom && (
-          <div className="p-4 sm:p-5 rounded-2xl border-2 border-black bg-neutral-50/60 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2 py-0.5 rounded bg-black text-white text-[10px] font-black uppercase tracking-wider">
-                  PRÉ-DIAGNOSTIC SUR {isMotor ? 'CE MOTEUR' : 'CET ÉQUIPEMENT'}
-                </span>
-                {renderRarityBadge(currentRarityIndex, currentRarityLabel)}
-                <span className="text-xs font-bold text-neutral-900">
-                  {selectedMotor.fullName} (Réf : {selectedMotor.ref})
-                </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-800 text-[10px] font-bold border border-emerald-500/30">
-                  {reliabilityStats.resolutionSuccessRate}% de succès ({reliabilityStats.verifiedResolutionsCount} résolus)
-                </span>
-              </div>
-              <p className="text-xs text-neutral-700 leading-relaxed max-w-3xl">
-                <span className="font-bold text-black">Cause identifiée :</span> {currentSymptom.aiDiagnostic.rootCause} ({currentSymptom.aiDiagnostic.probability}% de certitude).
-              </p>
+          <div className="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-trait bg-neutral-50/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="text-xl font-bold">Cause probable sur {selectedMotor.fullName}</h2>
+              <p className="mt-1 max-w-[70ch]">{currentSymptom.aiDiagnostic.rootCause}</p>
             </div>
 
             <button
@@ -633,82 +506,54 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                 setGuideStep(4);
                 setGuideModalOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-black text-white text-xs font-bold hover:bg-neutral-800 transition-all flex items-center gap-2 shrink-0"
+              className={`${BOUTON} shrink-0`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Voir le protocole & évaluer</span>
+              Voir la réparation
             </button>
           </div>
         )}
 
-        {/* BARRE D'OUTILS ET ONGLETS */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 pb-4">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+        <div className="border-t-2 border-dashed border-trait pt-5 grid gap-4">
+          <div className="-mx-1 flex flex-wrap gap-1.5" role="group" aria-label="Trier">
             {[
-              { id: 'all', label: 'Toutes les discussions' },
-              { id: 'ai-resolved', label: 'Résolus avec IA (1 à 10)' },
-              { id: 'unresolved', label: 'En attente de solution' },
+              { id: 'all', label: 'Toutes les pannes' },
+              { id: 'ai-resolved', label: 'Résolues par l’assistant' },
+              { id: 'unresolved', label: 'Sans solution' },
               ...(generalGuides.length > 0
-                ? [
-                    {
-                      id: 'guides',
-                      label:
-                        componentId === 'rx'
-                          ? '📖 Comment Binder son RX (Exemples par modèle)'
-                          : '📖 Guides & Généralités Techniques',
-                    },
-                  ]
+                ? [{ id: 'guides', label: componentId === 'rx' ? 'Appairer son récepteur' : 'Guides' }]
                 : []),
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setForumTab(tab.id as any)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
-                  forumTab === tab.id
-                    ? 'bg-black text-white shadow-2xs'
-                    : 'text-neutral-600 hover:bg-neutral-100 hover:text-black'
-                }`}
+                type="button"
+                aria-pressed={forumTab === tab.id}
+                onClick={() => setForumTab(tab.id as typeof forumTab)}
+                className={`min-h-10 px-3 border-2 rounded-[15px] text-[15px] font-bold whitespace-nowrap cursor-pointer transition-colors ${forumTab === tab.id ? 'border-black' : 'border-transparent hover:border-dashed hover:border-trait'}`}
               >
                 {tab.label}
               </button>
             ))}
           </div>
-
-          <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
-            {forumTab !== 'guides' && (
-              <div className="flex items-center gap-1.5 text-xs bg-neutral-100 p-1 rounded-xl max-w-full overflow-x-auto">
-                <span className="text-neutral-500 font-bold px-2 text-[11px]">Rareté :</span>
-                {[
-                  { id: 'all', label: 'Toutes' },
-                  { id: 'rare', label: 'Rares (1-3)' },
-                  { id: 'moderate', label: 'Moyennes (4-7)' },
-                  { id: 'frequent', label: 'Classiques (8-10)' },
-                ].map((rf) => (
-                  <button
-                    key={rf.id}
-                    onClick={() => setRarityFilter(rf.id as any)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
-                      rarityFilter === rf.id
-                        ? 'bg-white text-black shadow-xs'
-                        : 'text-neutral-600 hover:text-black'
-                    }`}
-                  >
-                    {rf.label}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div className="relative w-full sm:w-56">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_260px]">
+            <div className="relative">
+              <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
               <input
-                type="text"
-                placeholder={forumTab === 'guides' ? 'Rechercher un modèle de guide...' : 'Rechercher un sujet...'}
+                type="search"
+                aria-label="Rechercher"
+                placeholder={forumTab === 'guides' ? 'Un modèle' : 'Un symptôme, un modèle'}
                 value={forumSearchQuery}
                 onChange={(e) => setForumSearchQuery(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 text-xs border border-neutral-200 rounded-xl focus:outline-none focus:border-black bg-white"
+                className={`${CHAMP} pl-12`}
               />
             </div>
+            {forumTab !== 'guides' && (
+              <select aria-label="Fréquence de la panne" value={rarityFilter} onChange={(e) => setRarityFilter(e.target.value as typeof rarityFilter)} className={CHAMP}>
+                <option value="all">Toutes les fréquences</option>
+                <option value="rare">Pannes rares</option>
+                <option value="moderate">Pannes assez fréquentes</option>
+                <option value="frequent">Pannes classiques</option>
+              </select>
+            )}
           </div>
         </div>
 
@@ -720,12 +565,12 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
             {generalGuides.map((guide) => (
               <div key={guide.id} className="space-y-6">
                 {/* En-tête du guide général */}
-                <div className="p-5 sm:p-6 rounded-3xl border-2 border-black bg-neutral-50/70 space-y-4 shadow-xs">
+                <div className="p-5 sm:p-6 rounded-3xl border-2 border-dashed border-trait bg-neutral-50/70 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-black text-white">
-                          GUIDE GÉNÉRAL & PROCÉDURES
+                        <span className="px-2.5 py-0.5 rounded-full text-[13px] font-black bg-black text-white">
+                          Guide
                         </span>
                         {renderRarityBadge(guide.globalIndex, guide.globalIndexLabel)}
                       </div>
@@ -739,7 +584,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
                     <button
                       onClick={() => setGuideModalOpen(true)}
-                      className="px-4 py-2 rounded-xl bg-white border border-black text-black hover:bg-neutral-100 text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 shadow-2xs"
+                      className="px-4 py-2 rounded-xl bg-white border border-black text-black hover:bg-neutral-100 text-xs font-bold transition-all flex items-center gap-1.5 shrink-0"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-black" />
                       <span>Assistant Guidé Pop-up</span>
@@ -753,7 +598,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   {/* Prérequis et règles d'or */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-neutral-200 text-xs">
                     <div className="space-y-1.5">
-                      <span className="font-bold text-neutral-900 uppercase tracking-wider text-[11px] block">
+                      <span className="font-bold text-neutral-900 text-[14px] block">
                         Prérequis avant de commencer :
                       </span>
                       <ul className="space-y-1 text-neutral-700 list-disc pl-4">
@@ -764,7 +609,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <span className="font-bold text-neutral-900 uppercase tracking-wider text-[11px] block">
+                      <span className="font-bold text-neutral-900 text-[14px] block">
                         Règles clés & Sécurité :
                       </span>
                       <ul className="space-y-1 text-neutral-700 list-disc pl-4">
@@ -781,7 +626,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="text-base font-black text-neutral-900">
-                        Exemples d appairage pour chaque modèle référencé sur le site
+                        Exemples d’appairage pour chaque modèle référencé sur le site
                       </h3>
                       <p className="text-xs text-neutral-500">
                         Sélectionnez votre modèle exact pour consulter sa méthode et son indice de difficulté :
@@ -794,14 +639,14 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                       return (
                         <div
                           key={ex.id}
-                          className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-black transition-all duration-150 space-y-4 shadow-xs"
+                          className="p-5 rounded-2xl border border-neutral-200 bg-white hover:border-black transition-all duration-150 space-y-4"
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-100 pb-3">
                             <div className="flex items-center gap-2.5 flex-wrap">
                               <span className="text-sm font-black text-neutral-900">
                                 {ex.modelName}
                               </span>
-                              <span className="px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 text-[10px] font-mono font-bold">
+                              <span className="px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 text-[13px] font-mono font-bold">
                                 {ex.protocolBadge}
                               </span>
                               {renderRarityBadge(ex.difficultyIndex, ex.difficultyLabel)}
@@ -820,26 +665,26 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           {/* Comportement des LEDs */}
                           <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/70 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                             <div>
-                              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                              <span className="text-[13px] font-bold text-neutral-400 block">
                                 En mode Bind :
                               </span>
-                              <span className="font-semibold text-neutral-800 text-[11px]">
+                              <span className="font-semibold text-neutral-800 text-[14px]">
                                 {ex.ledBehavior.binding}
                               </span>
                             </div>
                             <div>
-                              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                              <span className="text-[13px] font-bold text-neutral-400 block">
                                 Une fois lié (Succès) :
                               </span>
-                              <span className="font-semibold text-emerald-700 text-[11px]">
+                              <span className="font-semibold text-emerald-700 text-[14px]">
                                 {ex.ledBehavior.bound}
                               </span>
                             </div>
                             <div>
-                              <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block">
+                              <span className="text-[13px] font-bold text-neutral-400 block">
                                 Mode WiFi / Perte :
                               </span>
-                              <span className="font-semibold text-neutral-600 text-[11px]">
+                              <span className="font-semibold text-neutral-600 text-[14px]">
                                 {ex.ledBehavior.wifiOrLost}
                               </span>
                             </div>
@@ -847,7 +692,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
                           {/* Étapes détaillées */}
                           <div className="space-y-2">
-                            <span className="text-xs font-black uppercase tracking-wider text-neutral-800 block">
+                            <span className="text-xs font-black text-neutral-800 block">
                               Procédure étape par étape :
                             </span>
                             <ol className="space-y-2 text-xs text-neutral-800 list-decimal pl-5">
@@ -876,110 +721,31 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
           </div>
         ) : (
           /* LISTE DES SUJETS DU FORUM */
-          <div className="space-y-3">
+          <div>
           {filteredForumPosts.length > 0 ? (
             filteredForumPosts.map((post: CommunityPost) => {
-              const rIndex = post.rarityIndex || 8;
-              const rLabel = post.rarityLabel || `${rIndex}/10`;
-
+              const votes = postHelpfulVotes[post.id] || 0;
               return (
-                <article
-                  key={post.id}
-                  className="p-4 sm:p-5 rounded-2xl border border-neutral-200 bg-white hover:border-black transition-all duration-150 space-y-3 group shadow-2xs hover:shadow-xs"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {post.resolvedWithAI ? (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-black text-white flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-amber-300" />
-                          <span>RÉSOLU AVEC IA</span>
-                        </span>
-                      ) : post.isResolved ? (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500 text-white">
-                          RÉSOLU ✓
-                        </span>
-                      ) : (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-neutral-100 text-neutral-600">
-                          OUVERT
-                        </span>
-                      )}
-
-                      {/* INDICE DE RÉSOLUTION / RARETÉ 1 À 10 */}
-                      {renderRarityBadge(rIndex, rLabel)}
-
-                      {post.productName && (
-                        <span className="text-[11px] font-mono font-bold text-neutral-500">
-                          {post.productName}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-3 text-xs text-neutral-500">
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" />
-                        <span>{post.createdAt}</span>
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        <span>{post.replies} réponses</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <h3 className="text-sm sm:text-base font-bold text-neutral-900 group-hover:text-black leading-snug">
-                    {post.title}
-                  </h3>
-
-                  {post.solutionSummary && (
-                    <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/80 text-xs text-neutral-800 space-y-2">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-1.5 font-bold text-black text-[11px]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                          <span>Solution vérifiée & évaluée :</span>
-                        </div>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleToggleHelpfulPost(post.id);
-                          }}
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1.5 transition-all ${
-                            userVotedPosts[post.id]
-                              ? 'bg-emerald-600 text-white shadow-2xs'
-                              : 'bg-white border border-neutral-300 hover:border-black text-neutral-700'
-                          }`}
-                        >
-                          <ThumbsUp className="w-3 h-3" />
-                          <span>
-                            {userVotedPosts[post.id] ? 'Confirmé par vous !' : 'Cette solution m a aidé'} (
-                            {(post.views % 15) + 8 + (postHelpfulVotes[post.id] || 0)})
-                          </span>
-                        </button>
-                      </div>
-                      <p className="leading-relaxed pl-5 text-neutral-700">
-                        {post.solutionSummary}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-neutral-100 text-xs">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {post.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 text-[10px] font-medium"
-                        >
-                          #{t}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2 text-neutral-600">
-                      <span className="w-5 h-5 rounded-full bg-neutral-200 overflow-hidden flex items-center justify-center text-[10px] font-black">
-                        {post.author.callsign[0]}
-                      </span>
-                      <span className="font-semibold text-black">{post.author.callsign}</span>
-                      <span className="text-[10px] text-neutral-400">({post.author.badge})</span>
-                    </div>
+                <article key={post.id} className="py-7 border-b-2 border-dashed border-trait">
+                  <p className="text-[15px] text-zinc-600">
+                    {[post.productName, post.createdAt].filter(Boolean).join(', ')}
+                    {(post.resolvedWithAI || post.isResolved) && <b className="text-black"> ✓ Résolu</b>}
+                  </p>
+                  <h2 className="mt-1 text-xl sm:text-2xl font-bold leading-snug text-pretty">{post.title.replace(/^\[[^\]]+\]\s*/, '')}</h2>
+                  {post.solutionSummary && <p className="mt-2 max-w-[80ch]">{post.solutionSummary}</p>}
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <button
+                      type="button"
+                      aria-pressed={!!userVotedPosts[post.id]}
+                      onClick={() => handleToggleHelpfulPost(post.id)}
+                      className={`inline-flex items-center gap-2 min-h-10 px-3 border-2 rounded-[15px] text-[15px] font-bold cursor-pointer transition-colors ${
+                        userVotedPosts[post.id] ? 'border-black' : 'border-dashed border-trait hover:border-solid hover:border-black'
+                      }`}
+                    >
+                      <ThumbsUp className="w-4 h-4" aria-hidden="true" />
+                      Ça m’a aidé{votes > 0 ? `, ${votes}` : ''}
+                    </button>
+                    <span className="text-[15px] text-zinc-600">{post.author.callsign}</span>
                   </div>
                 </article>
               );
@@ -991,7 +757,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                 Aucune discussion ne correspond à cette recherche exacte
               </h4>
               <p className="text-xs text-neutral-500 max-w-md mx-auto">
-                Lancez l assistant pop-up pour obtenir immédiatement un diagnostic IA personnalisé avec estimation de rareté.
+                Lancez l’assistant pop-up pour obtenir immédiatement un diagnostic IA personnalisé avec estimation de rareté.
               </p>
               <div className="flex items-center justify-center gap-3 pt-2">
                 <button
@@ -1004,7 +770,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   onClick={() => setGuideModalOpen(true)}
                   className="px-4 py-2 text-xs font-bold bg-black text-white rounded-xl hover:bg-neutral-800"
                 >
-                  Lancer l assistant guidé
+                  Lancer l’assistant guidé
                 </button>
               </div>
             </div>
@@ -1017,33 +783,18 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
           4. POP-UP DE DIAGNOSTIC GUIDÉ (NOUVEAU FLUX MULTI-MOTORS EN 4 ÉTAPES)
           ========================================================================= */}
       {guideModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-          <div className="bg-white rounded-3xl border border-black max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+          <div className="bg-white rounded-3xl border border-black max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150">
             {/* EN-TÊTE DE LA POP-UP */}
             <div className="p-4 sm:p-5 border-b border-neutral-200 bg-neutral-50/90 flex items-center justify-between gap-4 shrink-0">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center font-black text-xs shrink-0">
-                  <Sparkles className="w-5 h-5 text-amber-300" />
-                </div>
                 <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-black uppercase tracking-wider text-black">
-                      Assistant Diagnostic Guidé
-                    </span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-neutral-200 text-neutral-800">
-                      Étape {guideStep} sur 4
-                    </span>
-                    {isMotor && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-amber-500/10 text-amber-900 border border-amber-500/30">
-                        Multi-Motors Hub
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] text-neutral-500">
-                    {guideStep === 1 && 'Renseignez la marque, la gamme et le modèle recherché'}
-                    {guideStep === 2 && (isMotor ? 'Sélectionnez le moteur tiré de Multi-Motors' : 'Sélectionnez le modèle exact')}
-                    {guideStep === 3 && 'Précisez les circonstances et le symptôme de panne'}
-                    {guideStep === 4 && 'Résolution par post existant ou intelligence artificielle (1 à 10)'}
+                  <h2 className="text-xl font-bold">Diagnostic, étape {guideStep} sur 4</h2>
+                  <p className="text-[14px] text-neutral-500">
+                    {guideStep === 1 && 'Quelle est ta pièce ?'}
+                    {guideStep === 2 && 'Choisis le modèle exact'}
+                    {guideStep === 3 && 'Que se passe-t-il ?'}
+                    {guideStep === 4 && 'Voici ce qui peut le réparer'}
                   </p>
                 </div>
               </div>
@@ -1055,7 +806,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   className="px-3 py-1.5 text-xs font-bold text-neutral-600 hover:text-black border border-neutral-300 rounded-xl hover:border-black transition-all flex items-center gap-1.5 bg-white"
                   title="Accéder immédiatement à la liste des sujets du forum avec les filtres sélectionnés"
                 >
-                  <span>Passer le guide</span>
+                  <span>Passer</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
                 <button
@@ -1087,10 +838,10 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   {/* A. Choix de la Marque */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-black uppercase tracking-wider text-neutral-700">
+                      <label className="text-xs font-black text-neutral-700">
                         A. Marque {isMotor ? 'du moteur' : `(${def.componentName})`} :
                       </label>
-                      <span className="text-[11px] text-neutral-500">
+                      <span className="text-[14px] text-neutral-500">
                         {selectedBrand ? `Sélectionnée : ${selectedBrand}` : 'Cliquez pour choisir'}
                       </span>
                     </div>
@@ -1108,7 +859,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             }}
                             className={`p-2.5 rounded-xl border text-left text-xs transition-all ${
                               isSelected
-                                ? 'border-black bg-black text-white font-bold shadow-xs'
+                                ? 'border-black bg-black text-white font-bold'
                                 : 'border-neutral-200 bg-white hover:border-black text-neutral-900'
                             }`}
                           >
@@ -1122,7 +873,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   {/* B. Choix de la Gamme (Dès qu'une marque est sélectionnée) */}
                   {selectedBrand && (
                     <div className="space-y-2 pt-1 border-t border-neutral-100">
-                      <label className="text-xs font-black uppercase tracking-wider text-neutral-700">
+                      <label className="text-xs font-black text-neutral-700">
                         B. Gamme / Série ({selectedBrand}) :
                       </label>
                       <div className="flex flex-wrap gap-2 max-h-24 overflow-y-auto">
@@ -1164,7 +915,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
                   {/* C. Recherche du Modèle */}
                   <div className="space-y-1.5 pt-1 border-t border-neutral-100">
-                    <label className="text-xs font-black uppercase tracking-wider text-neutral-700">
+                    <label className="text-xs font-black text-neutral-700">
                       C. Modèle {isMotor ? 'ou Format Stator' : 'ou Référence'} (facultatif ou précis) :
                     </label>
                     <div className="relative">
@@ -1218,22 +969,22 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             }}
                             className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
                               isSelected
-                                ? 'border-black bg-neutral-50 ring-2 ring-black shadow-xs'
+                                ? 'border-black bg-neutral-50 ring-2 ring-black'
                                 : 'border-neutral-200 bg-white hover:border-black'
                             }`}
                           >
                             <div className="space-y-1">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <span className="text-xs font-black text-neutral-900">{m.fullName}</span>
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600">
+                                <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600">
                                   Réf : {m.ref}
                                 </span>
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-900 border border-amber-500/30">
+                                <span className="text-[13px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-900 border border-amber-500/30">
                                   Multi-Motors
                                 </span>
                               </div>
 
-                              <div className="flex items-center gap-3 text-[11px] text-neutral-500 flex-wrap">
+                              <div className="flex items-center gap-3 text-[14px] text-neutral-500 flex-wrap">
                                 {m.classe && <span>Stator : <strong className="text-neutral-700">{m.classe}</strong></span>}
                                 {m.kv && <span>KV : <strong className="text-neutral-700">{m.kv}</strong></span>}
                                 {m.poids && <span>Poids : <strong className="text-neutral-700">{m.poids}</strong></span>}
@@ -1269,18 +1020,18 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             }}
                             className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between gap-3 ${
                               isSelected
-                                ? 'border-black bg-neutral-50 ring-2 ring-black shadow-xs'
+                                ? 'border-black bg-neutral-50 ring-2 ring-black'
                                 : 'border-neutral-200 bg-white hover:border-black'
                             }`}
                           >
                             <div className="space-y-1">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <span className="text-xs font-black text-neutral-900">{selectedBrand} {modelName}</span>
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-900 border border-blue-500/30">
+                                <span className="text-[13px] font-bold px-2 py-0.5 rounded bg-blue-500/10 text-blue-900 border border-blue-500/30">
                                   {def.componentName}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-neutral-500">
+                              <p className="text-[14px] text-neutral-500">
                                 Modèle officiel avec fiches de panne et diagnostic IA optimisé
                               </p>
                             </div>
@@ -1302,7 +1053,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                       <p className="text-xs font-bold text-neutral-700">
                         {isMotor ? 'Aucun moteur ne correspond exactement à ce filtre dans Multi-Motors.' : `Modèle spécifique pour ${selectedBrand || def.componentName} :`}
                       </p>
-                      <p className="text-[11px] text-neutral-500">
+                      <p className="text-[14px] text-neutral-500">
                         Vous pouvez saisir le modèle exact manuellement ci-dessous pour poursuivre le diagnostic :
                       </p>
                       <input
@@ -1325,8 +1076,8 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                         <Barcode className="w-3.5 h-3.5" />
                         <span>Numéro de série (S/N) ou Lot de fabrication :</span>
                       </span>
-                      <span className="text-[11px] text-neutral-500">
-                        Optionnel : permet de corréler avec d éventuels défauts de série connus
+                      <span className="text-[14px] text-neutral-500">
+                        Optionnel : permet de corréler avec d’éventuels défauts de série connus
                       </span>
                     </div>
                     <input
@@ -1356,7 +1107,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
                   {/* Circonstance */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-neutral-600">
+                    <label className="text-[14px] font-bold text-neutral-600">
                       Quand est apparu le problème ?
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1381,7 +1132,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
                   {/* Symptômes précis */}
                   <div className="space-y-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-neutral-600">
+                    <label className="text-[14px] font-bold text-neutral-600">
                       Symptôme constaté :
                     </label>
                     <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
@@ -1401,7 +1152,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                               <span className="text-xs font-bold text-neutral-900">{s.title}</span>
                               {renderRarityBadge(s.rarityIndex, s.rarityLabel)}
                             </div>
-                            <p className="text-[11px] text-neutral-600 mt-1 leading-snug">
+                            <p className="text-[14px] text-neutral-600 mt-1 leading-snug">
                               {s.description}
                             </p>
                           </div>
@@ -1418,15 +1169,15 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
               {guideStep === 4 && (
                 <div className="space-y-5">
                   {/* EN-TÊTE : IDENTIFICATION ULTRA-FINE DU COMPOSANT & LOT */}
-                  <div className="p-4 rounded-2xl bg-neutral-900 text-white space-y-2.5 shadow-xs">
+                  <div className="p-4 rounded-2xl bg-neutral-900 text-white space-y-2.5">
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-400 text-black">
+                        <span className="px-2.5 py-0.5 rounded-full text-[13px] font-black bg-emerald-400 text-black">
                           COMPOSANT IDENTIFIÉ
                         </span>
                         {renderRarityBadge(currentRarityIndex, currentRarityLabel)}
                       </div>
-                      <span className="text-[11px] font-mono text-neutral-400">
+                      <span className="text-[14px] font-mono text-neutral-400">
                         {selectedMotor?.ref ? `Réf Multi-Motors : ${selectedMotor.ref}` : 'Référence Standard'}
                       </span>
                     </div>
@@ -1436,12 +1187,12 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                         <h3 className="text-base font-black text-white">
                           {selectedMotor?.fullName || customModelFallback || (selectedBrand ? `${selectedBrand} ${selectedGamme}` : def.frenchTitle)}
                         </h3>
-                        <p className="text-[11px] text-neutral-300">
+                        <p className="text-[14px] text-neutral-300">
                           {selectedBrand && `Marque : ${selectedBrand}`} {selectedGamme && `• Gamme : ${selectedGamme}`} {selectedMotor?.classe && `• Format : ${selectedMotor.classe} ${selectedMotor.kv ? `${selectedMotor.kv}KV` : ''}`}
                         </p>
                       </div>
                       {serialNumber && (
-                        <div className="p-1 px-2.5 rounded-lg bg-white/10 border border-white/20 text-[11px] font-mono text-amber-300 shrink-0">
+                        <div className="p-1 px-2.5 rounded-lg bg-white/10 border border-white/20 text-[14px] font-mono text-amber-300 shrink-0">
                           S/N ou Lot : {serialNumber}
                         </div>
                       )}
@@ -1454,23 +1205,23 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
                           <BarChart3 className="w-4 h-4 text-black" />
-                          <span className="text-xs font-black uppercase tracking-wider text-black">
+                          <span className="text-xs font-black text-black">
                             Fréquence de Panne & Fiabilité Constatée
                           </span>
                         </div>
-                        <p className="text-[11px] text-neutral-500">
+                        <p className="text-[14px] text-neutral-500">
                           Statistiques consolidées sur {reliabilityStats.totalReportedIncidents} incidents analysés sur ce composant
                         </p>
                       </div>
 
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <span className="text-[10px] uppercase font-bold text-neutral-400 block">Indice Fiabilité</span>
+                          <span className="text-[13px] font-bold text-neutral-400 block">Indice Fiabilité</span>
                           <span className="text-sm font-black text-emerald-600">{reliabilityStats.overallReliabilityScore}/10</span>
                         </div>
                         <div className="h-7 w-px bg-neutral-200" />
                         <div className="text-right">
-                          <span className="text-[10px] uppercase font-bold text-neutral-400 block">Taux de Résolution</span>
+                          <span className="text-[13px] font-bold text-neutral-400 block">Taux de Résolution</span>
                           <span className="text-sm font-black text-black">{reliabilityStats.resolutionSuccessRate}%</span>
                         </div>
                       </div>
@@ -1478,12 +1229,12 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
                     {/* Barres de répartition des causes récurrentes */}
                     <div className="space-y-2">
-                      <span className="text-[11px] font-black uppercase tracking-wider text-neutral-700 block">
+                      <span className="text-[14px] font-black text-neutral-700 block">
                         Répartition des pannes fréquentes sur cette référence :
                       </span>
                       <div className="space-y-2">
                         {reliabilityStats.topFailureCauses.map((fc, idx) => (
-                          <div key={idx} className="p-2.5 rounded-xl bg-white border border-neutral-200/80 space-y-1.5 shadow-2xs">
+                          <div key={idx} className="p-2.5 rounded-xl bg-white border border-neutral-200/80 space-y-1.5">
                             <div className="flex items-center justify-between text-xs gap-2">
                               <span className="font-bold text-neutral-900 leading-snug">{fc.cause}</span>
                               <span className="font-mono font-black text-black shrink-0">{fc.percentage}%</span>
@@ -1494,7 +1245,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                                 style={{ width: `${fc.percentage}%` }}
                               />
                             </div>
-                            <div className="flex items-center justify-between text-[10px] text-neutral-500 pt-0.5">
+                            <div className="flex items-center justify-between text-[13px] text-neutral-500 pt-0.5">
                               <span>Symptôme récurrent : {fc.typicalSymptom}</span>
                               {renderRarityBadge(fc.rarityIndex, fc.rarityLabel)}
                             </div>
@@ -1506,10 +1257,10 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                     {/* Recommandations constructeur pour ce composant */}
                     {reliabilityStats.knownBatchBulletins.length > 0 && (
                       <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-950 space-y-1">
-                        <span className="font-bold block uppercase tracking-wider text-[10px] text-amber-900">
+                        <span className="font-bold block text-[13px] text-amber-900">
                           Recommandations & Bulletins pour ce matériel :
                         </span>
-                        <ul className="space-y-1 text-[11px] list-disc pl-4 text-amber-900">
+                        <ul className="space-y-1 text-[14px] list-disc pl-4 text-amber-900">
                           {reliabilityStats.knownBatchBulletins.map((b, bIdx) => (
                             <li key={bIdx}>{b}</li>
                           ))}
@@ -1522,11 +1273,11 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   {exactMotorForumPosts.length > 0 && (
                     <div className="p-4 rounded-2xl bg-neutral-900 text-white space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-black uppercase tracking-wider text-white flex items-center gap-1.5">
+                        <span className="text-xs font-black text-white flex items-center gap-1.5">
                           <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
                           <span>Discussion forum existante sur ce modèle exact</span>
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[9px] font-black uppercase bg-emerald-500 text-white">
+                        <span className="px-2 py-0.5 rounded text-[13px] font-black bg-emerald-500 text-white">
                           Solution Validée
                         </span>
                       </div>
@@ -1534,12 +1285,12 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                       {exactMotorForumPosts.slice(0, 2).map((p) => (
                         <div key={p.id} className="p-3 rounded-xl bg-white/10 border border-white/10 space-y-1.5">
                           <p className="text-xs font-bold text-white">{p.title}</p>
-                          <p className="text-[11px] text-neutral-300 leading-relaxed">
+                          <p className="text-[14px] text-neutral-300 leading-relaxed">
                             💡 <span className="font-bold text-white">Solution pilote :</span> {p.solutionSummary}
                           </p>
-                          <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-1">
+                          <div className="flex items-center justify-between text-[13px] text-neutral-400 pt-1">
                             <span>Par {p.author.callsign} ({p.author.badge})</span>
-                            <span className="text-emerald-400 font-bold">96% d efficacité vérifiée</span>
+                            <span className="text-emerald-400 font-bold">96% d’efficacité vérifiée</span>
                           </div>
                         </div>
                       ))}
@@ -1547,19 +1298,19 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   )}
 
                   {/* SECTION 3 : PROTOCOLE & RÉSOLUTION IA */}
-                  <div className="p-4 sm:p-5 rounded-2xl border-2 border-black bg-white space-y-3 shadow-xs">
+                  <div className="p-4 sm:p-5 rounded-2xl border-2 border-dashed border-trait bg-white space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black uppercase tracking-wider text-black flex items-center gap-1.5">
+                      <span className="text-xs font-black text-black flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                         <span>Protocole de Résolution IA</span>
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-black text-white text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded bg-black text-white text-[13px] font-black">
                         {currentSymptom?.aiDiagnostic.probability}% CERTITUDE
                       </span>
                     </div>
 
                     <div className="space-y-0.5">
-                      <span className="text-[10px] uppercase font-bold text-neutral-400 block">Cause Diagnostiquée :</span>
+                      <span className="text-[13px] font-bold text-neutral-400 block">Cause Diagnostiquée :</span>
                       <p className="text-xs font-bold text-neutral-900">
                         {currentSymptom?.aiDiagnostic.rootCause}
                       </p>
@@ -1570,7 +1321,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                     </p>
 
                     <div className="pt-2 border-t border-neutral-100 space-y-1.5">
-                      <span className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider block">
+                      <span className="text-[14px] font-bold text-neutral-500 block">
                         Actions Correctives Numérotées :
                       </span>
                       <ol className="text-xs text-neutral-800 space-y-1.5 list-decimal pl-5">
@@ -1582,7 +1333,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   </div>
 
                   {/* SECTION 4 : ÉVALUATION DE LA RÉSOLUTION PAR LE PILOTE (BOUCLE DE FEEDBACK) */}
-                  <div className="p-5 rounded-2xl border-2 border-black bg-neutral-50 space-y-4 shadow-xs">
+                  <div className="p-5 rounded-2xl border-2 border-dashed border-trait bg-neutral-50 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 pb-3">
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
@@ -1612,7 +1363,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           onClick={() => handleVoteResolution('resolved')}
                           className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                             resolutionVote === 'resolved'
-                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+                              ? 'bg-emerald-600 text-white border-emerald-600'
                               : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                           }`}
                         >
@@ -1623,7 +1374,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           onClick={() => handleVoteResolution('partial')}
                           className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                             resolutionVote === 'partial'
-                              ? 'bg-gris text-black border-black shadow-xs'
+                              ? 'bg-gris text-black border-black'
                               : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                           }`}
                         >
@@ -1634,7 +1385,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                           onClick={() => handleVoteResolution('unresolved')}
                           className={`p-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                             resolutionVote === 'unresolved'
-                              ? 'bg-gris text-black border-black shadow-xs'
+                              ? 'bg-gris text-black border-black'
                               : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
                           }`}
                         >
@@ -1652,22 +1403,22 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             {resolutionVote === 'resolved'
                               ? 'Super ! Votre confirmation a été enregistrée pour ce modèle (+50 XP encaissés sur votre Profil Pilote).'
                               : resolutionVote === 'partial'
-                              ? 'Merci pour votre retour. Nos modérateurs et l IA affinent les étapes.'
+                              ? 'Merci pour votre retour. Nos modérateurs et l’IA affinent les étapes.'
                               : 'Merci. Nous vous conseillons de publier votre cas spécifique sur le forum avec vos logs.'}
                           </span>
                         </div>
 
                         {/* CARTE GAMIFICATION / RAPPORT D'ATELIER DÉTAILLÉ */}
                         {resolutionVote === 'resolved' && (
-                          <div className="p-4 rounded-2xl bg-neutral-900 text-white space-y-3 shadow-xs">
+                          <div className="p-4 rounded-2xl bg-neutral-900 text-white space-y-3">
                             <div className="flex items-center justify-between flex-wrap gap-2">
                               <div className="flex items-center gap-2">
                                 <Sparkles className="w-4 h-4 text-amber-400" />
-                                <span className="text-xs font-black uppercase tracking-wider text-amber-300">
-                                  Rapport d Atelier Pilote (+150 XP & Récompenses)
+                                <span className="text-xs font-black text-amber-300">
+                                  Rapport d’Atelier Pilote (+150 XP & Récompenses)
                                 </span>
                               </div>
-                              <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase bg-emerald-400 text-black">
+                              <span className="px-2 py-0.5 rounded text-[13px] font-black bg-emerald-400 text-black">
                                 Rentable & Récompensé
                               </span>
                             </div>
@@ -1677,17 +1428,17 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             <button
                               type="button"
                               onClick={() => setDetailedReportModalOpen(true)}
-                              className="w-full py-2.5 px-4 rounded-xl bg-white text-black hover:bg-neutral-100 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                              className="w-full py-2.5 px-4 rounded-xl bg-white text-black hover:bg-neutral-100 text-xs font-black transition-all flex items-center justify-center gap-2 cursor-pointer"
                             >
                               <FileText className="w-4 h-4 text-black" />
-                              <span>Renseigner le Rapport d Atelier Détaillé (+150 XP)</span>
+                              <span>Renseigner le Rapport d’Atelier Détaillé (+150 XP)</span>
                             </button>
                           </div>
                         )}
 
                         {!resolutionCommentSent ? (
                           <div className="space-y-2 pt-1 border-t border-neutral-100">
-                            <label className="text-[11px] font-bold text-neutral-600 block">
+                            <label className="text-[14px] font-bold text-neutral-600 block">
                               Ajouter une précision technique / conseil pour la communauté (facultatif) :
                             </label>
                             <div className="flex gap-2">
@@ -1708,7 +1459,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             </div>
                           </div>
                         ) : (
-                          <p className="text-[11px] text-emerald-700 font-semibold">
+                          <p className="text-[14px] text-emerald-700 font-semibold">
                             ✓ Votre conseil a été transmis et rattaché à cette référence !
                           </p>
                         )}
@@ -1743,7 +1494,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   <button
                     onClick={() => setGuideStep(2)}
                     disabled={!selectedBrand}
-                    className="px-5 py-2.5 text-xs font-black uppercase tracking-wider bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center gap-1.5 shadow-xs"
+                    className="px-5 py-2.5 text-xs font-black bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center gap-1.5"
                   >
                     <span>{isMotor ? 'Voir les moteurs Multi-Motors correspondants' : 'Sélectionner le modèle correspondant'}</span>
                     <ChevronRight className="w-4 h-4" />
@@ -1754,7 +1505,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   <button
                     onClick={() => setGuideStep(3)}
                     disabled={!selectedMotor && !customModelFallback}
-                    className="px-5 py-2.5 text-xs font-black uppercase tracking-wider bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center gap-1.5 shadow-xs"
+                    className="px-5 py-2.5 text-xs font-black bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center gap-1.5"
                   >
                     <span>{isMotor ? 'Diagnostiquer ce moteur' : 'Diagnostiquer cet équipement'}</span>
                     <ChevronRight className="w-4 h-4" />
@@ -1765,7 +1516,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   <button
                     onClick={handleTriggerAI}
                     disabled={!selectedSymptomId || isAnalyzing}
-                    className="px-6 py-2.5 text-xs font-black uppercase tracking-wider bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center gap-2 shadow-xs"
+                    className="px-6 py-2.5 text-xs font-black bg-black text-white rounded-xl hover:bg-neutral-800 disabled:opacity-40 transition-all flex items-center gap-2"
                   >
                     {isAnalyzing ? (
                       <>
@@ -1784,7 +1535,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                 {guideStep === 4 && (
                   <button
                     onClick={handleSkipGuide}
-                    className="px-6 py-2.5 text-xs font-black uppercase tracking-wider bg-black text-white rounded-xl hover:bg-neutral-800 transition-all shadow-xs"
+                    className="px-6 py-2.5 text-xs font-black bg-black text-white rounded-xl hover:bg-neutral-800 transition-all"
                   >
                     Voir les discussions du forum sur {isMotor ? 'ce moteur' : 'ce composant'}
                   </button>
@@ -1797,8 +1548,8 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
 
       {/* MODAL POUR CRÉER UN SUJET FORUM PRÉ-REMPLI */}
       {newTopicModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl border border-black max-w-xl w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl border border-black max-w-xl w-full p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
               <div className="flex items-center gap-2">
                 <MessageSquare className="w-4 h-4 text-black" />
@@ -1834,7 +1585,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
             ) : (
               <div className="space-y-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-neutral-700">Titre du sujet :</label>
+                  <label className="text-[14px] font-bold text-neutral-700">Titre du sujet :</label>
                   <input
                     type="text"
                     defaultValue={`[Aide] ${selectedMotor?.fullName || customModelFallback || selectedBrand || def.componentName} - ${currentSymptom?.title || 'Anomalie de fonctionnement'}`}
@@ -1843,11 +1594,11 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-neutral-700">Détails & Diagnostic IA :</label>
+                  <label className="text-[14px] font-bold text-neutral-700">Détails & Diagnostic IA :</label>
                   <textarea
                     rows={6}
                     defaultValue={`Bonjour à tous,\n\n${isMotor ? 'Moteur Multi-Motors' : `Composant (${def.componentName})`} : ${selectedMotor?.fullName || customModelFallback || selectedBrand || ''} ${selectedMotor?.ref ? `(Réf : ${selectedMotor.ref})` : ''} ${serialNumber ? `(S/N : ${serialNumber})` : ''}\n\nSymptôme : ${currentSymptom?.title || 'Anomalie constatée'}\nIndice de rareté estimé par l'IA : ${currentRarityIndex}/10 (${currentRarityLabel})\n\nPré-diagnostic IA : ${currentSymptom?.aiDiagnostic.rootCause || ''}\n\nQuelqu'un a déjà rencontré ce cas sur ${isMotor ? 'ce moteur' : 'cet équipement'} ? Merci d'avance pour vos conseils !`}
-                    className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-lg focus:outline-none focus:border-black font-mono text-[11px]"
+                    className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-lg focus:outline-none focus:border-black font-mono text-[14px]"
                   />
                 </div>
 
@@ -1860,7 +1611,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                   </button>
                   <button
                     onClick={() => setNewTopicPublished(true)}
-                    className="px-6 py-2 text-xs font-black uppercase tracking-wider bg-black text-white rounded-xl hover:bg-neutral-800 flex items-center gap-2"
+                    className="px-6 py-2 text-xs font-black bg-black text-white rounded-xl hover:bg-neutral-800 flex items-center gap-2"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Publier sur le forum</span>

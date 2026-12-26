@@ -112,7 +112,7 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     themeColor: 'text-cyan-600',
     badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-300',
     icon: '📡',
-    description: 'Maîtrise d ExpressLRS Gemini, Crossfire 868MHz, diagrammes de rayonnement et liaisons 20km+.',
+    description: 'Maîtrise d’ExpressLRS Gemini, Crossfire 868MHz, diagrammes de rayonnement et liaisons 20km+.',
     grandPerk: 'Code -10% BindMyQuad + Accès prioritaire aux bulletins de séries et firmwares beta',
   },
   {
@@ -125,8 +125,8 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     themeColor: 'text-indigo-600',
     badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-300',
     icon: '🕶️',
-    description: 'Optimisation des flux DJI O3, Walksnail Avatar HD et HDZero avec réglages thermiques d usine.',
-    grandPerk: 'Code -10% CammyQuad Lunettes & VTX + Canal direct d échange avec les fabricants',
+    description: 'Optimisation des flux DJI O3, Walksnail Avatar HD et HDZero avec réglages thermiques d’usine.',
+    grandPerk: 'Code -10% CammyQuad Lunettes & VTX + Canal direct d’échange avec les fabricants',
   },
   {
     id: 'order-7',
@@ -139,20 +139,20 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-orange-50 text-orange-800 border-orange-300',
     icon: '🧱',
     description: 'Conception de quads blindés ultra-résistants aux impacts de béton et réparations extrêmes.',
-    grandPerk: 'Certification officielle "Atelier Agréé FixMyDrone" + Médaille physique d étain personnalisée',
+    grandPerk: 'Certification officielle "Atelier Agréé FixMyDrone" + Médaille physique d’étain personnalisée',
   },
   {
     id: 'order-8',
     orderNumber: 8,
     romanNumeral: 'VIII',
-    name: 'Grands Professeurs d Atelier & Mentors FPV',
+    name: 'Grands Professeurs d’Atelier & Mentors FPV',
     startLevel: 551,
     endLevel: 650,
     themeColor: 'text-amber-600',
     badgeBg: 'bg-amber-50 text-amber-800 border-amber-300',
     icon: '🎓',
-    description: 'Transmission du savoir, formation des nouveaux arrivants et homologation des guides d atelier.',
-    grandPerk: 'Pouvoir de modération et d homologation officielle sur tous les tutoriels de l écosystème',
+    description: 'Transmission du savoir, formation des nouveaux arrivants et homologation des guides d’atelier.',
+    grandPerk: 'Pouvoir de modération et d’homologation officielle sur tous les tutoriels de l’écosystème',
   },
   {
     id: 'order-9',
@@ -165,7 +165,7 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-teal-50 text-teal-800 border-teal-300',
     icon: '📐',
     description: 'Conception de frames carbone sur-mesure (T700/Toray), pièces TPU optimisées et flux CFD.',
-    grandPerk: 'Code -15% MakeMyFrame Carbone & TPU + Découpe de prototypes offerts à l atelier',
+    grandPerk: 'Code -15% MakeMyFrame Carbone & TPU + Découpe de prototypes offerts à l’atelier',
   },
   {
     id: 'order-10',
@@ -203,7 +203,7 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     themeColor: 'text-red-600',
     badgeBg: 'bg-gradient-to-r from-red-500 to-amber-500 text-white border-red-600 shadow-sm',
     icon: '⚡',
-    description: 'Le sommet ultime de l ingénierie et du pilotage FPV. Maîtrise absolue du vol et des composants.',
+    description: 'Le sommet ultime de l’ingénierie et du pilotage FPV. Maîtrise absolue du vol et des composants.',
     grandPerk: 'Inscription éternelle au Panthéon Mondial FixMyDrone + Cadre titane personnalisé gravé au laser',
   },
 ];
@@ -285,7 +285,7 @@ export const SITE_SPECIALTIES: Record<string, SiteSpecialtyConfig> = {
     name: 'Multi-Motors.fr',
     domain: 'multi-motors.fr',
     icon: '⚙️',
-    discipline: 'Avis, Bancs d Essai & Moteurs Brushless',
+    discipline: 'Avis, Bancs d’Essai & Moteurs Brushless',
     actionMetricLabel: 'Avis & Tests Moteurs déposés',
     description: 'Bancs de poussée dyno, avis sur les cloches, roulements et courbes de puissance.',
     accentColor: 'text-amber-500',
@@ -293,28 +293,28 @@ export const SITE_SPECIALTIES: Record<string, SiteSpecialtyConfig> = {
     milestoneTitles: {
       1: 'Apprenti Testeur de Stator',
       2: 'Observateur de Roulements',
-      3: 'Critique d Atelier Dyno',
+      3: 'Critique d’Atelier Dyno',
       5: 'Chroniqueur de Moteurs 5 Pouces',
       10: 'Étalonneur KV & Courbes de Gaz',
       25: 'Expert Bobinage & Aimants N52SH',
       50: 'Docteur des Cloches Titane',
       100: 'Maître des Bancs de Poussée Multi-Motors',
       250: 'Architecte Rendement Brushless',
-      500: 'Doyen des Bancs d Essai Mondiaux',
+      500: 'Doyen des Bancs d’Essai Mondiaux',
       750: 'Sommité Suprême du Moteur FPV',
       1000: 'Grand Maître Éternel des Moteurs Brushless',
     },
     generateTitle: (lvl: number) => {
       if (lvl >= 1000) return 'Grand Maître Éternel des Moteurs Brushless';
       if (lvl >= 750) return `Sommité du Moteur Brushless (Échelon ${lvl - 749})`;
-      if (lvl >= 500) return `Doyen des Bancs d Essai (Échelon ${lvl - 499})`;
+      if (lvl >= 500) return `Doyen des Bancs d’Essai (Échelon ${lvl - 499})`;
       if (lvl >= 250) return `Architecte Rendement Moteur (Échelon ${lvl - 249})`;
       if (lvl >= 100) return `Maître des Bancs de Poussée (Échelon ${lvl - 99})`;
       if (lvl >= 50) return `Docteur des Cloches Titane (Rang ${Math.floor((lvl - 50) / 5) + 1})`;
       if (lvl >= 25) return `Expert Bobinage & Aimants (Rang ${Math.floor((lvl - 25) / 3) + 1})`;
       if (lvl >= 10) return `Étalonneur KV & Thrust (Rang ${lvl - 9})`;
       if (lvl >= 5) return `Chroniqueur Moteurs 5" (Rang ${lvl - 4})`;
-      if (lvl >= 3) return 'Critique d Atelier Dyno';
+      if (lvl >= 3) return 'Critique d’Atelier Dyno';
       if (lvl >= 2) return 'Observateur de Roulements';
       return 'Apprenti Testeur de Stator';
     },
@@ -326,34 +326,34 @@ export const SITE_SPECIALTIES: Record<string, SiteSpecialtyConfig> = {
     icon: '🩺',
     discipline: 'Résolutions de Pannes & Diagnostics IA',
     actionMetricLabel: 'Pannes Diagnostiquées & Résolues',
-    description: 'Protocoles de dépannage, guides d atelier validés et fiches de réparation.',
+    description: 'Protocoles de dépannage, guides d’atelier validés et fiches de réparation.',
     accentColor: 'text-red-600',
     badgeBg: 'bg-red-50 text-red-900 border-red-300',
     milestoneTitles: {
       1: 'Apprenti Dépanneur',
       2: 'Urgentiste de Bando',
-      3: 'Chirurgien de l Étain',
+      3: 'Chirurgien de l’Étain',
       5: 'Sauveur de Pads Arrachement',
       10: 'Expert Continuité Multimètre',
       25: 'Spécialiste Micro-Soudures CMS',
-      50: 'Docteur Chef d Atelier FPV',
+      50: 'Docteur Chef d’Atelier FPV',
       100: 'Grand Résolveur Homologué',
       250: 'Grand Médecin Chef des Circuits',
-      500: 'Chirurgien de l Extrême FPV',
+      500: 'Chirurgien de l’Extrême FPV',
       750: 'Sommité Mondiale du Diagnostic Drone',
       1000: 'Démiurge du Fer & Résolveur Suprême',
     },
     generateTitle: (lvl: number) => {
       if (lvl >= 1000) return 'Démiurge du Fer & Résolveur Suprême';
       if (lvl >= 750) return `Sommité Mondiale du Diagnostic (Échelon ${lvl - 749})`;
-      if (lvl >= 500) return `Chirurgien de l Extrême FPV (Échelon ${lvl - 499})`;
+      if (lvl >= 500) return `Chirurgien de l’Extrême FPV (Échelon ${lvl - 499})`;
       if (lvl >= 250) return `Grand Médecin Chef des Circuits (Échelon ${lvl - 249})`;
       if (lvl >= 100) return `Grand Résolveur Homologué (Échelon ${lvl - 99})`;
-      if (lvl >= 50) return `Docteur Chef d Atelier FPV (Rang ${Math.floor((lvl - 50) / 5) + 1})`;
+      if (lvl >= 50) return `Docteur Chef d’Atelier FPV (Rang ${Math.floor((lvl - 50) / 5) + 1})`;
       if (lvl >= 25) return `Spécialiste Micro-Soudures CMS (Rang ${Math.floor((lvl - 25) / 3) + 1})`;
       if (lvl >= 10) return `Expert Continuité Multimètre (Rang ${lvl - 9})`;
       if (lvl >= 5) return `Sauveur de Pads Arrachement (Rang ${lvl - 4})`;
-      if (lvl >= 3) return 'Chirurgien de l Étain';
+      if (lvl >= 3) return 'Chirurgien de l’Étain';
       if (lvl >= 2) return 'Urgentiste de Bando';
       return 'Apprenti Dépanneur';
     },
@@ -416,7 +416,7 @@ export const SITE_SPECIALTIES: Record<string, SiteSpecialtyConfig> = {
       25: 'Directeur Photo Haute Définition',
       50: 'Ingénieur Refroidissement VTX 2W',
       100: 'Maître des Écrans Micro-OLED',
-      250: 'Grand Visionnaire de l Immersion',
+      250: 'Grand Visionnaire de l’Immersion',
       500: 'Architecte Optique Plein Champ',
       750: 'Sommité Mondiale de la Vidéo FPV',
       1000: 'Démiurge de la Vision Céleste',
@@ -425,7 +425,7 @@ export const SITE_SPECIALTIES: Record<string, SiteSpecialtyConfig> = {
       if (lvl >= 1000) return 'Démiurge de la Vision Céleste';
       if (lvl >= 750) return `Sommité de la Vidéo FPV (Échelon ${lvl - 749})`;
       if (lvl >= 500) return `Architecte Optique Plein Champ (Échelon ${lvl - 499})`;
-      if (lvl >= 250) return `Grand Visionnaire de l Immersion (Échelon ${lvl - 249})`;
+      if (lvl >= 250) return `Grand Visionnaire de l’Immersion (Échelon ${lvl - 249})`;
       if (lvl >= 100) return `Maître des Écrans Micro-OLED (Échelon ${lvl - 99})`;
       if (lvl >= 50) return `Ingénieur Refroidissement VTX (Rang ${Math.floor((lvl - 50) / 5) + 1})`;
       if (lvl >= 25) return `Directeur Photo HD (Rang ${Math.floor((lvl - 25) / 3) + 1})`;
@@ -536,10 +536,10 @@ export const SITE_SPECIALTIES: Record<string, SiteSpecialtyConfig> = {
       250: 'Grand Guide des Cieux Inexplorés',
       500: 'Sentinelle Infaillible du Sauvetage',
       750: 'Doyen de la Sécurité Aérienne FPV',
-      1000: 'Sentinelle Éternelle de l Espace Aérien',
+      1000: 'Sentinelle Éternelle de l’Espace Aérien',
     },
     generateTitle: (lvl: number) => {
-      if (lvl >= 1000) return 'Sentinelle Éternelle de l Espace Aérien';
+      if (lvl >= 1000) return 'Sentinelle Éternelle de l’Espace Aérien';
       if (lvl >= 750) return `Doyen de la Sécurité Aérienne (Échelon ${lvl - 749})`;
       if (lvl >= 500) return `Sentinelle Infaillible du Sauvetage (Échelon ${lvl - 499})`;
       if (lvl >= 250) return `Grand Guide des Cieux Inexplorés (Échelon ${lvl - 249})`;
@@ -611,8 +611,8 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     id: 'fixmydrone',
     name: 'FixMyDrone.fr',
     domain: 'fixmydrone.fr',
-    role: 'Plateforme centrale de diagnostic IA & Forum d entraide communautaire',
-    components: ['Tous composants', 'Diagnostic IA', 'Rapports d Atelier'],
+    role: 'Plateforme centrale de diagnostic IA & Forum d’entraide communautaire',
+    components: ['Tous composants', 'Diagnostic IA', 'Rapports d’Atelier'],
     status: 'Connecté (SSO)',
     color: '#000000',
   },
@@ -687,7 +687,7 @@ function generateAll1000Levels(): PilotLevelInfo[] {
     'Grand Expert Hardware',
     'Accordeur PID & Maître Blackbox',
     'Ingénieur Course & Bando',
-    'Maître d Atelier Émérite',
+    'Maître d’Atelier Émérite',
     'Sommité Mondiale FPV',
     'Légende Vivante FPV',
   ];
@@ -706,7 +706,7 @@ function generateAll1000Levels(): PilotLevelInfo[] {
     450: 'Maître Optique & Latence Zéro',
     500: 'Gladiateur Mythique des Bandos',
     550: 'Seigneur Crash-Proof Invaincu',
-    600: 'Grand Recteur d Atelier FPV',
+    600: 'Grand Recteur d’Atelier FPV',
     650: 'Patriarche des Formateurs Pilotes',
     700: 'Grand Architecte Carbone Toray',
     750: 'Maître Concepteur CAD Suprême',
@@ -714,7 +714,7 @@ function generateAll1000Levels(): PilotLevelInfo[] {
     850: 'Navigateur Inertiel Stellaire',
     900: 'Sommité Planétaire Absolue',
     950: 'Doyen Suprême de la R&D FPV',
-    990: 'Titan Céleste de l Éther',
+    990: 'Titan Céleste de l’Éther',
     999: 'Archange du Fer & du Carbone',
     1000: 'Dieu Vivant du FPV & Légende Éternelle des Cieux',
   };
@@ -779,7 +779,7 @@ function generateAll1000Levels(): PilotLevelInfo[] {
           : order.orderNumber === 3
           ? 'de la Micro-Soudure'
           : order.orderNumber === 4
-          ? 'de l Accordage PID'
+          ? 'de l’Accordage PID'
           : order.orderNumber === 5
           ? 'des Liaisons RF'
           : order.orderNumber === 6
@@ -807,7 +807,7 @@ function generateAll1000Levels(): PilotLevelInfo[] {
     ];
 
     if (lvl % 50 === 0) {
-      perks.push(`Cadeau d atelier débloqué : Box partenaire de composants palier ${lvl}`);
+      perks.push(`Cadeau d’atelier débloqué : Box partenaire de composants palier ${lvl}`);
     }
 
     levels.push({
@@ -841,8 +841,8 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
   },
   {
     id: 'detailed-master',
-    name: 'Rapporteur d Élite',
-    description: 'A soumis un Rapport d Atelier ultra-détaillé pour aider la commu.',
+    name: 'Rapporteur d’Élite',
+    description: 'A soumis un Rapport d’Atelier ultra-détaillé pour aider la commu.',
     icon: '📝',
     category: 'expertise',
   },
@@ -855,7 +855,7 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
   },
   {
     id: 'rare-hunter',
-    name: 'Chasseur d Exotique',
+    name: 'Chasseur d’Exotique',
     description: 'A résolu une panne classée rare ou très rare (Indice 1 à 3/10).',
     icon: '💎',
     category: 'rare',
@@ -869,7 +869,7 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
   },
   {
     id: 'solder-guru',
-    name: 'Maître de l Étain',
+    name: 'Maître de l’Étain',
     description: 'A résolu des pannes de soudure froide et de continuité électrique.',
     icon: '🔥',
     category: 'expertise',
@@ -877,7 +877,7 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
   {
     id: 'rf-longrange',
     name: 'Spécialiste RF & Long-Range',
-    description: 'A dépanné des liaisons ExpressLRS, Crossfire ou configurations d antennes.',
+    description: 'A dépanné des liaisons ExpressLRS, Crossfire ou configurations d’antennes.',
     icon: '📡',
     category: 'expertise',
   },
@@ -897,14 +897,14 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
   },
   {
     id: 'workshop-veteran',
-    name: 'Vétéran de l Atelier',
+    name: 'Vétéran de l’Atelier',
     description: 'A franchi le cap des 10 réparations validées et adoptées par la commu.',
     icon: '🚁',
     category: 'resolution',
   },
   {
     id: 'ecosystem-pilot',
-    name: 'Pilote de l Écosystème',
+    name: 'Pilote de l’Écosystème',
     description: 'Compte mutualisé SSO actif et synchronisé sur les sites du réseau FPV.',
     icon: '🌐',
     category: 'community',
@@ -912,7 +912,7 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
   {
     id: 'hall-of-fame',
     name: 'Légende FPV',
-    description: 'A accumulé plus de 3 500 points d XP d atelier et d entraide.',
+    description: 'A accumulé plus de 3 500 points d XP d’atelier et d’entraide.',
     icon: '🏆',
     category: 'rare',
   },
@@ -977,7 +977,7 @@ export const PARTNER_REWARDS: PartnerReward[] = [
     discountLabel: '-10% VIP Permanent',
     promoCode: 'FPVDOCTOR10',
     minLevelRequired: 4,
-    description: 'Accès VIP sur l ensemble des shops de l écosystème quad.',
+    description: 'Accès VIP sur l’ensemble des shops de l’écosystème quad.',
     isUnlocked: false,
   },
   {
@@ -997,7 +997,7 @@ export const PARTNER_REWARDS: PartnerReward[] = [
     discountLabel: '-12% VIP sur toute la boutique',
     promoCode: 'MULTIVIP12',
     minLevelRequired: 6,
-    description: 'Remise maximale accordée aux maîtres d atelier et accordeurs PID.',
+    description: 'Remise maximale accordée aux maîtres d’atelier et accordeurs PID.',
     isUnlocked: false,
   },
 ];

@@ -96,15 +96,15 @@ export function EcosystemAuthModal({
   };
 
   const modalContent = (
-    <div className="fixed inset-0 z-[99999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div className="fixed inset-0 z-[99999] bg-black/75 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
       <div
-        className="bg-white rounded-3xl border-2 border-black max-w-md w-full overflow-hidden shadow-2xl my-auto animate-in fade-in zoom-in-95 duration-150"
+        className="bg-white rounded-3xl border-2 border-dashed border-trait max-w-md w-full overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* EN-TÊTE STYLE MULTI-MOTORS */}
         <div className="p-5 border-b border-neutral-200 bg-neutral-50/90 flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-neutral-500 block">
+            <span className="text-[13px] font-mono font-bold text-neutral-500 block">
               COMPTE ÉCOSYSTÈME QUAD FPV
             </span>
             <h2 className="text-lg font-black text-neutral-900 mt-0.5">
@@ -124,11 +124,11 @@ export function EcosystemAuthModal({
 
         {/* BANNIÈRE MUTUALISATION DES COMPTES */}
         <div className="p-3 bg-neutral-900 text-white text-xs space-y-1">
-          <div className="flex items-center gap-1.5 font-bold text-amber-300 text-[11px]">
+          <div className="flex items-center gap-1.5 font-bold text-amber-300 text-[14px]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Compte Unique & Mutualisé (SSO)</span>
           </div>
-          <p className="text-[11px] text-neutral-300 leading-snug">
+          <p className="text-[14px] text-neutral-300 leading-snug">
             Un seul compte pour <strong>FixMyDrone</strong>, <strong>Multi-Motors</strong>, <strong>BindMyQuad</strong>, <strong>CammyQuad</strong>, <strong>MakeMyFrame</strong>, <strong>MakeMyQuad</strong> et <strong>FindMyQuad</strong>.
           </p>
         </div>
@@ -176,7 +176,7 @@ export function EcosystemAuthModal({
 
           {tab === 'register' && (
             <div className="space-y-1">
-              <label className="text-xs font-black uppercase tracking-wider text-neutral-700 block">
+              <label className="text-xs font-black text-neutral-700 block">
                 Callsign / Pseudo FPV * :
               </label>
               <div className="relative">
@@ -187,14 +187,14 @@ export function EcosystemAuthModal({
                   placeholder="Ex: GHOST_FPV, PILOTE_42..."
                   value={callsign}
                   onChange={(e) => setCallsign(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs border border-neutral-300 rounded-xl focus:outline-none focus:border-black font-semibold uppercase bg-white text-black"
+                  className="w-full pl-9 pr-3 py-2 text-xs border border-neutral-300 rounded-xl focus:outline-none focus:border-black font-semibold bg-white text-black"
                 />
               </div>
             </div>
           )}
 
           <div className="space-y-1">
-            <label className="text-xs font-black uppercase tracking-wider text-neutral-700 block">
+            <label className="text-xs font-black text-neutral-700 block">
               Adresse Email * :
             </label>
             <div className="relative">
@@ -211,7 +211,7 @@ export function EcosystemAuthModal({
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-black uppercase tracking-wider text-neutral-700 block">
+            <label className="text-xs font-black text-neutral-700 block">
               Mot de passe * :
             </label>
             <div className="relative">
@@ -230,7 +230,7 @@ export function EcosystemAuthModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-black text-white hover:bg-neutral-800 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-40"
+            className="w-full py-2.5 rounded-xl bg-black text-white hover:bg-neutral-800 text-xs font-black transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40"
           >
             {loading ? (
               <>
@@ -242,7 +242,7 @@ export function EcosystemAuthModal({
             )}
           </button>
 
-          <p className="text-[10px] text-neutral-400 text-center leading-relaxed">
+          <p className="text-[13px] text-neutral-400 text-center leading-relaxed">
             En continuant, vous acceptez les conditions de service mutualisées de l&apos;écosystème Quad FPV.
           </p>
         </form>

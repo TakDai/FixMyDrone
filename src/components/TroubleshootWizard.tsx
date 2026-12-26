@@ -170,12 +170,12 @@ function BrandAvatar({
         {popupPos && (
           <div
             style={{ left: popupPos.x, top: popupPos.y }}
-            className="fixed z-[120] pointer-events-none bg-white border-[1.5px] border-dashed border-black rounded-2xl p-2.5 shadow-2xl w-40 animate-in fade-in zoom-in-95 duration-100"
+            className="fixed z-[120] pointer-events-none bg-white border-[1.5px] border-dashed border-black rounded-2xl p-2.5 w-40 animate-in fade-in zoom-in-95 duration-100"
           >
             <div className="w-full h-24 bg-zinc-50 rounded-xl border border-zinc-200 flex items-center justify-center p-2">
               <img src={logoUrl} alt={brandName} className="w-full h-full object-contain" />
             </div>
-            <div className="mt-1.5 text-[10px] font-bold text-black text-center truncate">
+            <div className="mt-1.5 text-[13px] font-bold text-black text-center truncate">
               {brandName}
             </div>
           </div>
@@ -582,13 +582,13 @@ export function TroubleshootWizard({
       {showLeftPopup && (
         <aside
           onClick={(e) => e.stopPropagation()}
-          className="lg:col-span-3 bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 shadow-2xl space-y-4 animate-in fade-in slide-in-from-left-3 duration-200 max-h-[88vh] overflow-y-auto"
+          className="lg:col-span-3 bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 space-y-4 animate-in fade-in slide-in-from-left-3 duration-200 max-h-[88vh] overflow-y-auto"
         >
           <div className="flex items-center justify-between pb-2.5 border-b-[1.5px] border-dashed border-black/30">
-            <span className="text-[11px] font-mono uppercase font-bold tracking-wider text-black">
+            <span className="text-[14px] font-mono font-bold text-black">
               Fiche & Récap
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-700">
+            <span className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-700">
               {component.name}
             </span>
           </div>
@@ -610,14 +610,14 @@ export function TroubleshootWizard({
                 size="sm"
               />
               <div className="min-w-0">
-                <div className="text-[10px] font-mono uppercase text-zinc-500">Marque & Gamme</div>
+                <div className="text-[13px] font-mono text-zinc-500">Marque & Gamme</div>
                 <div className="font-bold text-xs text-black truncate">{activeBrandLabel}</div>
                 {(selectedGamme || customGamme) && (
-                  <div className="text-[11px] text-zinc-600 truncate">{activeGammeLabel}</div>
+                  <div className="text-[14px] text-zinc-600 truncate">{activeGammeLabel}</div>
                 )}
               </div>
             </div>
-            <span className="text-[9px] font-mono text-zinc-400 group-hover:text-black shrink-0">
+            <span className="text-[13px] font-mono text-zinc-400 group-hover:text-black shrink-0">
               Changer
             </span>
           </button>
@@ -631,7 +631,7 @@ export function TroubleshootWizard({
                 setStep(3);
               }}
               title="Cliquer pour changer de moteur"
-              className="group w-full text-left p-3.5 rounded-2xl border border-black/25 hover:border-black bg-white hover:shadow-md space-y-3 transition-all cursor-pointer"
+              className="group w-full text-left p-3.5 rounded-2xl border border-black/25 hover:border-black bg-white space-y-3 transition-all cursor-pointer"
             >
               <div
                 onMouseEnter={(e) =>
@@ -658,12 +658,12 @@ export function TroubleshootWizard({
                   {selectedMotor.fullName}
                 </div>
                 {selectedMotor.ref && (
-                  <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
+                  <div className="text-[13px] font-mono text-zinc-500 mt-0.5">
                     Réf : {selectedMotor.ref}
                   </div>
                 )}
               </div>
-              <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
+              <div className="grid grid-cols-2 gap-1.5 text-[13px] font-mono">
                 {selectedMotor.kv && (
                   <div className="p-1.5 rounded-lg bg-zinc-50 border border-zinc-200">
                     <span className="text-zinc-500 block">KV</span>
@@ -695,7 +695,7 @@ export function TroubleshootWizard({
                   </div>
                 )}
               </div>
-              <div className="pt-1 border-t border-zinc-100 flex items-center justify-between text-[10px] font-mono text-zinc-500 group-hover:text-black">
+              <div className="pt-1 border-t border-zinc-100 flex items-center justify-between text-[13px] font-mono text-zinc-500 group-hover:text-black">
                 <span>Cliquer pour changer de moteur</span>
                 <RefreshCw className="w-3 h-3" />
               </div>
@@ -705,13 +705,13 @@ export function TroubleshootWizard({
               type="button"
               onClick={() => setStep(3)}
               title="Cliquer pour changer de référence"
-              className="group w-full text-left p-3 rounded-2xl border border-zinc-200 hover:border-black bg-zinc-50 hover:bg-white text-xs flex items-center justify-between gap-2 transition-all cursor-pointer"
+              className="group w-full text-left p-3 rounded-2xl border-2 border-dashed border-trait hover:border-black bg-zinc-50 hover:bg-white text-xs flex items-center justify-between gap-2 transition-all cursor-pointer"
             >
               <div>
-                <div className="text-[10px] font-mono uppercase text-zinc-500">Référence saisie</div>
+                <div className="text-[13px] font-mono text-zinc-500">Référence saisie</div>
                 <div className="font-bold text-black mt-0.5">{customRef}</div>
               </div>
-              <span className="text-[9px] font-mono text-zinc-400 group-hover:text-black">
+              <span className="text-[13px] font-mono text-zinc-400 group-hover:text-black">
                 Changer
               </span>
             </button>
@@ -721,10 +721,10 @@ export function TroubleshootWizard({
           {(answerRecords.length > 0 || contextPrompt.trim()) && (
             <div className="space-y-2 pt-2 border-t border-zinc-200">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase font-bold text-zinc-500">
+                <span className="text-[13px] font-mono font-bold text-zinc-500">
                   Récap des réponses ({answerRecords.length})
                 </span>
-                <span className="text-[9px] font-mono text-zinc-400">
+                <span className="text-[13px] font-mono text-zinc-400">
                   Cliquer pour effacer
                 </span>
               </div>
@@ -737,7 +737,7 @@ export function TroubleshootWizard({
                     if (step === 5) setStep(4);
                   }}
                   title="Cliquer pour effacer ce prompt"
-                  className="group w-full text-left p-2 rounded-xl bg-zinc-50 hover:bg-red-50 border border-zinc-200 hover:border-red-300 text-[11px] text-zinc-700 italic flex items-start justify-between gap-2 transition-colors cursor-pointer"
+                  className="group w-full text-left p-2 rounded-xl bg-zinc-50 hover:bg-red-50 border border-zinc-200 hover:border-red-300 text-[14px] text-zinc-700 italic flex items-start justify-between gap-2 transition-colors cursor-pointer"
                 >
                   <span className="line-clamp-2">« {contextPrompt.trim()} »</span>
                   <X className="w-3.5 h-3.5 text-zinc-400 group-hover:text-red-600 shrink-0 mt-0.5" />
@@ -776,10 +776,10 @@ export function TroubleshootWizard({
                       if (step === 5) setStep(4);
                     }}
                     title="Cliquer pour supprimer cette réponse"
-                    className="group w-full text-left p-2 rounded-xl bg-[#ededed]/25 hover:bg-red-50 border border-black/15 hover:border-red-400 text-[11px] flex items-start justify-between gap-2 transition-colors cursor-pointer"
+                    className="group w-full text-left p-2 rounded-xl bg-[#ededed]/25 hover:bg-red-50 border border-black/15 hover:border-red-400 text-[14px] flex items-start justify-between gap-2 transition-colors cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <div className="text-[9px] font-mono text-zinc-500 group-hover:text-red-600 truncate">
+                      <div className="text-[13px] font-mono text-zinc-500 group-hover:text-red-600 truncate">
                         Q{idx + 1} · {rec.questionLabel.replace(/^\d+\.\s*/, '')}
                       </div>
                       <div className="font-bold text-black group-hover:text-red-900 mt-0.5 leading-snug">
@@ -798,7 +798,7 @@ export function TroubleshootWizard({
       {/* POP-UP CENTRALE : DIAGNOSTIC GUIDÉ */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`${centerColSpan} bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 sm:p-7 shadow-2xl max-h-[88vh] overflow-y-auto`}
+        className={`${centerColSpan} bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 sm:p-7 max-h-[88vh] overflow-y-auto`}
       >
         {centerHeader}
         <div className="space-y-4 text-xs">
@@ -816,14 +816,14 @@ export function TroubleshootWizard({
               onClick={() => isDone && setStep(s)}
               className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl border text-center transition-all ${
                 isCurrent
-                  ? 'bg-black text-white border-black shadow-xs'
+                  ? 'bg-black text-white border-black'
                   : isDone
                   ? 'bg-[#ededed]/45 text-black border-black/25 hover:border-black cursor-pointer'
                   : 'bg-zinc-50 text-zinc-400 border-zinc-200 cursor-default'
               }`}
             >
               <span
-                className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-mono font-bold shrink-0 ${
+                className={`w-5 h-5 rounded-full flex items-center justify-center text-[13px] font-mono font-bold shrink-0 ${
                   isCurrent
                     ? 'bg-white text-black'
                     : isDone
@@ -833,7 +833,7 @@ export function TroubleshootWizard({
               >
                 {isDone ? '✓' : s}
               </span>
-              <span className="text-[10px] font-mono uppercase tracking-wider font-bold truncate">
+              <span className="text-[13px] font-mono font-bold truncate">
                 {label}
               </span>
             </button>
@@ -849,7 +849,7 @@ export function TroubleshootWizard({
               1. Quelle est la marque de votre {component.name.toLowerCase()} ?
             </h3>
             {isMotor && (
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-700">
+              <span className="inline-flex items-center gap-1.5 text-[13px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 border border-zinc-300 text-zinc-700">
                 {isSyncingMotors && <RefreshCw className="w-3 h-3 animate-spin" />}
                 <span>
                   Multi-Motors · {motorBrands.length} marques · {motorCatalogue.length.toLocaleString('fr-FR')} réf.
@@ -883,7 +883,7 @@ export function TroubleshootWizard({
           {/* Marques populaires (affichées quand pas de recherche active) */}
           {isMotor && !brandQuery.trim() && brandLetterFilter === 'ALL' && topMotorBrands.length > 0 && (
             <div className="space-y-2">
-              <div className="text-[10px] font-mono uppercase tracking-wider font-bold text-zinc-500">
+              <div className="text-[13px] font-mono font-bold text-zinc-500">
                 Marques populaires FPV
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -892,7 +892,7 @@ export function TroubleshootWizard({
                     key={`top-${b.name}`}
                     type="button"
                     onClick={() => selectBrandAndNext(b.name)}
-                    className="group p-2.5 rounded-2xl border-[1.5px] border-black/80 bg-white hover:bg-black hover:text-white transition-all cursor-pointer flex items-center gap-2.5 text-left shadow-2xs"
+                    className="group p-2.5 rounded-2xl border-[1.5px] border-black/80 bg-white hover:bg-black hover:text-white transition-all cursor-pointer flex items-center gap-2.5 text-left"
                   >
                     <BrandAvatar
                       brandName={b.name}
@@ -901,7 +901,7 @@ export function TroubleshootWizard({
                     />
                     <div className="min-w-0 flex-1">
                       <div className="font-bold text-xs truncate">{b.name}</div>
-                      <div className="text-[10px] font-mono text-zinc-500 group-hover:text-zinc-300">
+                      <div className="text-[13px] font-mono text-zinc-500 group-hover:text-zinc-300">
                         {b.count} modèles
                       </div>
                     </div>
@@ -914,13 +914,13 @@ export function TroubleshootWizard({
           {/* Filtre alphabétique rapide */}
           {isMotor && !brandQuery.trim() && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[10px] font-mono uppercase text-zinc-400 mr-1">Index :</span>
+              <span className="text-[13px] font-mono text-zinc-400 mr-1">Index :</span>
               {['ALL', 'A-D', 'E-L', 'M-R', 'S-Z', '0-9'].map((bucket) => (
                 <button
                   key={bucket}
                   type="button"
                   onClick={() => setBrandLetterFilter(bucket)}
-                  className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[13px] font-mono font-bold transition-colors cursor-pointer ${
                     brandLetterFilter === bucket
                       ? 'bg-black text-white'
                       : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-black'
@@ -935,7 +935,7 @@ export function TroubleshootWizard({
           {/* Liste complète des marques */}
           <div className="space-y-1.5">
             {isMotor && (
-              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+              <div className="flex items-center justify-between text-[13px] font-mono text-zinc-500">
                 <span>
                   {brandQuery.trim()
                     ? `Résultats (${filteredBrands.length})`
@@ -953,7 +953,7 @@ export function TroubleshootWizard({
                       key={b.name}
                       type="button"
                       onClick={() => selectBrandAndNext(b.name)}
-                      className="group p-2.5 rounded-xl border border-black/20 hover:border-black bg-zinc-50/70 hover:bg-white text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 hover:shadow-xs"
+                      className="group p-2.5 rounded-xl border border-black/20 hover:border-black bg-zinc-50/70 hover:bg-white text-left transition-all cursor-pointer flex items-center justify-between gap-2.5"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <BrandAvatar
@@ -963,7 +963,7 @@ export function TroubleshootWizard({
                         />
                         <span className="font-bold text-black truncate">{b.name}</span>
                       </div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white border border-zinc-200 text-zinc-600 group-hover:border-black/30 shrink-0">
+                      <span className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-white border border-zinc-200 text-zinc-600 group-hover:border-black/30 shrink-0">
                         {b.count} réf.
                       </span>
                     </button>
@@ -1005,7 +1005,7 @@ export function TroubleshootWizard({
                 setSelectedGamme('');
                 setStep(2);
               }}
-              className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[11px] uppercase tracking-wider hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[14px] hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               Continuer
             </button>
@@ -1020,12 +1020,12 @@ export function TroubleshootWizard({
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-600 hover:text-black cursor-pointer"
+              className="inline-flex items-center gap-1 text-[14px] font-bold text-zinc-600 hover:text-black cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Marque ({activeBrandLabel})</span>
             </button>
-            <span className="text-[10px] font-mono text-zinc-500">Étape 2 / 5</span>
+            <span className="text-[13px] font-mono text-zinc-500">Étape 2 / 5</span>
           </div>
 
           <h3 className="text-sm font-bold text-black">
@@ -1070,7 +1070,7 @@ export function TroubleshootWizard({
                   >
                     <span className="font-bold text-black truncate">{g.name}</span>
                     {g.count > 0 && (
-                      <span className="text-[10px] font-mono text-zinc-500 shrink-0">{g.count}</span>
+                      <span className="text-[13px] font-mono text-zinc-500 shrink-0">{g.count}</span>
                     )}
                   </button>
                 ))
@@ -1105,7 +1105,7 @@ export function TroubleshootWizard({
                 setSelectedGamme('');
                 setStep(3);
               }}
-              className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[11px] uppercase tracking-wider hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[14px] hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               Continuer
             </button>
@@ -1120,12 +1120,12 @@ export function TroubleshootWizard({
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-600 hover:text-black cursor-pointer"
+              className="inline-flex items-center gap-1 text-[14px] font-bold text-zinc-600 hover:text-black cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{activeBrandLabel} • {activeGammeLabel}</span>
             </button>
-            <span className="text-[10px] font-mono text-zinc-500">Étape 3 / 5</span>
+            <span className="text-[13px] font-mono text-zinc-500">Étape 3 / 5</span>
           </div>
 
           <h3 className="text-sm font-bold text-black">
@@ -1186,28 +1186,28 @@ export function TroubleshootWizard({
                         </div>
                         <div className="flex flex-wrap gap-1.5 mt-1">
                           {motor.kv && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black text-white">
+                            <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-black text-white">
                               {motor.kv} KV
                             </span>
                           )}
                           {motor.classe && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-200 text-zinc-800">
+                            <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-zinc-200 text-zinc-800">
                               {motor.classe}
                             </span>
                           )}
                           {motor.lipo && (
-                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700">
+                            <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700">
                               {motor.lipo}
                             </span>
                           )}
                           {motor.poids && (
-                            <span className="text-[10px] font-mono text-zinc-500">
+                            <span className="text-[13px] font-mono text-zinc-500">
                               {motor.poids}
                             </span>
                           )}
                         </div>
                         {motor.ref && (
-                          <div className="text-[10px] font-mono text-zinc-400 mt-0.5">
+                          <div className="text-[13px] font-mono text-zinc-400 mt-0.5">
                             Réf : {motor.ref}
                           </div>
                         )}
@@ -1229,7 +1229,7 @@ export function TroubleshootWizard({
                 <Cpu className="w-4 h-4" />
                 <span>Matériel sélectionné : {activeBrandLabel} — {activeGammeLabel}</span>
               </div>
-              <p className="text-[11px] text-zinc-600">
+              <p className="text-[14px] text-zinc-600">
                 Précisez si besoin la révision, version hardware ou numéro de série (optionnel).
               </p>
             </div>
@@ -1249,7 +1249,7 @@ export function TroubleshootWizard({
                 setSelectedMotor(null);
                 setStep(4);
               }}
-              className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[11px] uppercase tracking-wider hover:bg-zinc-800 transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[14px] hover:bg-zinc-800 transition-colors cursor-pointer"
             >
               Valider
             </button>
@@ -1264,12 +1264,12 @@ export function TroubleshootWizard({
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-600 hover:text-black cursor-pointer"
+              className="inline-flex items-center gap-1 text-[14px] font-bold text-zinc-600 hover:text-black cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="truncate max-w-[260px]">{activeRefLabel}</span>
             </button>
-            <span className="text-[10px] font-mono text-zinc-500">Étape 4 / 5</span>
+            <span className="text-[13px] font-mono text-zinc-500">Étape 4 / 5</span>
           </div>
 
           {/* Sélecteur de mode : Questionnaire guidé vs Prompt libre */}
@@ -1277,9 +1277,9 @@ export function TroubleshootWizard({
             <button
               type="button"
               onClick={() => setContextMode('guided')}
-              className={`py-2 px-3 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-xl text-[14px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 contextMode === 'guided'
-                  ? 'bg-black text-white shadow-xs'
+                  ? 'bg-black text-white'
                   : 'text-zinc-600 hover:text-black'
               }`}
             >
@@ -1289,9 +1289,9 @@ export function TroubleshootWizard({
             <button
               type="button"
               onClick={() => setContextMode('prompt')}
-              className={`py-2 px-3 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`py-2 px-3 rounded-xl text-[14px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 contextMode === 'prompt'
-                  ? 'bg-black text-white shadow-xs'
+                  ? 'bg-black text-white'
                   : 'text-zinc-600 hover:text-black'
               }`}
             >
@@ -1334,7 +1334,7 @@ export function TroubleshootWizard({
                       setContextPrompt(chip);
                       setNoMatchAction('none');
                     }}
-                    className="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-black hover:text-white text-[10px] font-mono text-zinc-700 transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-black hover:text-white text-[13px] font-mono text-zinc-700 transition-colors cursor-pointer"
                   >
                     + {chip}
                   </button>
@@ -1345,13 +1345,13 @@ export function TroubleshootWizard({
               {contextPrompt.trim().length > 0 && (
                 rankedSymptoms.length > 0 ? (
                   <div className="p-3 rounded-2xl bg-[#ededed]/30 border border-black/20 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold text-black">
+                    <span className="text-[14px] font-bold text-black">
                       {rankedSymptoms.length} piste{rankedSymptoms.length > 1 ? 's' : ''} trouvée{rankedSymptoms.length > 1 ? 's' : ''} dans la pop-up de droite →
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowResultsListView(true)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black text-white font-bold text-[11px] hover:bg-zinc-800 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black text-white font-bold text-[14px] hover:bg-zinc-800 cursor-pointer"
                     >
                       <span>Voir la liste des résultats ({rankedSymptoms.length})</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1467,7 +1467,7 @@ export function TroubleshootWizard({
             return (
               <div className="space-y-3">
                 {/* Badge simulation dynamique */}
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1 rounded-xl bg-zinc-50 border border-zinc-200/70 text-[10px] font-mono text-zinc-500 opacity-45 hover:opacity-100 transition-opacity">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1 rounded-xl bg-zinc-50 border border-zinc-200/70 text-[13px] font-mono text-zinc-500 opacity-45 hover:opacity-100 transition-opacity">
                   <span>
                     Simu active · {simulationSummary.totalScenarios} scénarios ({simulationSummary.resolutionPostsCount} posts) · {simulationSummary.synthesizedQuestionsCount} questions générées
                   </span>
@@ -1488,14 +1488,14 @@ export function TroubleshootWizard({
                           setShowResultsListView(false);
                           setQuestionIdx((q) => Math.max(0, q - 1));
                         }}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-600 hover:text-black cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[14px] font-bold text-zinc-600 hover:text-black cursor-pointer"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
                         <span>Question précédente</span>
                       </button>
                     )}
                     {activeCandidates.length > 0 && !showResultsListView && (
-                      <span className="text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded-full bg-black text-white">
+                      <span className="text-[13px] font-mono font-bold px-2 py-0.5 rounded-full bg-black text-white">
                         Question {questionIdx + 1}
                         {currentQ.isGenerated ? ' • Simulée' : ''}
                       </span>
@@ -1507,7 +1507,7 @@ export function TroubleshootWizard({
                       <button
                         type="button"
                         onClick={() => setShowResultsListView(false)}
-                        className="text-[11px] font-bold text-black underline cursor-pointer"
+                        className="text-[14px] font-bold text-black underline cursor-pointer"
                       >
                         ← Revenir aux questions
                       </button>
@@ -1515,7 +1515,7 @@ export function TroubleshootWizard({
                       <button
                         type="button"
                         onClick={() => setShowResultsListView(true)}
-                        className="text-[11px] font-bold text-zinc-600 hover:text-black underline cursor-pointer"
+                        className="text-[14px] font-bold text-zinc-600 hover:text-black underline cursor-pointer"
                       >
                         Voir la liste des résultats ({activeCandidates.length}) →
                       </button>
@@ -1529,7 +1529,7 @@ export function TroubleshootWizard({
                       <span className="text-xs font-bold text-black">
                         Liste des résultats correspondants ({activeCandidates.length})
                       </span>
-                      <span className="text-[10px] font-mono text-zinc-500">
+                      <span className="text-[13px] font-mono text-zinc-500">
                         Choisissez une piste
                       </span>
                     </div>
@@ -1543,20 +1543,20 @@ export function TroubleshootWizard({
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               {idx === 0 && (
-                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#ededed] border border-black/20 text-black font-bold">
+                                <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-[#ededed] border border-black/20 text-black font-bold">
                                   #1
                                 </span>
                               )}
                               <span className="font-bold text-black text-xs">{symptom.title}</span>
-                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700">
+                              <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-700">
                                 {symptom.rarityLabel}
                               </span>
                             </div>
-                            <p className="text-[11px] text-zinc-600 mt-1 line-clamp-2">
+                            <p className="text-[14px] text-zinc-600 mt-1 line-clamp-2">
                               {symptom.description}
                             </p>
                             {matchReasons.length > 0 && (
-                              <div className="text-[10px] font-mono text-emerald-700 mt-1">
+                              <div className="text-[13px] font-mono text-emerald-700 mt-1">
                                 {matchReasons.join(' • ')}
                               </div>
                             )}
@@ -1574,7 +1574,7 @@ export function TroubleshootWizard({
                     {answerRecords.map((rec, i) => (
                       <span
                         key={rec.questionId}
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#ededed]/50 border border-black/20 text-black truncate max-w-[210px]"
+                        className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-[#ededed]/50 border border-black/20 text-black truncate max-w-[210px]"
                         title={rec.questionLabel}
                       >
                         Q{i + 1}: {rec.optionLabel}
@@ -1587,13 +1587,13 @@ export function TroubleshootWizard({
                 {activeCandidates.length === 0 ? (
                   <div className="p-4 rounded-2xl border-[1.5px] border-dashed border-black bg-zinc-50 space-y-3.5 animate-in fade-in duration-150">
                     <div className="space-y-1">
-                      <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded-full bg-amber-100 border border-amber-400 text-amber-900">
+                      <div className="inline-flex items-center gap-1.5 text-[13px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-100 border border-amber-400 text-amber-900">
                         0 résultat exact dans la base
                       </div>
                       <h3 className="text-sm font-bold text-black">
                         Aucune panne standard ne correspond à toutes vos réponses
                       </h3>
-                      <p className="text-[11px] text-zinc-600">
+                      <p className="text-[14px] text-zinc-600">
                         Nous arrêtons le questionnaire ici. Comment souhaitez-vous résoudre ce cas particulier sur votre{' '}
                         <strong className="text-black">{activeRefLabel}</strong> ?
                       </p>
@@ -1612,7 +1612,7 @@ export function TroubleshootWizard({
                         <Bot className="w-5 h-5 shrink-0 mt-0.5" />
                         <div>
                           <div className="font-bold text-xs">Résoudre avec l’IA</div>
-                          <div className={`text-[10px] mt-0.5 ${noMatchAction === 'ai' ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                          <div className={`text-[13px] mt-0.5 ${noMatchAction === 'ai' ? 'text-zinc-300' : 'text-zinc-500'}`}>
                             Analyse croisée de vos {answerRecords.length} réponses et piste personnalisée.
                           </div>
                         </div>
@@ -1645,7 +1645,7 @@ export function TroubleshootWizard({
                         <MessageSquare className="w-5 h-5 shrink-0 mt-0.5" />
                         <div>
                           <div className="font-bold text-xs">Envoyer un post sur le forum</div>
-                          <div className={`text-[10px] mt-0.5 ${noMatchAction === 'forum' ? 'text-zinc-300' : 'text-zinc-500'}`}>
+                          <div className={`text-[13px] mt-0.5 ${noMatchAction === 'forum' ? 'text-zinc-300' : 'text-zinc-500'}`}>
                             Sujet pré-rempli avec votre matériel et vos contrôles.
                           </div>
                         </div>
@@ -1685,12 +1685,12 @@ export function TroubleshootWizard({
                               <CheckCircle2 className="w-4 h-4" />
                               <span>Post enregistré et prêt pour la communauté !</span>
                             </div>
-                            <p className="text-[11px] text-zinc-600">
+                            <p className="text-[14px] text-zinc-600">
                               Votre demande a été indexée dynamiquement. Vous pouvez aussi consulter les discussions sur le forum.
                             </p>
                             <Link
                               href="/forum"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black text-white font-bold text-[11px]"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black text-white font-bold text-[14px]"
                             >
                               <span>Aller sur le Forum</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -1728,7 +1728,7 @@ export function TroubleshootWizard({
                                   setResolutionsVersion((v) => v + 1);
                                   setForumPostSent(true);
                                 }}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-black text-white font-bold text-[11px] uppercase tracking-wider hover:bg-zinc-800 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-black text-white font-bold text-[14px] hover:bg-zinc-800 cursor-pointer"
                               >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Publier sur le forum</span>
@@ -1741,10 +1741,10 @@ export function TroubleshootWizard({
                   </div>
                 ) : !showResultsListView ? (
                   /* QUESTION ACTUELLE (DANS LA POP-UP CENTRALE — RÉSULTATS DANS LA POP-UP DROITE) */
-                  <div className="p-4 rounded-2xl border-[1.5px] border-black bg-white shadow-xs space-y-3 animate-in fade-in duration-150">
+                  <div className="p-4 rounded-2xl border-[1.5px] border-black bg-white space-y-3 animate-in fade-in duration-150">
                     <div className="pb-2 border-b border-zinc-100">
                       <h3 className="text-sm font-bold text-black leading-snug">{currentQ.question}</h3>
-                      <p className="text-[11px] text-zinc-500 mt-1">{currentQ.hint}</p>
+                      <p className="text-[14px] text-zinc-500 mt-1">{currentQ.hint}</p>
                     </div>
 
                     <div className="grid grid-cols-1 gap-2">
@@ -1760,13 +1760,13 @@ export function TroubleshootWizard({
                             onClick={() => handleAnswerOption(opt)}
                             className={`group w-full p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
                               isPicked
-                                ? 'border-black bg-black text-white shadow-xs'
-                                : 'border-zinc-200 bg-zinc-50/70 hover:bg-white hover:border-black hover:shadow-xs text-black'
+                                ? 'border-black bg-black text-white'
+                                : 'border-zinc-200 bg-zinc-50/70 hover:bg-white hover:border-black text-black'
                             }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0">
                               <span
-                                className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-mono font-bold shrink-0 mt-0.5 ${
+                                className={`w-5 h-5 rounded-md flex items-center justify-center text-[13px] font-mono font-bold shrink-0 mt-0.5 ${
                                   isPicked
                                     ? 'bg-white text-black'
                                     : 'bg-white border border-zinc-300 text-zinc-600 group-hover:border-black group-hover:text-black'
@@ -1778,7 +1778,7 @@ export function TroubleshootWizard({
                                 <div className="font-bold text-xs leading-snug">{opt.label}</div>
                                 {opt.sub && (
                                   <div
-                                    className={`text-[10px] mt-0.5 ${
+                                    className={`text-[13px] mt-0.5 ${
                                       isPicked ? 'text-zinc-300' : 'text-zinc-500'
                                     }`}
                                   >
@@ -1807,7 +1807,7 @@ export function TroubleshootWizard({
             <button
               type="button"
               onClick={() => setStep(4)}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-zinc-600 hover:text-black cursor-pointer"
+              className="inline-flex items-center gap-1 text-[14px] font-bold text-zinc-600 hover:text-black cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Affiner le contexte</span>
@@ -1815,7 +1815,7 @@ export function TroubleshootWizard({
             <button
               type="button"
               onClick={resetWizard}
-              className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-500 hover:text-black cursor-pointer"
+              className="inline-flex items-center gap-1 text-[14px] font-mono text-zinc-500 hover:text-black cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Recommencer</span>
@@ -1837,12 +1837,12 @@ export function TroubleshootWizard({
               </div>
             )}
             <div className="min-w-0">
-              <div className="text-[10px] font-mono uppercase text-zinc-500">
+              <div className="text-[13px] font-mono text-zinc-500">
                 Matériel identifié • {activeBrandLabel}
               </div>
               <div className="font-bold text-black truncate">{activeRefLabel}</div>
               {(selectedCircumstance || contextPrompt) && (
-                <div className="text-[11px] text-zinc-600 mt-0.5 line-clamp-1">
+                <div className="text-[14px] text-zinc-600 mt-0.5 line-clamp-1">
                   Contexte : {contextPrompt || selectedCircumstance}
                 </div>
               )}
@@ -1851,7 +1851,7 @@ export function TroubleshootWizard({
 
           <Link
             href={`/forum/post/?id=${encodeURIComponent(selectedSymptom.id)}${selectedMotor ? `&motor=${encodeURIComponent(selectedMotor.model)}` : ''}${selectedEscLabel ? `&esc=${encodeURIComponent(selectedEscLabel)}` : ''}&source=${encodeURIComponent(rootCauseChain.blockedStage)}`}
-            className="w-full py-3 px-4 rounded-2xl bg-black hover:bg-zinc-800 text-white font-bold text-xs flex items-center justify-between gap-2 transition-colors shadow-sm"
+            className="w-full py-3 px-4 rounded-2xl bg-black hover:bg-zinc-800 text-white font-bold text-xs flex items-center justify-between gap-2 transition-colors"
           >
             <span>Ouvrir la page complète du post (commentaires, notation &amp; fiche complète)</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
@@ -1864,7 +1864,7 @@ export function TroubleshootWizard({
                 <Sparkles className="w-4 h-4" />
                 <span>{selectedSymptom.aiDiagnostic.rootCause}</span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#ededed] border border-black text-black font-bold shrink-0">
+              <span className="text-[13px] font-mono px-2 py-0.5 rounded-full bg-[#ededed] border border-black text-black font-bold shrink-0">
                 {selectedSymptom.aiDiagnostic.probability}% probable
               </span>
             </div>
@@ -1874,7 +1874,7 @@ export function TroubleshootWizard({
             </p>
 
             {selectedSymptom.aiDiagnostic.safetyWarning && (
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-400 text-amber-900 flex items-start gap-2 text-[11px]">
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-400 text-amber-900 flex items-start gap-2 text-[14px]">
                 <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{selectedSymptom.aiDiagnostic.safetyWarning}</span>
               </div>
@@ -1891,7 +1891,7 @@ export function TroubleshootWizard({
                     key={i}
                     className="flex items-start gap-2.5 p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-zinc-800"
                   >
-                    <span className="w-5 h-5 rounded-full bg-black text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-black text-white font-mono text-[13px] font-bold flex items-center justify-center shrink-0">
                       {i + 1}
                     </span>
                     <span className="leading-relaxed">{s}</span>
@@ -1914,11 +1914,11 @@ export function TroubleshootWizard({
 
             {selectedSymptom.aiDiagnostic.toolsNeeded.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[10px] font-mono uppercase text-zinc-500">Outils :</span>
+                <span className="text-[13px] font-mono text-zinc-500">Outils :</span>
                 {selectedSymptom.aiDiagnostic.toolsNeeded.map((tool) => (
                   <span
                     key={tool}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-800"
+                    className="text-[13px] font-mono px-2 py-0.5 rounded bg-zinc-100 border border-zinc-300 text-zinc-800"
                   >
                     {tool}
                   </span>
@@ -1931,11 +1931,11 @@ export function TroubleshootWizard({
           {rankedResolutions.length > 0 && (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-mono uppercase font-bold text-black flex items-center gap-1.5">
+                <span className="text-[14px] font-mono font-bold text-black flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5" />
                   <span>Résolutions communauté & retours récents</span>
                 </span>
-                <span className="text-[10px] font-mono text-zinc-500">
+                <span className="text-[13px] font-mono text-zinc-500">
                   Mise à jour dynamique
                 </span>
               </div>
@@ -1944,7 +1944,7 @@ export function TroubleshootWizard({
                   <Link
                     key={resolution.id}
                     href={`/forum/post/?id=${encodeURIComponent(resolution.id)}`}
-                    className={`block p-3 rounded-xl border text-xs space-y-1 transition-all hover:border-black hover:shadow-xs ${
+                    className={`block p-3 rounded-xl border text-xs space-y-1 transition-all hover:border-black ${
                       resolution.source === 'community-fix'
                         ? 'bg-[#ededed]/20 border-emerald-600/40'
                         : 'bg-zinc-50 border-zinc-200'
@@ -1952,17 +1952,17 @@ export function TroubleshootWizard({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-black truncate">{resolution.issue}</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white border border-black/15 shrink-0">
+                      <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-white border border-black/15 shrink-0">
                         {resolution.source === 'community-fix' ? 'Fix Pilote' : 'Forum'}
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-700 line-clamp-2">{resolution.fix}</p>
+                    <p className="text-[14px] text-zinc-700 line-clamp-2">{resolution.fix}</p>
                     <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="text-[10px] text-zinc-500">
+                      <span className="text-[13px] text-zinc-500">
                         Par @{resolution.author}
                         {resolution.brand ? ` • ${resolution.brand}` : ''}
                       </span>
-                      <span className="text-[10px] font-bold text-black inline-flex items-center gap-1 shrink-0">
+                      <span className="text-[13px] font-bold text-black inline-flex items-center gap-1 shrink-0">
                         <span>Voir le post, commentaires &amp; notes</span>
                         <ArrowRight className="w-3 h-3" />
                       </span>
@@ -2018,7 +2018,7 @@ export function TroubleshootWizard({
                       setResolutionsVersion((v) => v + 1);
                       setTimeout(() => setNewFixSaved(false), 3000);
                     }}
-                    className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[11px] uppercase tracking-wider hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+                    className="px-4 py-2 rounded-xl bg-black text-white font-bold text-[14px] hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
                   >
                     Enregistrer
                   </button>
@@ -2036,20 +2036,20 @@ export function TroubleshootWizard({
       {showRightPopup && (
         <aside
           onClick={(e) => e.stopPropagation()}
-          className="lg:col-span-4 bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 shadow-2xl space-y-3 animate-in fade-in slide-in-from-right-3 duration-200 max-h-[88vh] overflow-y-auto"
+          className="lg:col-span-4 bg-white border-[1.5px] border-dashed border-black rounded-3xl p-5 space-y-3 animate-in fade-in slide-in-from-right-3 duration-200 max-h-[88vh] overflow-y-auto"
         >
           <div className="flex items-center justify-between gap-2 pb-2.5 border-b-[1.5px] border-dashed border-black/30">
-            <span className="text-[11px] font-mono uppercase font-bold tracking-wider text-black flex items-center gap-1.5">
+            <span className="text-[14px] font-mono font-bold text-black flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Résultats en direct</span>
             </span>
-            <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-black text-white font-bold">
+            <span className="text-[13px] font-mono px-2.5 py-0.5 rounded-full bg-black text-white font-bold">
               {liveResultsList.length}
             </span>
           </div>
 
           {rankedResolutions.length > 0 && (
-            <div className="text-[10px] font-mono text-emerald-700 font-bold">
+            <div className="text-[13px] font-mono text-emerald-700 font-bold">
               + {rankedResolutions.length} retours communauté indexés
             </div>
           )}
@@ -2057,7 +2057,7 @@ export function TroubleshootWizard({
           {liveResultsList.length === 0 ? (
             <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-600 space-y-1.5">
               <div className="font-bold text-black">0 résultat correspondant</div>
-              <p className="text-[11px] leading-relaxed">
+              <p className="text-[14px] leading-relaxed">
                 Utilisez les options <strong>Résoudre avec l’IA</strong> ou <strong>Envoyer un post sur le forum</strong> dans la fenêtre centrale.
               </p>
             </div>
@@ -2069,14 +2069,14 @@ export function TroubleshootWizard({
                   href={`/forum/post/?id=${encodeURIComponent(symptom.id)}${selectedMotor ? `&motor=${encodeURIComponent(selectedMotor.model)}` : ''}${selectedEscLabel ? `&esc=${encodeURIComponent(selectedEscLabel)}` : ''}&source=${encodeURIComponent(rootCauseChain.blockedStage)}`}
                   className={`group w-full p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
                     idx === 0
-                      ? 'border-zinc-900 bg-zinc-50/80 hover:bg-white shadow-xs'
+                      ? 'border-zinc-900 bg-zinc-50/80 hover:bg-white'
                       : 'border-zinc-200/80 hover:border-black bg-white'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {idx === 0 && (
-                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#ededed] border border-black/20 text-black font-bold">
+                        <span className="text-[13px] font-mono px-1.5 py-0.5 rounded bg-[#ededed] border border-black/20 text-black font-bold">
                           #1
                         </span>
                       )}
@@ -2084,11 +2084,11 @@ export function TroubleshootWizard({
                         {symptom.title}
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-500 opacity-75 group-hover:opacity-100 mt-1 line-clamp-2 transition-opacity">
+                    <p className="text-[14px] text-zinc-500 opacity-75 group-hover:opacity-100 mt-1 line-clamp-2 transition-opacity">
                       {symptom.description}
                     </p>
                     {matchReasons.length > 0 && (
-                      <div className="text-[10px] font-mono text-emerald-700 opacity-70 group-hover:opacity-100 mt-1 transition-opacity">
+                      <div className="text-[13px] font-mono text-emerald-700 opacity-70 group-hover:opacity-100 mt-1 transition-opacity">
                         {matchReasons.join(' • ')}
                       </div>
                     )}
@@ -2105,7 +2105,7 @@ export function TroubleshootWizard({
       {hoverPreview && (
         <div
           style={{ left: hoverPreview.x, top: hoverPreview.y }}
-          className="fixed z-[120] pointer-events-none bg-white border-[1.5px] border-dashed border-black rounded-2xl p-3 shadow-2xl w-48 animate-in fade-in zoom-in-95 duration-100"
+          className="fixed z-[120] pointer-events-none bg-white border-[1.5px] border-dashed border-black rounded-2xl p-3 w-48 animate-in fade-in zoom-in-95 duration-100"
         >
           <div className="w-full h-36 bg-zinc-50 rounded-xl border border-zinc-200 flex items-center justify-center p-2 overflow-hidden">
             <img
@@ -2114,7 +2114,7 @@ export function TroubleshootWizard({
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="mt-2 text-[11px] font-bold text-black text-center leading-snug line-clamp-2">
+          <div className="mt-2 text-[14px] font-bold text-black text-center leading-snug line-clamp-2">
             {hoverPreview.label}
           </div>
         </div>

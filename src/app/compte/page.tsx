@@ -26,6 +26,7 @@ import {
   Search,
   Zap,
 } from 'lucide-react';
+import { BOUTON } from '@/components/formes';
 import { EcosystemTopNav } from '@/components/EcosystemTopNav';
 import { EcosystemAuthModal } from '@/components/EcosystemAuthModal';
 import { DetailedFixReportModal } from '@/components/DetailedFixReportModal';
@@ -134,129 +135,75 @@ export default function PilotAccountPage() {
   return (
     <div className="min-h-screen bg-fond text-black flex flex-col font-sans selection:bg-black selection:text-white">
       {/* Barre de navigation style Multi-Motors */}
-      <header className="sticky top-0 bg-white/95 backdrop-blur-md border-b-2 border-black z-30">
+      <header className="sticky top-0 bg-fond border-b-2 border-dashed border-trait z-30">
         <EcosystemTopNav activeTab="account" />
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <main className="flex-1 max-w-[1432px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-20">
         
-        {/* En-tête de la Page de Compte */}
-        <div className="mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-zinc-200">
+        <div className="mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="px-2 py-0.5 rounded-[6px] bg-gris text-black font-mono text-[10px] font-black uppercase tracking-wider">
-                  SSO Écosystème
-                </span>
-                <span className="text-xs font-mono text-zinc-500 font-semibold uppercase">
-                  7 Sites Connectés
-                </span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-mono font-black uppercase tracking-tight text-black">
-                Compte Pilote & Paliers d Atelier
-              </h1>
-              <p className="text-sm text-zinc-600 mt-1 max-w-2xl font-normal">
-                Identité unique mutualisée sur tout l écosystème FPV. Gagnez de l XP à chaque panne résolue, débloquez des badges et accédez aux codes promos partenaires exclusifs.
+              <h1 className="text-[42px] sm:text-6xl font-bold leading-none tracking-[-0.03em]">Mon compte</h1>
+              <p className="mt-4 max-w-[46ch] text-lg leading-snug">
+                Chaque panne que tu aides à résoudre te fait monter en niveau.
               </p>
             </div>
-
-            {/* Actions rapides */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setReportModalOpen(true)}
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-black text-white hover:bg-zinc-800 font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
-              >
-                <PlusCircle className="w-4 h-4 text-amber-400" />
-                <span>Nouveau Rapport (+150 XP)</span>
-              </button>
-            </div>
+            <button type="button" onClick={() => setReportModalOpen(true)} className={BOUTON}>
+              Raconter une panne
+            </button>
           </div>
-
-          {/* Navigation par Onglets Piliers Style Multi-Motors */}
-          <div className="flex items-center gap-1.5 sm:gap-2 mt-4 overflow-x-auto pb-1 scrollbar-none p-1 bg-zinc-100/80 rounded-2xl border border-zinc-200">
-            <button
-              onClick={() => setActiveTab('profile')}
-              className={`h-8.5 px-3.5 rounded-[11px] font-mono text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === 'profile'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white/80 border border-transparent text-zinc-700 hover:border-black hover:text-black hover:bg-white'
-              }`}
-            >
-              Vue d ensemble
-            </button>
-            <button
-              onClick={() => setActiveTab('levels')}
-              className={`h-8.5 px-3.5 rounded-[11px] font-mono text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === 'levels'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white/80 border border-transparent text-zinc-700 hover:border-black hover:text-black hover:bg-white'
-              }`}
-            >
-              1000 Niveaux XP
-            </button>
-            <button
-              onClick={() => setActiveTab('badges')}
-              className={`h-8.5 px-3.5 rounded-[11px] font-mono text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === 'badges'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white/80 border border-transparent text-zinc-700 hover:border-black hover:text-black hover:bg-white'
-              }`}
-            >
-              12 Badges ({pilot?.unlockedBadges?.length || 1}/12)
-            </button>
-            <button
-              onClick={() => setActiveTab('rewards')}
-              className={`h-8.5 px-3.5 rounded-[11px] font-mono text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === 'rewards'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white/80 border border-transparent text-zinc-700 hover:border-black hover:text-black hover:bg-white'
-              }`}
-            >
-              Codes Réductions
-            </button>
-            <button
-              onClick={() => setActiveTab('reports')}
-              className={`h-8.5 px-3.5 rounded-[11px] font-mono text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === 'reports'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white/80 border border-transparent text-zinc-700 hover:border-black hover:text-black hover:bg-white'
-              }`}
-            >
-              Rapports ({pilot?.historyReports?.length || 0})
-            </button>
-            <button
-              onClick={() => setActiveTab('ecosystem')}
-              className={`h-8.5 px-3.5 rounded-[11px] font-mono text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === 'ecosystem'
-                  ? 'bg-black text-white shadow-sm'
-                  : 'bg-white/80 border border-transparent text-zinc-700 hover:border-black hover:text-black hover:bg-white'
-              }`}
-            >
-              7 Sites SSO
-            </button>
+          <div className="mt-8 -mx-1 flex flex-wrap gap-1.5 border-b-2 border-dashed border-trait pb-4" role="group" aria-label="Parties du compte">
+            {([
+              ['profile', 'Vue d’ensemble'],
+              ['levels', 'Niveaux'],
+              ['badges', `Badges, ${pilot?.unlockedBadges?.length || 1} sur 12`],
+              ['rewards', 'Codes de réduction'],
+              ['reports', `Rapports, ${pilot?.historyReports?.length || 0}`],
+              ['ecosystem', 'Sites reliés'],
+            ] as const).map(([id, texte]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={activeTab === id}
+                onClick={() => setActiveTab(id)}
+                className={`min-h-10 px-3 border-2 rounded-[15px] text-[15px] font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                  activeTab === id ? 'border-black' : 'border-transparent hover:border-dashed hover:border-trait'
+                }`}
+              >
+                {texte}
+              </button>
+            ))}
           </div>
         </div>
 
         {/* CONTENU SELON ONGLET */}
         
         {/* ================= 1. VUE D'ENSEMBLE DU PROFIL ================= */}
-        {activeTab === 'profile' && (
+        {activeTab === 'profile' && !pilot?.isLoggedIn && (
+          <div className="grid gap-4 justify-items-start rounded-xl bg-bloc p-7 sm:p-12">
+            <h2 className="text-3xl sm:text-4xl font-bold leading-tight tracking-[-0.02em]">Crée ton profil de pilote.</h2>
+            <p className="max-w-[52ch] text-lg leading-snug">Il garde tes pannes, ton niveau et tes codes, dans ce navigateur.</p>
+            <button type="button" onClick={() => setAuthModalOpen(true)} className={BOUTON}>Créer mon profil</button>
+          </div>
+        )}
+
+        {activeTab === 'profile' && pilot?.isLoggedIn && (
           <div className="space-y-6">
             {/* Carte Pilote Principale */}
-            <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-zinc-200">
                 <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-black text-white border-2 border-black flex items-center justify-center font-mono font-black text-2xl sm:text-3xl shadow-sm">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-black text-white border-2 border-black flex items-center justify-center font-mono font-black text-2xl sm:text-3xl">
                     {pilot?.callsign ? pilot.callsign.charAt(0).toUpperCase() : 'P'}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h2 className="text-xl sm:text-2xl font-mono font-black uppercase text-black tracking-tight">
+                      <h2 className="text-xl sm:text-2xl font-mono font-black text-black">
                         {pilot?.callsign || 'PILOTE_ANONYME'}
                       </h2>
-                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-mono text-[10px] font-black uppercase">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-mono text-[13px] font-black ">
                         Niveau {pilot?.level || 1}
                       </span>
                     </div>
@@ -264,10 +211,10 @@ export default function PilotAccountPage() {
                       {pilot?.email || 'Non connecté'} • {pilot?.role || 'Pilote FPV'}
                     </p>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 text-[14px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                         <CheckCircle2 className="w-3 h-3 text-emerald-600" /> SSO Actif
                       </span>
-                      <span className="text-[11px] font-mono text-zinc-400">
+                      <span className="text-[14px] font-mono text-zinc-400">
                         Membre depuis {pilot?.createdAt || 'Novembre 2026'}
                       </span>
                     </div>
@@ -278,7 +225,7 @@ export default function PilotAccountPage() {
                   <button
                     type="button"
                     onClick={() => setAuthModalOpen(true)}
-                    className="h-10 px-5 rounded-xl bg-gris text-black hover:bg-rose-300 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="h-10 px-5 rounded-xl bg-gris text-black hover:bg-rose-300 font-mono text-xs font-bold transition-colors cursor-pointer"
                   >
                     Se connecter / Créer un compte
                   </button>
@@ -289,7 +236,7 @@ export default function PilotAccountPage() {
               <div className="py-6 border-b border-zinc-200">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold uppercase text-black">
+                    <span className="font-mono text-xs font-bold text-black">
                       Rang actuel : <span className="text-red-600">{pilot?.levelTitle}</span>
                     </span>
                   </div>
@@ -306,7 +253,7 @@ export default function PilotAccountPage() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between mt-2 text-[11px] font-mono text-zinc-500">
+                <div className="flex items-center justify-between mt-2 text-[14px] font-mono text-zinc-500">
                   <span>{currentLevelInfo.minXp} XP</span>
                   {nextLevelInfo ? (
                     <span className="text-black font-semibold">
@@ -322,49 +269,49 @@ export default function PilotAccountPage() {
               {/* 4 Métriques Clés */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-6">
                 <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase font-semibold">
+                  <div className="text-[13px] font-mono text-zinc-500 font-semibold">
                     XP Général
                   </div>
                   <div className="text-2xl font-mono font-black text-black mt-1">
                     {pilot?.xp || 0}
                   </div>
-                  <div className="text-[10px] text-zinc-400 mt-1 font-mono">
+                  <div className="text-[13px] text-zinc-400 mt-1 font-mono">
                     Points cumulés 7 sites
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase font-semibold">
+                  <div className="text-[13px] font-mono text-zinc-500 font-semibold">
                     Avis & Reviews
                   </div>
                   <div className="text-2xl font-mono font-black text-black mt-1">
                     {pilot?.reviewsCount || pilot?.activityMetrics?.reviewsCount || 2}
                   </div>
-                  <div className="text-[10px] text-zinc-400 mt-1 font-mono">
+                  <div className="text-[13px] text-zinc-400 mt-1 font-mono">
                     Multi-Motors & Pièces
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase font-semibold">
+                  <div className="text-[13px] font-mono text-zinc-500 font-semibold">
                     Pannes Résolues
                   </div>
                   <div className="text-2xl font-mono font-black text-black mt-1">
                     {pilot?.fixesResolvedCount || 0}
                   </div>
-                  <div className="text-[10px] text-zinc-400 mt-1 font-mono">
+                  <div className="text-[13px] text-zinc-400 mt-1 font-mono">
                     FixMyDrone Atelier
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase font-semibold">
+                  <div className="text-[13px] font-mono text-zinc-500 font-semibold">
                     Votes & Entraide
                   </div>
                   <div className="text-2xl font-mono font-black text-black mt-1">
                     {pilot?.communityHelpfulVotes || 0}
                   </div>
-                  <div className="text-[10px] text-zinc-400 mt-1 font-mono">
+                  <div className="text-[13px] text-zinc-400 mt-1 font-mono">
                     Communauté aidée
                   </div>
                 </div>
@@ -372,17 +319,17 @@ export default function PilotAccountPage() {
             </div>
 
             {/* ENCART : NIVEAUX PAR SITE & SPÉCIALITÉS D'ATELIER */}
-            <div className="bg-white rounded-2xl border-2 border-black p-6 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-zinc-200">
                 <div>
-                  <h3 className="text-base font-mono font-black uppercase text-black flex items-center gap-2">
-                    <span>Vos 7 Niveaux de Spécialités d Atelier</span>
-                    <span className="px-2 py-0.5 rounded bg-gris text-black text-[10px] font-bold">
+                  <h3 className="text-base font-mono font-black text-black flex items-center gap-2">
+                    <span>Vos 7 Niveaux de Spécialités d’Atelier</span>
+                    <span className="px-2 py-0.5 rounded bg-gris text-black text-[13px] font-bold">
                       Multi-Axes
                     </span>
                   </h3>
                   <p className="text-xs text-zinc-600 mt-0.5 font-normal">
-                    Chaque site possède son propre niveau et ses titres d atelier selon vos actions (avis sur Multi-Motors, résolutions sur FixMyDrone, tuning sur MakeMyQuad...).
+                    Chaque site possède son propre niveau et ses titres d’atelier selon vos actions (avis sur Multi-Motors, résolutions sur FixMyDrone, tuning sur MakeMyQuad...).
                   </p>
                 </div>
                 <button
@@ -426,21 +373,21 @@ export default function PilotAccountPage() {
                               {spec.name}
                             </span>
                           </div>
-                          <span className="px-1.5 py-0.5 rounded bg-black text-white font-mono text-[9px] font-bold">
+                          <span className="px-1.5 py-0.5 rounded bg-black text-white font-mono text-[13px] font-bold">
                             Niv. {specInfo.level}
                           </span>
                         </div>
 
-                        <div className="font-mono text-[11px] font-bold text-zinc-800 line-clamp-1 mb-1">
+                        <div className="font-mono text-[14px] font-bold text-zinc-800 line-clamp-1 mb-1">
                           {specInfo.title}
                         </div>
-                        <p className="text-[10px] font-mono text-zinc-500 line-clamp-1">
+                        <p className="text-[13px] font-mono text-zinc-500 line-clamp-1">
                           {spec.discipline}
                         </p>
                       </div>
 
                       <div className="mt-2.5 pt-2 border-t border-zinc-200">
-                        <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mb-1">
+                        <div className="flex items-center justify-between text-[13px] font-mono text-zinc-500 mb-1">
                           <span>{siteXp} XP</span>
                           <span>{specInfo.maxXp} XP</span>
                         </div>
@@ -458,14 +405,14 @@ export default function PilotAccountPage() {
             </div>
 
             {/* Badges débloqués */}
-            <div className="bg-white rounded-2xl border-2 border-black p-6 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-base font-mono font-black uppercase text-black">
+                  <h3 className="text-base font-mono font-black text-black">
                     Badges & Distinctions ({pilot?.unlockedBadges?.length || 0}/12)
                   </h3>
                   <span className="text-xs font-mono text-zinc-500">
-                    Distinction publique sur le forum et l écosystème
+                    Distinction publique sur le forum et l’écosystème
                   </span>
                 </div>
                 <button
@@ -486,10 +433,10 @@ export default function PilotAccountPage() {
                     >
                       <div className="text-2xl shrink-0">{badge.icon}</div>
                       <div>
-                        <div className="font-mono text-xs font-bold text-black uppercase">
+                        <div className="font-mono text-xs font-bold text-black ">
                           {badge.name}
                         </div>
-                        <p className="text-[11px] text-zinc-600 mt-0.5">
+                        <p className="text-[14px] text-zinc-600 mt-0.5">
                           {badge.description}
                         </p>
                       </div>
@@ -497,16 +444,16 @@ export default function PilotAccountPage() {
                   ))
                 ) : (
                   <div className="col-span-full text-center py-6 text-zinc-400 font-mono text-xs">
-                    Aucun badge débloqué pour le moment. Rédigez un rapport d atelier pour débloquer votre premier badge !
+                    Aucun badge débloqué pour le moment. Rédigez un rapport d’atelier pour débloquer votre premier badge !
                   </div>
                 )}
               </div>
             </div>
 
             {/* Aperçu rapide des 7 sites mutualisés */}
-            <div className="bg-white rounded-2xl border-2 border-black p-6 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-base font-mono font-black uppercase text-black">
+                <h3 className="text-base font-mono font-black text-black">
                   Compte Mutualisé Écosystème Quad
                 </h3>
                 <button
@@ -526,14 +473,14 @@ export default function PilotAccountPage() {
                     className="p-2.5 rounded-xl border border-zinc-200 bg-zinc-50 text-center flex flex-col justify-between"
                   >
                     <div>
-                      <div className="text-[10px] font-mono font-bold text-black truncate">
+                      <div className="text-[13px] font-mono font-bold text-black truncate">
                         {site.name}
                       </div>
-                      <span className="text-[8px] font-mono text-zinc-500 block truncate">
+                      <span className="text-[13px] font-mono text-zinc-500 block truncate">
                         {site.domain}
                       </span>
                     </div>
-                    <span className="mt-2 text-[8px] font-mono font-bold text-emerald-700 bg-emerald-100 rounded py-0.5 px-1 inline-block">
+                    <span className="mt-2 text-[13px] font-mono font-bold text-emerald-700 bg-emerald-100 rounded py-0.5 px-1 inline-block">
                       Connecté (SSO)
                     </span>
                   </div>
@@ -592,14 +539,14 @@ export default function PilotAccountPage() {
           return (
             <div className="space-y-6">
               {/* Barre de Bascule Supérieure : Vue Globale 1000 vs 7 Spécialités d'Atelier */}
-              <div className="bg-white rounded-2xl border-2 border-black p-3 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <div className="grid grid-cols-2 gap-2 flex-1">
                   <button
                     type="button"
                     onClick={() => setLevelViewMode('global')}
-                    className={`px-4 py-2.5 rounded-xl font-mono text-xs font-black uppercase transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`px-4 py-2.5 rounded-xl font-mono text-xs font-black  transition-all flex items-center justify-center gap-2 cursor-pointer ${
                       levelViewMode === 'global'
-                        ? 'bg-black text-white shadow-sm'
+                        ? 'bg-black text-white'
                         : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
                     }`}
                   >
@@ -609,9 +556,9 @@ export default function PilotAccountPage() {
                   <button
                     type="button"
                     onClick={() => setLevelViewMode('specialties')}
-                    className={`px-4 py-2.5 rounded-xl font-mono text-xs font-black uppercase transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`px-4 py-2.5 rounded-xl font-mono text-xs font-black  transition-all flex items-center justify-center gap-2 cursor-pointer ${
                       levelViewMode === 'specialties'
-                        ? 'bg-black text-white shadow-sm'
+                        ? 'bg-black text-white'
                         : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
                     }`}
                   >
@@ -622,7 +569,7 @@ export default function PilotAccountPage() {
 
                 <div className="flex items-center justify-between sm:justify-end gap-3 px-2">
                   <div className="text-right">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase block">Total Écosystème</span>
+                    <span className="text-[13px] font-mono text-zinc-500 block">Total Écosystème</span>
                     <span className="font-mono text-xs font-black text-black">
                       {pilot?.xp?.toLocaleString('fr-FR') || 0} XP
                     </span>
@@ -637,27 +584,27 @@ export default function PilotAccountPage() {
               {levelViewMode === 'specialties' && (
                 <div className="space-y-6">
                   {/* Carte d'Explication de la Gamification Multi-Axes */}
-                  <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
+                  <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-200">
                       <div>
                         <div className="flex items-center gap-2 mb-1.5">
-                          <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[10px] font-black uppercase tracking-wider">
+                          <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[13px] font-black ">
                             Gamification Multi-Axes & Multi-Sites
                           </span>
-                          <span className="text-xs font-mono text-red-600 font-bold uppercase">
+                          <span className="text-xs font-mono text-red-600 font-bold ">
                             7 Arbres Dédiés
                           </span>
                         </div>
-                        <h2 className="text-xl sm:text-2xl font-mono font-black uppercase text-black">
-                          Spécialités d Atelier : Chaque Action Compte
+                        <h2 className="text-xl sm:text-2xl font-mono font-black text-black">
+                          Spécialités d’Atelier : Chaque Action Compte
                         </h2>
                         <p className="text-xs text-zinc-600 font-normal mt-1 max-w-2xl">
-                          Chaque site partenaire possède son propre arbre de titres d atelier. Par exemple, rédiger des avis et des bancs d essai sur <strong>Multi-Motors.fr</strong> augmente votre rang de <em>Chroniqueur Moteurs</em>, tandis que résoudre des pannes sur <strong>FixMyDrone.fr</strong> affine votre statut d <em>Urgentiste de Bando</em>. <strong>Tous vos gains d XP alimentent simultanément votre Niveau Général Global !</strong>
+                          Chaque site partenaire possède son propre arbre de titres d’atelier. Par exemple, rédiger des avis et des bancs d’essai sur <strong>Multi-Motors.fr</strong> augmente votre rang de <em>Chroniqueur Moteurs</em>, tandis que résoudre des pannes sur <strong>FixMyDrone.fr</strong> affine votre statut d <em>Urgentiste de Bando</em>. <strong>Tous vos gains d XP alimentent simultanément votre Niveau Général Global !</strong>
                         </p>
                       </div>
 
                       <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-300 shrink-0">
-                        <span className="text-[10px] font-mono text-zinc-500 uppercase block mb-1">Activité Actuelle Multi-Motors</span>
+                        <span className="text-[13px] font-mono text-zinc-500 block mb-1">Activité Actuelle Multi-Motors</span>
                         <div className="flex items-center gap-2 font-mono font-black text-sm text-black">
                           <span>⭐</span>
                           <span>{pilot?.activityMetrics?.reviewsCount || pilot?.reviewsCount || 0} avis déposés</span>
@@ -668,10 +615,10 @@ export default function PilotAccountPage() {
                     {/* Sélecteur des 7 Sites Partenaires */}
                     <div className="mt-6 mb-6">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-xs font-bold uppercase text-black">
-                          Sélectionnez une discipline d atelier :
+                        <span className="font-mono text-xs font-bold text-black">
+                          Sélectionnez une discipline d’atelier :
                         </span>
-                        <span className="text-[11px] font-mono text-zinc-500">
+                        <span className="text-[14px] font-mono text-zinc-500">
                           7 expertises indépendantes et synchronisées
                         </span>
                       </div>
@@ -695,7 +642,7 @@ export default function PilotAccountPage() {
                               onClick={() => setSelectedSpecialtyId(spec.id)}
                               className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
                                 isSelected
-                                  ? 'border-black bg-black text-white shadow-sm'
+                                  ? 'border-black bg-black text-white'
                                   : 'border-zinc-200 bg-white hover:border-black text-zinc-800'
                               }`}
                             >
@@ -703,7 +650,7 @@ export default function PilotAccountPage() {
                                 <div className="flex items-center justify-between mb-2">
                                   <span className="text-xl">{spec.icon}</span>
                                   <span
-                                    className={`font-mono text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${
+                                    className={`font-mono text-[13px] font-black  px-1.5 py-0.5 rounded ${
                                       isSelected ? 'bg-zinc-800 text-white' : 'bg-zinc-100 text-zinc-700'
                                     }`}
                                   >
@@ -714,7 +661,7 @@ export default function PilotAccountPage() {
                                   {spec.name}
                                 </div>
                                 <span
-                                  className={`text-[9px] font-mono block mt-0.5 truncate ${
+                                  className={`text-[13px] font-mono block mt-0.5 truncate ${
                                     isSelected ? 'text-zinc-300' : 'text-zinc-500'
                                   }`}
                                 >
@@ -724,7 +671,7 @@ export default function PilotAccountPage() {
 
                               <div className="mt-3 pt-2 border-t border-zinc-200/40">
                                 <span
-                                  className={`text-[9px] font-mono font-bold block ${
+                                  className={`text-[13px] font-mono font-bold block ${
                                     isSelected ? 'text-emerald-400' : 'text-zinc-700'
                                   }`}
                                 >
@@ -741,19 +688,19 @@ export default function PilotAccountPage() {
                     <div className="p-6 rounded-2xl bg-zinc-50 border-2 border-black">
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-zinc-200">
                         <div className="flex items-start gap-4">
-                          <div className="w-16 h-16 rounded-2xl bg-white border-2 border-black flex items-center justify-center text-3xl shadow-sm shrink-0">
+                          <div className="w-16 h-16 rounded-2xl bg-white border-2 border-black flex items-center justify-center text-3xl shrink-0">
                             {activeSpecialtyConfig.icon}
                           </div>
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-black uppercase text-red-600">
+                              <span className="font-mono text-xs font-black text-red-600">
                                 {activeSpecialtyConfig.domain}
                               </span>
-                              <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[10px] font-black uppercase">
+                              <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[13px] font-black ">
                                 Niveau {activeSpecialtyInfo.level}
                               </span>
                             </div>
-                            <h3 className="text-lg sm:text-xl font-mono font-black uppercase text-black mt-0.5">
+                            <h3 className="text-lg sm:text-xl font-mono font-black text-black mt-0.5">
                               {activeSpecialtyInfo.title}
                             </h3>
                             <p className="text-xs font-mono text-zinc-600 mt-1">
@@ -777,7 +724,7 @@ export default function PilotAccountPage() {
                               style={{ width: `${activeSpecialtyInfo.progressPercent}%` }}
                             />
                           </div>
-                          <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                          <div className="flex items-center justify-between text-[14px] font-mono text-zinc-500">
                             <span>{activeSpecialtyInfo.currentXp} XP</span>
                             <span>{activeSpecialtyInfo.maxXp} XP</span>
                           </div>
@@ -794,11 +741,11 @@ export default function PilotAccountPage() {
                       <div className="mt-6 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                         <div className="text-xs font-mono text-zinc-600">
                           {selectedSpecialtyId === 'multi-motors' ? (
-                            <span>💡 Rédigez un avis ou soumettez un relevé de banc d essai pour progresser sur Multi-Motors.fr et sur votre niveau général.</span>
+                            <span>💡 Rédigez un avis ou soumettez un relevé de banc d’essai pour progresser sur Multi-Motors.fr et sur votre niveau général.</span>
                           ) : selectedSpecialtyId === 'fixmydrone' ? (
-                            <span>💡 Rédigez une fiche de dépannage détaillée après avoir résolu une panne pour progresser dans l ordre des réparateurs.</span>
+                            <span>💡 Rédigez une fiche de dépannage détaillée après avoir résolu une panne pour progresser dans l’ordre des réparateurs.</span>
                           ) : (
-                            <span>💡 Partagez vos réglages, configurations et retours d expérience sur {activeSpecialtyConfig.name}.</span>
+                            <span>💡 Partagez vos réglages, configurations et retours d’expérience sur {activeSpecialtyConfig.name}.</span>
                           )}
                         </div>
 
@@ -807,7 +754,7 @@ export default function PilotAccountPage() {
                             <button
                               type="button"
                               onClick={() => handleCreditActivity('multi-motors', 'review', 45)}
-                              className="h-9 px-4 rounded-xl bg-gris hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                              className="h-9 px-4 rounded-xl bg-gris hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                             >
                               <span>⭐</span>
                               <span>Déposer un avis Multi-Motors (+45 XP)</span>
@@ -818,7 +765,7 @@ export default function PilotAccountPage() {
                             <button
                               type="button"
                               onClick={() => setReportModalOpen(true)}
-                              className="h-9 px-4 rounded-xl bg-gris hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                              className="h-9 px-4 rounded-xl bg-gris hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                             >
                               <span>🩺</span>
                               <span>Rédiger un rapport de panne (+150 XP)</span>
@@ -829,7 +776,7 @@ export default function PilotAccountPage() {
                             <button
                               type="button"
                               onClick={() => handleCreditActivity(selectedSpecialtyId, 'action', 35)}
-                              className="h-9 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                              className="h-9 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
                             >
                               <span>⚡</span>
                               <span>Valider une action (+35 XP)</span>
@@ -851,10 +798,10 @@ export default function PilotAccountPage() {
                       {/* Échelle d'Évolution des Titres d'Atelier pour cette Spécialité */}
                       <div className="mt-8">
                         <div className="flex items-center justify-between mb-4">
-                          <h4 className="font-mono text-xs font-black uppercase text-black">
-                            Paliers & Titres d Atelier : {activeSpecialtyConfig.name}
+                          <h4 className="font-mono text-xs font-black text-black">
+                            Paliers & Titres d’Atelier : {activeSpecialtyConfig.name}
                           </h4>
-                          <span className="text-[11px] font-mono text-zinc-500">
+                          <span className="text-[14px] font-mono text-zinc-500">
                             Progression de niveau 1 à 1000
                           </span>
                         </div>
@@ -874,7 +821,7 @@ export default function PilotAccountPage() {
                                 key={lvl}
                                 className={`p-3.5 rounded-xl border transition-all flex items-start gap-3 ${
                                   isReached
-                                    ? 'bg-white border-black shadow-sm'
+                                    ? 'bg-white border-black'
                                     : 'bg-zinc-100/70 border-zinc-200 opacity-70'
                                 }`}
                               >
@@ -891,12 +838,12 @@ export default function PilotAccountPage() {
                                       {milestoneTitle}
                                     </span>
                                     {isCurrentMilestone && (
-                                      <span className="px-1.5 py-0.2 rounded bg-gris text-black font-mono text-[8px] font-black uppercase">
+                                      <span className="px-1.5 py-0.2 rounded bg-gris text-black font-mono text-[13px] font-black ">
                                         Actuel
                                       </span>
                                     )}
                                   </div>
-                                  <span className="text-[10px] font-mono text-zinc-500 block mt-0.5">
+                                  <span className="text-[13px] font-mono text-zinc-500 block mt-0.5">
                                     Niveau {lvl} • {isReached ? 'Débloqué' : 'Verrouillé'}
                                   </span>
                                 </div>
@@ -919,22 +866,22 @@ export default function PilotAccountPage() {
 
               {/* ================= CONDITION : VUE GLOBALE 1000 NIVEAUX (AVEC 12 ORDRES DE PRESTIGE) ================= */}
               {levelViewMode === 'global' && (
-                <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
+                <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-zinc-200">
                   <div>
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[10px] font-black uppercase tracking-wider">
+                      <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[13px] font-black ">
                         1 000 Niveaux Déployés
                       </span>
-                      <span className="text-xs font-mono text-zinc-500 font-bold uppercase">
+                      <span className="text-xs font-mono text-zinc-500 font-bold ">
                         12 Ordres Majeurs de Prestige
                       </span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-mono font-black uppercase text-black">
-                      La Voie de l Atelier : Progression vers le Niveau 1000
+                    <h2 className="text-xl sm:text-2xl font-mono font-black text-black">
+                      La Voie de l’Atelier : Progression vers le Niveau 1000
                     </h2>
                     <p className="text-xs text-zinc-600 font-normal mt-1 max-w-2xl">
-                      Chaque réparation et rapport d atelier vous fait grimper dans la hiérarchie mondiale. Débloquez de nouveaux titres honorifiques, des multiplicateurs d XP et des privilèges exclusifs auprès des constructeurs.
+                      Chaque réparation et rapport d’atelier vous fait grimper dans la hiérarchie mondiale. Débloquez de nouveaux titres honorifiques, des multiplicateurs d XP et des privilèges exclusifs auprès des constructeurs.
                     </p>
                   </div>
 
@@ -945,17 +892,17 @@ export default function PilotAccountPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-xs font-black uppercase text-black">
+                        <span className="font-mono text-xs font-black text-black">
                           {pilot?.levelTitle || 'Rookie Pilote'}
                         </span>
-                        <span className="text-[10px] font-mono text-red-600 font-bold">
+                        <span className="text-[13px] font-mono text-red-600 font-bold">
                           / 1000
                         </span>
                       </div>
-                      <span className="text-[11px] font-mono text-zinc-500 block">
+                      <span className="text-[14px] font-mono text-zinc-500 block">
                         Ordre {currentOrder.romanNumeral} : {currentOrder.name.split('&')[0].trim()}
                       </span>
-                      <span className="text-[10px] font-mono text-emerald-700 font-bold">
+                      <span className="text-[13px] font-mono text-emerald-700 font-bold">
                         Multiplicateur XP : x{(1 + ((pilot?.level || 1) - 1) * 0.005).toFixed(2)}
                       </span>
                     </div>
@@ -965,10 +912,10 @@ export default function PilotAccountPage() {
                 {/* Sélecteur des 12 Ordres de Prestige */}
                 <div className="mt-6 mb-6">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-xs font-bold uppercase text-black">
-                      Les 12 Ordres Majeurs de l Écosystème :
+                    <span className="font-mono text-xs font-bold text-black">
+                      Les 12 Ordres Majeurs de l’Écosystème :
                     </span>
-                    <span className="text-[11px] font-mono text-zinc-500">
+                    <span className="text-[14px] font-mono text-zinc-500">
                       Cliquez sur un ordre pour explorer ses paliers
                     </span>
                   </div>
@@ -989,7 +936,7 @@ export default function PilotAccountPage() {
                           }}
                           className={`p-2.5 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
                             isSelected
-                              ? 'border-black bg-black text-white shadow-sm'
+                              ? 'border-black bg-black text-white'
                               : isCurrentOrder
                               ? 'border-red-600 bg-red-50/50 text-black'
                               : 'border-zinc-200 bg-white hover:border-black text-zinc-800'
@@ -998,7 +945,7 @@ export default function PilotAccountPage() {
                           <div className="flex items-center justify-between">
                             <span className="text-base">{ord.icon}</span>
                             <span
-                              className={`font-mono text-[10px] font-black uppercase px-1.5 py-0.5 rounded ${
+                              className={`font-mono text-[13px] font-black  px-1.5 py-0.5 rounded ${
                                 isSelected ? 'bg-zinc-800 text-white' : 'bg-zinc-100 text-zinc-700'
                               }`}
                             >
@@ -1010,7 +957,7 @@ export default function PilotAccountPage() {
                               {ord.name.split('&')[0].trim()}
                             </div>
                             <span
-                              className={`text-[10px] font-mono block mt-0.5 ${
+                              className={`text-[13px] font-mono block mt-0.5 ${
                                 isSelected ? 'text-zinc-300' : 'text-zinc-500'
                               }`}
                             >
@@ -1040,7 +987,7 @@ export default function PilotAccountPage() {
                       <button
                         type="button"
                         onClick={() => setLevelSearchInput('')}
-                        className="text-xs font-mono text-zinc-500 hover:text-black font-bold uppercase cursor-pointer"
+                        className="text-xs font-mono text-zinc-500 hover:text-black font-bold cursor-pointer"
                       >
                         Effacer
                       </button>
@@ -1054,7 +1001,7 @@ export default function PilotAccountPage() {
                         setLevelSearchInput('');
                         setSelectedOrderNum(currentOrder.orderNumber);
                       }}
-                      className="h-8 px-2.5 rounded-lg bg-white border border-zinc-300 hover:border-black font-mono text-[11px] font-bold text-black transition-colors cursor-pointer whitespace-nowrap"
+                      className="h-8 px-2.5 rounded-lg bg-white border border-zinc-300 hover:border-black font-mono text-[14px] font-bold text-black transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Mon Niveau ({pilot?.level || 1})
                     </button>
@@ -1063,7 +1010,7 @@ export default function PilotAccountPage() {
                       onClick={() => {
                         setLevelSearchInput('500');
                       }}
-                      className="h-8 px-2.5 rounded-lg bg-white border border-zinc-300 hover:border-black font-mono text-[11px] font-bold text-black transition-colors cursor-pointer whitespace-nowrap"
+                      className="h-8 px-2.5 rounded-lg bg-white border border-zinc-300 hover:border-black font-mono text-[14px] font-bold text-black transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Niveau 500
                     </button>
@@ -1072,7 +1019,7 @@ export default function PilotAccountPage() {
                       onClick={() => {
                         setLevelSearchInput('1000');
                       }}
-                      className="h-8 px-2.5 rounded-lg bg-gris hover:bg-rose-300 font-mono text-[11px] font-bold text-black transition-colors cursor-pointer whitespace-nowrap"
+                      className="h-8 px-2.5 rounded-lg bg-gris hover:bg-rose-300 font-mono text-[14px] font-bold text-black transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Niveau 1000 (Ultime)
                     </button>
@@ -1086,10 +1033,10 @@ export default function PilotAccountPage() {
                       <span className="text-3xl">{activeOrder.icon}</span>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-black uppercase text-red-600">
+                          <span className="font-mono text-xs font-black text-red-600">
                             Ordre {activeOrder.romanNumeral} :
                           </span>
-                          <span className="font-mono text-sm font-black uppercase text-black">
+                          <span className="font-mono text-sm font-black text-black">
                             {activeOrder.name}
                           </span>
                         </div>
@@ -1099,7 +1046,7 @@ export default function PilotAccountPage() {
                       </div>
                     </div>
                     <div className="text-left md:text-right shrink-0">
-                      <span className="text-[10px] font-mono text-zinc-500 uppercase block font-bold">
+                      <span className="text-[13px] font-mono text-zinc-500 block font-bold">
                         Grand Privilège :
                       </span>
                       <span className="text-xs font-mono font-bold text-black">
@@ -1129,7 +1076,7 @@ export default function PilotAccountPage() {
                         key={lvl.level}
                         className={`p-4 rounded-xl border-2 transition-all ${
                           isCurrent
-                            ? 'border-black bg-zinc-50 shadow-md ring-2 ring-black/10'
+                            ? 'border-black bg-zinc-50 ring-2 ring-black/10'
                             : isUnlocked
                             ? 'border-zinc-300 bg-white'
                             : 'border-zinc-200 bg-zinc-50/50 opacity-75'
@@ -1147,25 +1094,25 @@ export default function PilotAccountPage() {
                               }`}
                             >
                               <span className="text-xs font-black">{lvl.level}</span>
-                              <span className="text-[8px] uppercase tracking-tighter opacity-80">Niv</span>
+                              <span className="text-[13px] opacity-80">Niv</span>
                             </div>
                             <div>
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono text-sm font-black uppercase text-black">
+                                <span className="font-mono text-sm font-black text-black">
                                   {lvl.title}
                                 </span>
                                 {isCurrent && (
-                                  <span className="px-2 py-0.5 rounded-full bg-gris text-black font-mono text-[9px] font-black uppercase tracking-wider">
+                                  <span className="px-2 py-0.5 rounded-full bg-gris text-black font-mono text-[13px] font-black ">
                                     Votre Niveau Actuel
                                   </span>
                                 )}
                                 {isUnlocked && !isCurrent && (
-                                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[9px] font-bold">
+                                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[13px] font-bold">
                                     Atteint
                                   </span>
                                 )}
                                 {!isUnlocked && (
-                                  <span className="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-500 font-mono text-[9px] font-semibold flex items-center gap-1">
+                                  <span className="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-500 font-mono text-[13px] font-semibold flex items-center gap-1">
                                     <Lock className="w-2.5 h-2.5" /> Verrouillé
                                   </span>
                                 )}
@@ -1184,7 +1131,7 @@ export default function PilotAccountPage() {
                           </div>
 
                           <div className="text-left sm:text-right shrink-0">
-                            <span className="text-[11px] font-mono text-zinc-600 font-bold">
+                            <span className="text-[14px] font-mono text-zinc-600 font-bold">
                               Multiplicateur : x{(1 + (lvl.level - 1) * 0.005).toFixed(2)}
                             </span>
                           </div>
@@ -1195,7 +1142,7 @@ export default function PilotAccountPage() {
                           {lvl.perks.map((perk, idx) => (
                             <div
                               key={idx}
-                              className="flex items-start gap-2 text-[11px] font-mono text-zinc-700"
+                              className="flex items-start gap-2 text-[14px] font-mono text-zinc-700"
                             >
                               <CheckCircle2
                                 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
@@ -1219,10 +1166,10 @@ export default function PilotAccountPage() {
         {/* ================= 3. BADGES & TROPHÉES D'ATELIER (12 BADGES) ================= */}
         {activeTab === 'badges' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
                 <div>
-                  <h2 className="text-xl font-mono font-black uppercase text-black">
+                  <h2 className="text-xl font-mono font-black text-black">
                     12 Trophées & Badges de Distinction
                   </h2>
                   <p className="text-xs text-zinc-600 font-normal mt-0.5">
@@ -1230,7 +1177,7 @@ export default function PilotAccountPage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-xl bg-black text-white font-mono text-xs font-black uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-xl bg-black text-white font-mono text-xs font-black ">
                     {pilot?.unlockedBadges?.length || 1} / {ALL_PILOT_BADGES.length} Débloqués
                   </span>
                 </div>
@@ -1239,7 +1186,7 @@ export default function PilotAccountPage() {
               {/* Jauge de collection de badges */}
               <div className="mt-4 mb-6 p-4 rounded-xl bg-zinc-50 border border-zinc-200">
                 <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-                  <span className="text-zinc-600 font-bold uppercase">Progression Trophées Atelier</span>
+                  <span className="text-zinc-600 font-bold ">Progression Trophées Atelier</span>
                   <span className="text-black font-black">
                     {Math.round(((pilot?.unlockedBadges?.length || 1) / ALL_PILOT_BADGES.length) * 100)}%
                   </span>
@@ -1259,7 +1206,7 @@ export default function PilotAccountPage() {
                 <button
                   type="button"
                   onClick={() => setBadgeFilter('all')}
-                  className={`h-8 px-3 rounded-lg font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
+                  className={`h-8 px-3 rounded-lg font-mono text-xs font-bold  transition-all cursor-pointer ${
                     badgeFilter === 'all'
                       ? 'bg-black text-white'
                       : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
@@ -1270,7 +1217,7 @@ export default function PilotAccountPage() {
                 <button
                   type="button"
                   onClick={() => setBadgeFilter('unlocked')}
-                  className={`h-8 px-3 rounded-lg font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
+                  className={`h-8 px-3 rounded-lg font-mono text-xs font-bold  transition-all cursor-pointer ${
                     badgeFilter === 'unlocked'
                       ? 'bg-black text-white'
                       : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
@@ -1281,7 +1228,7 @@ export default function PilotAccountPage() {
                 <button
                   type="button"
                   onClick={() => setBadgeFilter('locked')}
-                  className={`h-8 px-3 rounded-lg font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
+                  className={`h-8 px-3 rounded-lg font-mono text-xs font-bold  transition-all cursor-pointer ${
                     badgeFilter === 'locked'
                       ? 'bg-black text-white'
                       : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
@@ -1306,7 +1253,7 @@ export default function PilotAccountPage() {
                       key={badge.id}
                       className={`p-5 rounded-2xl border-2 transition-all flex flex-col justify-between ${
                         isUnlocked
-                          ? 'border-black bg-white shadow-sm hover:shadow-md'
+                          ? 'border-black bg-white'
                           : 'border-zinc-200 bg-zinc-50/70 opacity-70'
                       }`}
                     >
@@ -1319,11 +1266,11 @@ export default function PilotAccountPage() {
                           </div>
                           <div>
                             {isUnlocked ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[13px] font-bold">
                                 <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Débloqué
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-200 text-zinc-600 font-mono text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-200 text-zinc-600 font-mono text-[13px] font-bold">
                                 <Lock className="w-3 h-3" /> Verrouillé
                               </span>
                             )}
@@ -1331,7 +1278,7 @@ export default function PilotAccountPage() {
                         </div>
 
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 font-semibold">
+                          <span className="text-[13px] font-mono text-zinc-500 font-semibold">
                             {badge.category === 'resolution' && 'Résolution Atelier'}
                             {badge.category === 'expertise' && 'Expertise Technique'}
                             {badge.category === 'rare' && 'Rareté & Défi'}
@@ -1339,7 +1286,7 @@ export default function PilotAccountPage() {
                           </span>
                         </div>
 
-                        <h3 className="font-mono font-black text-sm uppercase text-black mb-1.5">
+                        <h3 className="font-mono font-black text-sm text-black mb-1.5">
                           {badge.name}
                         </h3>
                         <p className="text-xs text-zinc-600 leading-relaxed font-normal">
@@ -1347,7 +1294,7 @@ export default function PilotAccountPage() {
                         </p>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-zinc-200 text-[11px] font-mono">
+                      <div className="mt-4 pt-3 border-t border-zinc-200 text-[14px] font-mono">
                         {isUnlocked ? (
                           <span className="text-emerald-700 font-bold flex items-center gap-1">
                             ✓ Actif sur votre profil public
@@ -1369,17 +1316,17 @@ export default function PilotAccountPage() {
         {/* ================= 3. CODES RÉDUCTIONS PARTENAIRES ================= */}
         {activeTab === 'rewards' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
               <div className="flex items-center justify-between mb-1">
-                <h2 className="text-xl font-mono font-black uppercase text-black">
+                <h2 className="text-xl font-mono font-black text-black">
                   Codes Promos & Récompenses Partenaires
                 </h2>
-                <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 font-mono text-[10px] font-bold">
-                  Bons d achat réels
+                <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 font-mono text-[13px] font-bold">
+                  Bons d’achat réels
                 </span>
               </div>
               <p className="text-xs text-zinc-600 font-normal mb-6">
-                Chaque palier d atelier atteint débloque des pourcentages de réduction auprès des plus grands shops FPV partenaires (Drone-FPV-Racer, StudioSPORT, etc.).
+                Chaque palier d’atelier atteint débloque des pourcentages de réduction auprès des plus grands shops FPV partenaires (Drone-FPV-Racer, StudioSPORT, etc.).
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1392,17 +1339,17 @@ export default function PilotAccountPage() {
                       key={rew.id}
                       className={`p-5 rounded-xl border-2 transition-all flex flex-col justify-between ${
                         unlocked
-                          ? 'border-black bg-white shadow-sm'
+                          ? 'border-black bg-white'
                           : 'border-zinc-200 bg-zinc-50/70 opacity-60'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-mono font-bold text-zinc-500 uppercase">
+                          <span className="text-xs font-mono font-bold text-zinc-500 ">
                             {rew.partnerName}
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-mono font-black uppercase ${
+                            className={`px-2 py-0.5 rounded text-[13px] font-mono font-black  ${
                               unlocked
                                 ? 'bg-gris text-black'
                                 : 'bg-zinc-200 text-zinc-600'
@@ -1423,13 +1370,13 @@ export default function PilotAccountPage() {
                       <div className="mt-4 pt-3 border-t border-zinc-200">
                         {unlocked ? (
                           <div className="flex items-center justify-between gap-2">
-                            <code className="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 font-mono font-black text-sm text-black tracking-widest flex-1 text-center">
+                            <code className="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 font-mono font-black text-sm text-black flex-1 text-center">
                               {rew.promoCode}
                             </code>
                             <button
                               type="button"
                               onClick={() => handleCopyCode(rew.id, rew.promoCode)}
-                              className={`h-9 px-3 rounded-lg font-mono text-xs font-bold uppercase transition-colors flex items-center gap-1.5 cursor-pointer ${
+                              className={`h-9 px-3 rounded-lg font-mono text-xs font-bold  transition-colors flex items-center gap-1.5 cursor-pointer ${
                                 isCopied
                                   ? 'bg-emerald-600 text-white'
                                   : 'bg-black text-white hover:bg-zinc-800'
@@ -1463,11 +1410,11 @@ export default function PilotAccountPage() {
         {/* ================= 4. HISTORIQUE DES RAPPORTS D'ATELIER ================= */}
         {activeTab === 'reports' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
-                  <h2 className="text-xl font-mono font-black uppercase text-black">
-                    Vos Rapports d Atelier & Pannes Résolues
+                  <h2 className="text-xl font-mono font-black text-black">
+                    Vos Rapports d’Atelier & Pannes Résolues
                   </h2>
                   <p className="text-xs text-zinc-600 font-normal mt-0.5">
                     Chaque rapport enrichit la base de connaissances du forum et la mémoire du diagnostic IA.
@@ -1477,7 +1424,7 @@ export default function PilotAccountPage() {
                 <button
                   type="button"
                   onClick={() => setReportModalOpen(true)}
-                  className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-black text-white hover:bg-zinc-800 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-black text-white hover:bg-zinc-800 font-mono text-xs font-bold transition-colors cursor-pointer"
                 >
                   <PlusCircle className="w-4 h-4 text-amber-400" />
                   <span>Rédiger un rapport (+150 XP)</span>
@@ -1493,7 +1440,7 @@ export default function PilotAccountPage() {
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-zinc-200">
                         <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[10px] font-bold uppercase">
+                          <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[13px] font-bold ">
                             {report.componentName}
                           </span>
                           {report.modelExact && (
@@ -1502,7 +1449,7 @@ export default function PilotAccountPage() {
                             </span>
                           )}
                           {report.serialNumber && (
-                            <span className="text-[10px] font-mono text-zinc-500 bg-white px-1.5 py-0.5 rounded border border-zinc-300">
+                            <span className="text-[13px] font-mono text-zinc-500 bg-white px-1.5 py-0.5 rounded border border-zinc-300">
                               S/N: {report.serialNumber}
                             </span>
                           )}
@@ -1517,7 +1464,7 @@ export default function PilotAccountPage() {
 
                       <div className="mt-3 space-y-2">
                         <div>
-                          <span className="text-[11px] font-mono font-bold text-zinc-500 uppercase">
+                          <span className="text-[14px] font-mono font-bold text-zinc-500 ">
                             Cause exacte / Diagnostic :
                           </span>
                           <p className="text-xs text-zinc-800 mt-0.5 font-mono">
@@ -1527,11 +1474,11 @@ export default function PilotAccountPage() {
 
                         {report.keyAdvice && (
                           <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-mono">
-                            <span className="font-bold">Astuce clé d atelier :</span> {report.keyAdvice}
+                            <span className="font-bold">Astuce clé d’atelier :</span> {report.keyAdvice}
                           </div>
                         )}
 
-                        <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] font-mono text-zinc-600">
+                        <div className="flex flex-wrap items-center gap-3 pt-2 text-[14px] font-mono text-zinc-600">
                           <span>Difficulté : <strong className="text-black">{report.perceivedDifficulty}/10</strong></span>
                           <span>•</span>
                           <span>Temps : <strong className="text-black">{report.timeSpentMinutes} min</strong></span>
@@ -1549,8 +1496,8 @@ export default function PilotAccountPage() {
               ) : (
                 <div className="text-center py-12 border-2 border-dashed border-zinc-200 rounded-xl">
                   <Wrench className="w-8 h-8 text-zinc-400 mx-auto mb-2" />
-                  <h3 className="font-mono font-bold text-sm text-black uppercase">
-                    Aucun rapport d atelier enregistré
+                  <h3 className="font-mono font-bold text-sm text-black ">
+                    Aucun rapport d’atelier enregistré
                   </h3>
                   <p className="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">
                     Vous avez réparé un moteur, débuggé un RX ou reflashé un ESC ? Partagez votre résolution pour gagner 150 XP et passer au niveau supérieur.
@@ -1558,7 +1505,7 @@ export default function PilotAccountPage() {
                   <button
                     type="button"
                     onClick={() => setReportModalOpen(true)}
-                    className="mt-4 inline-flex items-center gap-1.5 h-8 px-4 rounded-lg bg-black text-white hover:bg-zinc-800 font-mono text-xs font-bold uppercase cursor-pointer"
+                    className="mt-4 inline-flex items-center gap-1.5 h-8 px-4 rounded-lg bg-black text-white hover:bg-zinc-800 font-mono text-xs font-bold cursor-pointer"
                   >
                     Rédiger mon premier rapport
                   </button>
@@ -1571,20 +1518,20 @@ export default function PilotAccountPage() {
         {/* ================= 5. SITES PARTENAIRES MUTUALISÉS ================= */}
         {activeTab === 'ecosystem' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border-2 border-black p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded bg-gris text-black font-mono text-[10px] font-black uppercase">
+                <span className="px-2 py-0.5 rounded bg-gris text-black font-mono text-[13px] font-black ">
                   Single Sign-On (SSO)
                 </span>
-                <span className="text-xs font-mono text-zinc-500 font-bold uppercase">
+                <span className="text-xs font-mono text-zinc-500 font-bold ">
                   Écosystème FPV France
                 </span>
               </div>
-              <h2 className="text-xl font-mono font-black uppercase text-black mb-2">
+              <h2 className="text-xl font-mono font-black text-black mb-2">
                 Les 7 Sites Mutualisés du Réseau
               </h2>
               <p className="text-xs text-zinc-600 font-normal mb-6">
-                Chaque site se spécialise dans une famille de composants pour offrir le catalogue le plus exhaustif au monde. Votre compte, vos niveaux, votre réputation et vos codes promos sont reconnus automatiquement sur l ensemble du réseau.
+                Chaque site se spécialise dans une famille de composants pour offrir le catalogue le plus exhaustif au monde. Votre compte, vos niveaux, votre réputation et vos codes promos sont reconnus automatiquement sur l’ensemble du réseau.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1599,11 +1546,11 @@ export default function PilotAccountPage() {
                           <span className="font-mono font-black text-base text-black">
                             {site.name}
                           </span>
-                          <span className="text-[10px] font-mono text-zinc-400">
+                          <span className="text-[13px] font-mono text-zinc-400">
                             ({site.domain})
                           </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[13px] font-bold">
                           {site.status}
                         </span>
                       </div>
@@ -1616,7 +1563,7 @@ export default function PilotAccountPage() {
                         {site.components.map((comp, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded-md bg-white border border-zinc-200 font-mono text-[10px] text-zinc-600"
+                            className="px-2 py-0.5 rounded-md bg-white border border-zinc-200 font-mono text-[13px] text-zinc-600"
                           >
                             {comp}
                           </span>

@@ -75,9 +75,9 @@ export function ComponentGrid({
       {/* Header & Filtres */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 border-b border-zinc-800 pb-8">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-400 mb-2">
+          <div className="flex items-center gap-2 text-xs font-bold text-orange-400 mb-2">
             <Wrench className="w-4 h-4" />
-            <span>Tous les organes d un quad FPV</span>
+            <span>Tous les organes d’un quad FPV</span>
           </div>
           <h2 className="text-3xl font-black text-white">
             Composants & Catégories de Dépannage
@@ -93,7 +93,7 @@ export function ComponentGrid({
             onClick={() => onSelectCategory(null)}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               selectedCategory === null
-                ? 'bg-gris text-black shadow-md shadow-orange-500/20'
+                ? 'bg-gris text-black'
                 : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
             }`}
           >
@@ -105,7 +105,7 @@ export function ComponentGrid({
               onClick={() => onSelectCategory(comp.id === selectedCategory ? null : comp.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 ${
                 selectedCategory === comp.id
-                  ? 'bg-gris text-black font-bold shadow-md shadow-orange-500/20'
+                  ? 'bg-gris text-black font-bold'
                   : 'bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800'
               }`}
             >
@@ -125,19 +125,19 @@ export function ComponentGrid({
             <div
               key={comp.id}
               id={`cat-${comp.id}`}
-              className="group rounded-2xl bg-zinc-900/70 border border-zinc-800/90 hover:border-orange-500/50 hover:bg-zinc-900 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg hover:shadow-orange-500/10"
+              className="group rounded-2xl bg-zinc-900/70 border border-zinc-800/90 hover:border-orange-500/50 hover:bg-zinc-900 transition-all duration-300 flex flex-col justify-between overflow-hidden"
             >
               {/* Carte Top Header */}
               <div className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <div className={`p-3 rounded-xl bg-gradient-to-br ${comp.color} text-white shadow-md`}>
+                  <div className={`p-3 rounded-xl bg-gradient-to-br ${comp.color} text-white`}>
                     {getIcon(comp.iconName, "w-6 h-6")}
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
+                    <span className="text-[14px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
                       {comp.badge}
                     </span>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-[14px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                       {comp.totalFixes} fixes
                     </span>
                   </div>
@@ -156,14 +156,14 @@ export function ComponentGrid({
 
                 {/* Marques populaires */}
                 <div className="mb-4">
-                  <span className="text-[10px] text-zinc-500 uppercase font-bold tracking-wider block mb-1">
+                  <span className="text-[13px] text-zinc-500 font-bold block mb-1">
                     Équipements courants
                   </span>
                   <div className="flex flex-wrap gap-1">
                     {comp.popularBrands.slice(0, 4).map((brand) => (
                       <span
                         key={brand}
-                        className="text-[11px] px-2 py-0.5 rounded bg-zinc-950 text-zinc-400 border border-zinc-800 font-mono"
+                        className="text-[14px] px-2 py-0.5 rounded bg-zinc-950 text-zinc-400 border border-zinc-800 font-mono"
                       >
                         {brand}
                       </span>
@@ -173,7 +173,7 @@ export function ComponentGrid({
 
                 {/* Pannes typiques résolues */}
                 <div className="space-y-2 border-t border-zinc-800/80 pt-4">
-                  <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-1">
+                  <span className="text-[13px] font-bold text-zinc-400 flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5 text-orange-400" />
                     Pannes fréquentes diagnostiquées :
                   </span>
@@ -185,11 +185,11 @@ export function ComponentGrid({
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-zinc-100">{issue.title}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">
+                        <span className="text-[13px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">
                           {issue.difficulty}
                         </span>
                       </div>
-                      <p className="text-[11px] text-zinc-400 leading-snug">
+                      <p className="text-[14px] text-zinc-400 leading-snug">
                         <strong className="text-emerald-400">Fix : </strong>
                         {issue.solution}
                       </p>
@@ -199,7 +199,7 @@ export function ComponentGrid({
                   {comp.keyIssues.length > 1 && (
                     <button
                       onClick={() => setExpandedCard(isExpanded ? null : comp.id)}
-                      className="text-[11px] text-orange-400 hover:text-orange-300 font-medium pt-1 flex items-center gap-1"
+                      className="text-[14px] text-orange-400 hover:text-orange-300 font-medium pt-1 flex items-center gap-1"
                     >
                       <span>{isExpanded ? 'Réduire' : `Voir les ${comp.keyIssues.length} pannes types`}</span>
                       <ChevronRight className={`w-3 h-3 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
