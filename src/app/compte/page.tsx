@@ -1,30 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+import { useState, useEffect } from 'react';
 import {
-  User,
-  ShieldCheck,
-  Award,
-  Sparkles,
-  Gift,
-  FileText,
-  Globe,
   CheckCircle2,
   Lock,
-  Copy,
-  Check,
   ChevronRight,
   Wrench,
-  Layers,
-  ArrowRight,
-  ExternalLink,
   PlusCircle,
-  HelpCircle,
-  Clock,
-  Radio,
   Search,
-  Zap,
 } from 'lucide-react';
 import { BOUTON } from '@/components/formes';
 import { EcosystemTopNav } from '@/components/EcosystemTopNav';
@@ -36,31 +19,19 @@ import {
   savePilotProfile,
   PILOT_LEVELS,
   PRESTIGE_ORDERS,
-  MajorPrestigeOrder,
   ALL_PILOT_BADGES,
-  ECOSYSTEM_SITES,
-  PARTNER_REWARDS,
   DetailedFixReport,
   getLevelFromXp,
-  getEcosystemPartnerUrl,
-  SITE_SPECIALTIES,
-  SiteSpecialtyConfig,
-  SpecialtyLevelInfo,
-  getSpecialtyLevelInfo,
-  addActivityXp,
 } from '@/data/pilotGamification';
 
 export default function PilotAccountPage() {
   const [pilot, setPilot] = useState<PilotProfile | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [reportModalOpen, setReportModalOpen] = useState(false);
-  const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'profile' | 'levels' | 'badges' | 'ecosystem' | 'rewards' | 'reports'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'levels' | 'badges' | 'reports'>('profile');
   const [badgeFilter, setBadgeFilter] = useState<'all' | 'unlocked' | 'locked'>('all');
   const [selectedOrderNum, setSelectedOrderNum] = useState<number>(1);
   const [levelSearchInput, setLevelSearchInput] = useState<string>('');
-  const [levelViewMode, setLevelViewMode] = useState<'global' | 'specialties'>('global');
-  const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<string>('multi-motors');
 
   const refreshPilot = () => {
     const p = loadPilotProfile();
@@ -76,7 +47,7 @@ export default function PilotAccountPage() {
     // Si une ancre est présente dans l'URL (#rewards, #reports, #badges, etc.)
     if (typeof window !== 'undefined' && window.location.hash) {
       const hash = window.location.hash.replace('#', '');
-      if (['profile', 'levels', 'badges', 'ecosystem', 'rewards', 'reports'].includes(hash)) {
+      if (['profile', 'levels', 'badges', 'reports'].includes(hash)) {
         setActiveTab(hash as any);
       }
     }
@@ -86,14 +57,6 @@ export default function PilotAccountPage() {
       window.removeEventListener('fpv_ecosystem_account_updated', handleSync);
     };
   }, []);
-
-  const handleCopyCode = (id: string, code: string) => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(code);
-      setCopiedCodeId(id);
-      setTimeout(() => setCopiedCodeId(null), 2000);
-    }
-  };
 
   const handleNewReport = (reportData: Omit<DetailedFixReport, 'id' | 'createdAt' | 'xpEarned'>) => {
     if (!pilot) return;
@@ -145,7 +108,7 @@ export default function PilotAccountPage() {
         <div className="mb-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
-              <h1 className="text-[42px] sm:text-6xl font-bold leading-none tracking-[-0.03em]">Mon compte</h1>
+              <h1 className="text-[42px] sm:text-6xl font-bold leading-none tracking-[-0.03em]">Mon profil</h1>
               <p className="mt-4 max-w-[46ch] text-lg leading-snug">
                 Chaque panne que tu aides à résoudre te fait monter en niveau.
               </p>
@@ -159,9 +122,7 @@ export default function PilotAccountPage() {
               ['profile', 'Vue d’ensemble'],
               ['levels', 'Niveaux'],
               ['badges', `Badges, ${pilot?.unlockedBadges?.length || 1} sur 12`],
-              ['rewards', 'Codes de réduction'],
               ['reports', `Rapports, ${pilot?.historyReports?.length || 0}`],
-              ['ecosystem', 'Sites reliés'],
             ] as const).map(([id, texte]) => (
               <button
                 key={id}
@@ -208,14 +169,11 @@ export default function PilotAccountPage() {
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-zinc-500 font-mono mt-0.5">
-                      {pilot?.email || 'Non connecté'} • {pilot?.role || 'Pilote FPV'}
+                      {pilot?.isLoggedIn ? 'Profil gardé dans ce navigateur' : 'Aucun profil dans ce navigateur'}
                     </p>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="inline-flex items-center gap-1 text-[14px] font-mono text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> SSO Actif
-                      </span>
                       <span className="text-[14px] font-mono text-zinc-400">
-                        Membre depuis {pilot?.createdAt || 'Novembre 2026'}
+                        {pilot?.createdAt ? `Créé en ${pilot.createdAt.toLowerCase()}` : ''}
                       </span>
                     </div>
                   </div>
@@ -227,7 +185,7 @@ export default function PilotAccountPage() {
                     onClick={() => setAuthModalOpen(true)}
                     className="h-10 px-5 rounded-xl bg-gris text-black hover:bg-rose-300 font-mono text-xs font-bold transition-colors cursor-pointer"
                   >
-                    Se connecter / Créer un compte
+                    Créer mon profil
                   </button>
                 )}
               </div>
@@ -276,7 +234,7 @@ export default function PilotAccountPage() {
                     {pilot?.xp || 0}
                   </div>
                   <div className="text-[13px] text-zinc-400 mt-1 font-mono">
-                    Points cumulés 7 sites
+                    Tes réparations et tes avis
                   </div>
                 </div>
 
@@ -285,10 +243,10 @@ export default function PilotAccountPage() {
                     Avis & Reviews
                   </div>
                   <div className="text-2xl font-mono font-black text-black mt-1">
-                    {pilot?.reviewsCount || pilot?.activityMetrics?.reviewsCount || 2}
+                    {pilot?.reviewsCount || pilot?.activityMetrics?.reviewsCount || 0}
                   </div>
                   <div className="text-[13px] text-zinc-400 mt-1 font-mono">
-                    Multi-Motors & Pièces
+                    Sur les pièces
                   </div>
                 </div>
 
@@ -300,7 +258,7 @@ export default function PilotAccountPage() {
                     {pilot?.fixesResolvedCount || 0}
                   </div>
                   <div className="text-[13px] text-zinc-400 mt-1 font-mono">
-                    FixMyDrone Atelier
+                    Racontées ici
                   </div>
                 </div>
 
@@ -318,92 +276,6 @@ export default function PilotAccountPage() {
               </div>
             </div>
 
-            {/* ENCART : NIVEAUX PAR SITE & SPÉCIALITÉS D'ATELIER */}
-            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-zinc-200">
-                <div>
-                  <h3 className="text-base font-mono font-black text-black flex items-center gap-2">
-                    <span>Vos 7 Niveaux de Spécialités d’Atelier</span>
-                    <span className="px-2 py-0.5 rounded bg-gris text-black text-[13px] font-bold">
-                      Multi-Axes
-                    </span>
-                  </h3>
-                  <p className="text-xs text-zinc-600 mt-0.5 font-normal">
-                    Chaque site possède son propre niveau et ses titres d’atelier selon vos actions (avis sur Multi-Motors, résolutions sur FixMyDrone, tuning sur MakeMyQuad...).
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLevelViewMode('specialties');
-                    setActiveTab('levels');
-                  }}
-                  className="text-xs font-mono font-bold text-red-600 hover:underline flex items-center gap-1 cursor-pointer shrink-0"
-                >
-                  Détails des 7 spécialités <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {Object.values(SITE_SPECIALTIES).map((spec) => {
-                  const siteXp = pilot?.siteXp?.[spec.id] || 0;
-                  const actions =
-                    spec.id === 'multi-motors'
-                      ? pilot?.reviewsCount || 2
-                      : spec.id === 'fixmydrone'
-                      ? pilot?.fixesResolvedCount || 1
-                      : 0;
-                  const specInfo = getSpecialtyLevelInfo(spec.id, siteXp, actions);
-
-                  return (
-                    <div
-                      key={spec.id}
-                      onClick={() => {
-                        setSelectedSpecialtyId(spec.id);
-                        setLevelViewMode('specialties');
-                        setActiveTab('levels');
-                      }}
-                      className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/80 hover:bg-white hover:border-black transition-all cursor-pointer flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-1.5">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-lg">{spec.icon}</span>
-                            <span className="font-mono text-xs font-black text-black">
-                              {spec.name}
-                            </span>
-                          </div>
-                          <span className="px-1.5 py-0.5 rounded bg-black text-white font-mono text-[13px] font-bold">
-                            Niv. {specInfo.level}
-                          </span>
-                        </div>
-
-                        <div className="font-mono text-[14px] font-bold text-zinc-800 line-clamp-1 mb-1">
-                          {specInfo.title}
-                        </div>
-                        <p className="text-[13px] font-mono text-zinc-500 line-clamp-1">
-                          {spec.discipline}
-                        </p>
-                      </div>
-
-                      <div className="mt-2.5 pt-2 border-t border-zinc-200">
-                        <div className="flex items-center justify-between text-[13px] font-mono text-zinc-500 mb-1">
-                          <span>{siteXp} XP</span>
-                          <span>{specInfo.maxXp} XP</span>
-                        </div>
-                        <div className="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-black rounded-full"
-                            style={{ width: `${specInfo.progressPercent}%` }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Badges débloqués */}
             <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6">
               <div className="flex items-center justify-between mb-4">
@@ -412,7 +284,7 @@ export default function PilotAccountPage() {
                     Badges & Distinctions ({pilot?.unlockedBadges?.length || 0}/12)
                   </h3>
                   <span className="text-xs font-mono text-zinc-500">
-                    Distinction publique sur le forum et l’écosystème
+                    Gagnés avec tes réparations
                   </span>
                 </div>
                 <button
@@ -450,43 +322,6 @@ export default function PilotAccountPage() {
               </div>
             </div>
 
-            {/* Aperçu rapide des 7 sites mutualisés */}
-            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-base font-mono font-black text-black">
-                  Compte Mutualisé Écosystème Quad
-                </h3>
-                <button
-                  onClick={() => setActiveTab('ecosystem')}
-                  className="text-xs font-mono font-bold text-red-600 hover:underline flex items-center gap-1"
-                >
-                  Voir les 7 sites <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              <p className="text-xs text-zinc-600 mb-4 font-normal">
-                Votre session est partagée automatiquement. Vous pouvez naviguer sur Multi-Motors, BindMyQuad, CammyQuad et les autres sites partenaires sans jamais vous reconnecter.
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
-                {ECOSYSTEM_SITES.map((site) => (
-                  <div
-                    key={site.id}
-                    className="p-2.5 rounded-xl border border-zinc-200 bg-zinc-50 text-center flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="text-[13px] font-mono font-bold text-black truncate">
-                        {site.name}
-                      </div>
-                      <span className="text-[13px] font-mono text-zinc-500 block truncate">
-                        {site.domain}
-                      </span>
-                    </div>
-                    <span className="mt-2 text-[13px] font-mono font-bold text-emerald-700 bg-emerald-100 rounded py-0.5 px-1 inline-block">
-                      Connecté (SSO)
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         )}
 
@@ -512,360 +347,10 @@ export default function PilotAccountPage() {
 
           const activeOrder = PRESTIGE_ORDERS.find((o) => o.orderNumber === selectedOrderNum) || PRESTIGE_ORDERS[0];
 
-          // Configuration & info de la spécialité active sélectionnée
-          const activeSpecialtyConfig = SITE_SPECIALTIES[selectedSpecialtyId] || SITE_SPECIALTIES['multi-motors'];
-          const specialtySiteXp = pilot?.siteXp?.[selectedSpecialtyId] || 0;
-          const specialtyActionsCount =
-            selectedSpecialtyId === 'multi-motors'
-              ? (pilot?.activityMetrics?.reviewsCount || pilot?.reviewsCount || 0)
-              : selectedSpecialtyId === 'fixmydrone'
-              ? (pilot?.activityMetrics?.fixesCount || pilot?.fixesResolvedCount || 0)
-              : Math.floor(specialtySiteXp / 45);
-
-          const activeSpecialtyInfo = getSpecialtyLevelInfo(
-            selectedSpecialtyId,
-            specialtySiteXp,
-            specialtyActionsCount
-          );
-
-          // Paliers majeurs de la spécialité
-          const milestoneLevels = [1, 2, 3, 5, 10, 25, 50, 100, 250, 500, 750, 1000];
-
-          const handleCreditActivity = (siteId: string, activityType: 'review' | 'fix' | 'vote' | 'tuning' | 'action', amount: number) => {
-            addActivityXp(siteId, activityType, amount);
-            refreshPilot();
-          };
-
           return (
             <div className="space-y-6">
-              {/* Barre de Bascule Supérieure : Vue Globale 1000 vs 7 Spécialités d'Atelier */}
-              <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="grid grid-cols-2 gap-2 flex-1">
-                  <button
-                    type="button"
-                    onClick={() => setLevelViewMode('global')}
-                    className={`px-4 py-2.5 rounded-xl font-mono text-xs font-black  transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                      levelViewMode === 'global'
-                        ? 'bg-black text-white'
-                        : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
-                    }`}
-                  >
-                    <span>🌐</span>
-                    <span>Niveau Général Global (1 à 1000)</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLevelViewMode('specialties')}
-                    className={`px-4 py-2.5 rounded-xl font-mono text-xs font-black  transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                      levelViewMode === 'specialties'
-                        ? 'bg-black text-white'
-                        : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-700'
-                    }`}
-                  >
-                    <span>🛠️</span>
-                    <span>7 Spécialités par Site & Activité</span>
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-between sm:justify-end gap-3 px-2">
-                  <div className="text-right">
-                    <span className="text-[13px] font-mono text-zinc-500 block">Total Écosystème</span>
-                    <span className="font-mono text-xs font-black text-black">
-                      {pilot?.xp?.toLocaleString('fr-FR') || 0} XP
-                    </span>
-                  </div>
-                  <div className="w-8 h-8 rounded-lg bg-black text-white flex items-center justify-center font-mono font-black text-xs">
-                    {pilot?.level || 1}
-                  </div>
-                </div>
-              </div>
-
-              {/* ================= CONDITION : VUE SPÉCIALITÉS D'ATELIER (PAR SITE & ACTIVITÉ) ================= */}
-              {levelViewMode === 'specialties' && (
-                <div className="space-y-6">
-                  {/* Carte d'Explication de la Gamification Multi-Axes */}
-                  <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-200">
-                      <div>
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[13px] font-black ">
-                            Gamification Multi-Axes & Multi-Sites
-                          </span>
-                          <span className="text-xs font-mono text-red-600 font-bold ">
-                            7 Arbres Dédiés
-                          </span>
-                        </div>
-                        <h2 className="text-xl sm:text-2xl font-mono font-black text-black">
-                          Spécialités d’Atelier : Chaque Action Compte
-                        </h2>
-                        <p className="text-xs text-zinc-600 font-normal mt-1 max-w-2xl">
-                          Chaque site partenaire possède son propre arbre de titres d’atelier. Par exemple, rédiger des avis et des bancs d’essai sur <strong>Multi-Motors.fr</strong> augmente votre rang de <em>Chroniqueur Moteurs</em>, tandis que résoudre des pannes sur <strong>FixMyDrone.fr</strong> affine votre statut d <em>Urgentiste de Bando</em>. <strong>Tous vos gains d XP alimentent simultanément votre Niveau Général Global !</strong>
-                        </p>
-                      </div>
-
-                      <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-300 shrink-0">
-                        <span className="text-[13px] font-mono text-zinc-500 block mb-1">Activité Actuelle Multi-Motors</span>
-                        <div className="flex items-center gap-2 font-mono font-black text-sm text-black">
-                          <span>⭐</span>
-                          <span>{pilot?.activityMetrics?.reviewsCount || pilot?.reviewsCount || 0} avis déposés</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Sélecteur des 7 Sites Partenaires */}
-                    <div className="mt-6 mb-6">
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-xs font-bold text-black">
-                          Sélectionnez une discipline d’atelier :
-                        </span>
-                        <span className="text-[14px] font-mono text-zinc-500">
-                          7 expertises indépendantes et synchronisées
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5">
-                        {Object.values(SITE_SPECIALTIES).map((spec) => {
-                          const isSelected = selectedSpecialtyId === spec.id;
-                          const siteXp = pilot?.siteXp?.[spec.id] || 0;
-                          const actionsCount =
-                            spec.id === 'multi-motors'
-                              ? (pilot?.activityMetrics?.reviewsCount || pilot?.reviewsCount || 0)
-                              : spec.id === 'fixmydrone'
-                              ? (pilot?.activityMetrics?.fixesCount || pilot?.fixesResolvedCount || 0)
-                              : Math.floor(siteXp / 45);
-                          const specInfo = getSpecialtyLevelInfo(spec.id, siteXp, actionsCount);
-
-                          return (
-                            <button
-                              key={spec.id}
-                              type="button"
-                              onClick={() => setSelectedSpecialtyId(spec.id)}
-                              className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
-                                isSelected
-                                  ? 'border-black bg-black text-white'
-                                  : 'border-zinc-200 bg-white hover:border-black text-zinc-800'
-                              }`}
-                            >
-                              <div>
-                                <div className="flex items-center justify-between mb-2">
-                                  <span className="text-xl">{spec.icon}</span>
-                                  <span
-                                    className={`font-mono text-[13px] font-black  px-1.5 py-0.5 rounded ${
-                                      isSelected ? 'bg-zinc-800 text-white' : 'bg-zinc-100 text-zinc-700'
-                                    }`}
-                                  >
-                                    Niv. {specInfo.level}
-                                  </span>
-                                </div>
-                                <div className="font-mono text-xs font-bold truncate">
-                                  {spec.name}
-                                </div>
-                                <span
-                                  className={`text-[13px] font-mono block mt-0.5 truncate ${
-                                    isSelected ? 'text-zinc-300' : 'text-zinc-500'
-                                  }`}
-                                >
-                                  {specInfo.title}
-                                </span>
-                              </div>
-
-                              <div className="mt-3 pt-2 border-t border-zinc-200/40">
-                                <span
-                                  className={`text-[13px] font-mono font-bold block ${
-                                    isSelected ? 'text-emerald-400' : 'text-zinc-700'
-                                  }`}
-                                >
-                                  {siteXp} XP
-                                </span>
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Fiche Détaillée de la Spécialité Active */}
-                    <div className="p-6 rounded-2xl bg-zinc-50 border-2 border-black">
-                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-zinc-200">
-                        <div className="flex items-start gap-4">
-                          <div className="w-16 h-16 rounded-2xl bg-white border-2 border-black flex items-center justify-center text-3xl shrink-0">
-                            {activeSpecialtyConfig.icon}
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-black text-red-600">
-                                {activeSpecialtyConfig.domain}
-                              </span>
-                              <span className="px-2 py-0.5 rounded bg-black text-white font-mono text-[13px] font-black ">
-                                Niveau {activeSpecialtyInfo.level}
-                              </span>
-                            </div>
-                            <h3 className="text-lg sm:text-xl font-mono font-black text-black mt-0.5">
-                              {activeSpecialtyInfo.title}
-                            </h3>
-                            <p className="text-xs font-mono text-zinc-600 mt-1">
-                              Discipline : <strong className="text-zinc-900">{activeSpecialtyConfig.discipline}</strong>
-                            </p>
-                            <p className="text-xs text-zinc-500 mt-0.5 font-normal">
-                              {activeSpecialtyConfig.description}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Compteurs d'Action et XP locale */}
-                        <div className="p-4 rounded-xl bg-white border border-zinc-300 shrink-0 flex flex-col justify-center min-w-[220px]">
-                          <div className="flex items-center justify-between text-xs font-mono mb-1 gap-2">
-                            <span className="text-zinc-500">Progression vers Niv. {activeSpecialtyInfo.level + 1}</span>
-                            <span className="font-black text-black">{Math.round(activeSpecialtyInfo.progressPercent)}%</span>
-                          </div>
-                          <div className="w-full h-2 bg-zinc-200 rounded-full overflow-hidden mb-2">
-                            <div
-                              className="h-full bg-red-600 rounded-full transition-all duration-300"
-                              style={{ width: `${activeSpecialtyInfo.progressPercent}%` }}
-                            />
-                          </div>
-                          <div className="flex items-center justify-between text-[14px] font-mono text-zinc-500">
-                            <span>{activeSpecialtyInfo.currentXp} XP</span>
-                            <span>{activeSpecialtyInfo.maxXp} XP</span>
-                          </div>
-                          <div className="mt-2 pt-2 border-t border-zinc-100 flex items-center justify-between text-xs font-mono font-bold text-zinc-800">
-                            <span>{activeSpecialtyConfig.actionMetricLabel} :</span>
-                            <span className="text-black bg-zinc-100 px-1.5 py-0.5 rounded">
-                              {activeSpecialtyInfo.actionsDone}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Actions Rapides pour Gagner de l'XP sur cette Spécialité */}
-                      <div className="mt-6 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                        <div className="text-xs font-mono text-zinc-600">
-                          {selectedSpecialtyId === 'multi-motors' ? (
-                            <span>💡 Rédigez un avis ou soumettez un relevé de banc d’essai pour progresser sur Multi-Motors.fr et sur votre niveau général.</span>
-                          ) : selectedSpecialtyId === 'fixmydrone' ? (
-                            <span>💡 Rédigez une fiche de dépannage détaillée après avoir résolu une panne pour progresser dans l’ordre des réparateurs.</span>
-                          ) : (
-                            <span>💡 Partagez vos réglages, configurations et retours d’expérience sur {activeSpecialtyConfig.name}.</span>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-2 shrink-0">
-                          {selectedSpecialtyId === 'multi-motors' && (
-                            <button
-                              type="button"
-                              onClick={() => handleCreditActivity('multi-motors', 'review', 45)}
-                              className="h-9 px-4 rounded-xl bg-gris hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <span>⭐</span>
-                              <span>Déposer un avis Multi-Motors (+45 XP)</span>
-                            </button>
-                          )}
-
-                          {selectedSpecialtyId === 'fixmydrone' && (
-                            <button
-                              type="button"
-                              onClick={() => setReportModalOpen(true)}
-                              className="h-9 px-4 rounded-xl bg-gris hover:bg-rose-300 text-black font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <span>🩺</span>
-                              <span>Rédiger un rapport de panne (+150 XP)</span>
-                            </button>
-                          )}
-
-                          {selectedSpecialtyId !== 'multi-motors' && selectedSpecialtyId !== 'fixmydrone' && (
-                            <button
-                              type="button"
-                              onClick={() => handleCreditActivity(selectedSpecialtyId, 'action', 35)}
-                              className="h-9 px-4 rounded-xl bg-black hover:bg-zinc-800 text-white font-mono text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-                            >
-                              <span>⚡</span>
-                              <span>Valider une action (+35 XP)</span>
-                            </button>
-                          )}
-
-                          <a
-                            href={`https://${activeSpecialtyConfig.domain}/`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="h-9 px-3.5 rounded-xl bg-white border border-zinc-300 hover:border-black text-black font-mono text-xs font-bold transition-all flex items-center gap-1 cursor-pointer"
-                          >
-                            <span>Ouvrir {activeSpecialtyConfig.name}</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        </div>
-                      </div>
-
-                      {/* Échelle d'Évolution des Titres d'Atelier pour cette Spécialité */}
-                      <div className="mt-8">
-                        <div className="flex items-center justify-between mb-4">
-                          <h4 className="font-mono text-xs font-black text-black">
-                            Paliers & Titres d’Atelier : {activeSpecialtyConfig.name}
-                          </h4>
-                          <span className="text-[14px] font-mono text-zinc-500">
-                            Progression de niveau 1 à 1000
-                          </span>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                          {milestoneLevels.map((lvl) => {
-                            const milestoneTitle =
-                              activeSpecialtyConfig.milestoneTitles[lvl] ||
-                              activeSpecialtyConfig.generateTitle(lvl);
-                            const isReached = activeSpecialtyInfo.level >= lvl;
-                            const isCurrentMilestone =
-                              activeSpecialtyInfo.level === lvl ||
-                              (activeSpecialtyInfo.level > lvl && lvl === 1000);
-
-                            return (
-                              <div
-                                key={lvl}
-                                className={`p-3.5 rounded-xl border transition-all flex items-start gap-3 ${
-                                  isReached
-                                    ? 'bg-white border-black'
-                                    : 'bg-zinc-100/70 border-zinc-200 opacity-70'
-                                }`}
-                              >
-                                <div
-                                  className={`w-9 h-9 rounded-lg flex items-center justify-center font-mono font-black text-xs shrink-0 ${
-                                    isReached ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-500'
-                                  }`}
-                                >
-                                  {lvl}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                  <div className="flex items-center gap-1.5">
-                                    <span className="font-mono text-xs font-bold text-black truncate">
-                                      {milestoneTitle}
-                                    </span>
-                                    {isCurrentMilestone && (
-                                      <span className="px-1.5 py-0.2 rounded bg-gris text-black font-mono text-[13px] font-black ">
-                                        Actuel
-                                      </span>
-                                    )}
-                                  </div>
-                                  <span className="text-[13px] font-mono text-zinc-500 block mt-0.5">
-                                    Niveau {lvl} • {isReached ? 'Débloqué' : 'Verrouillé'}
-                                  </span>
-                                </div>
-                                <div className="shrink-0 mt-1">
-                                  {isReached ? (
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                                  ) : (
-                                    <Lock className="w-4 h-4 text-zinc-400" />
-                                  )}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               {/* ================= CONDITION : VUE GLOBALE 1000 NIVEAUX (AVEC 12 ORDRES DE PRESTIGE) ================= */}
-              {levelViewMode === 'global' && (
+              {(
                 <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-zinc-200">
                   <div>
@@ -881,7 +366,7 @@ export default function PilotAccountPage() {
                       La Voie de l’Atelier : Progression vers le Niveau 1000
                     </h2>
                     <p className="text-xs text-zinc-600 font-normal mt-1 max-w-2xl">
-                      Chaque réparation et rapport d’atelier vous fait grimper dans la hiérarchie mondiale. Débloquez de nouveaux titres honorifiques, des multiplicateurs d XP et des privilèges exclusifs auprès des constructeurs.
+                      Chaque réparation racontée te fait gagner des points, donc un niveau et un titre. C’est un jeu : il n’y a rien à acheter ni à recevoir.
                     </p>
                   </div>
 
@@ -913,7 +398,7 @@ export default function PilotAccountPage() {
                 <div className="mt-6 mb-6">
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-mono text-xs font-bold text-black">
-                      Les 12 Ordres Majeurs de l’Écosystème :
+                      Les 12 ordres
                     </span>
                     <span className="text-[14px] font-mono text-zinc-500">
                       Cliquez sur un ordre pour explorer ses paliers
@@ -1045,14 +530,6 @@ export default function PilotAccountPage() {
                         </p>
                       </div>
                     </div>
-                    <div className="text-left md:text-right shrink-0">
-                      <span className="text-[13px] font-mono text-zinc-500 block font-bold">
-                        Grand Privilège :
-                      </span>
-                      <span className="text-xs font-mono font-bold text-black">
-                        {activeOrder.grandPerk}
-                      </span>
-                    </div>
                   </div>
                 )}
 
@@ -1137,22 +614,6 @@ export default function PilotAccountPage() {
                           </div>
                         </div>
 
-                        {/* Liste des Avantages */}
-                        <div className="mt-3 pt-2.5 border-t border-zinc-200 grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                          {lvl.perks.map((perk, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-start gap-2 text-[14px] font-mono text-zinc-700"
-                            >
-                              <CheckCircle2
-                                className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                  isUnlocked ? 'text-emerald-600' : 'text-zinc-400'
-                                }`}
-                              />
-                              <span className="leading-snug break-words">{perk}</span>
-                            </div>
-                          ))}
-                        </div>
                       </div>
                     );
                   })}
@@ -1173,7 +634,7 @@ export default function PilotAccountPage() {
                     12 Trophées & Badges de Distinction
                   </h2>
                   <p className="text-xs text-zinc-600 font-normal mt-0.5">
-                    Affichés publiquement à côté de votre pseudo sur le forum, le catalogue et vos fiches de dépannage pour certifier votre expertise.
+                    Ils se débloquent avec tes réparations, dans ce navigateur.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1313,100 +774,6 @@ export default function PilotAccountPage() {
           </div>
         )}
 
-        {/* ================= 3. CODES RÉDUCTIONS PARTENAIRES ================= */}
-        {activeTab === 'rewards' && (
-          <div className="space-y-6">
-            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
-              <div className="flex items-center justify-between mb-1">
-                <h2 className="text-xl font-mono font-black text-black">
-                  Codes Promos & Récompenses Partenaires
-                </h2>
-                <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 font-mono text-[13px] font-bold">
-                  Bons d’achat réels
-                </span>
-              </div>
-              <p className="text-xs text-zinc-600 font-normal mb-6">
-                Chaque palier d’atelier atteint débloque des pourcentages de réduction auprès des plus grands shops FPV partenaires (Drone-FPV-Racer, StudioSPORT, etc.).
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {PARTNER_REWARDS.map((rew) => {
-                  const unlocked = (pilot?.level || 1) >= rew.minLevelRequired;
-                  const isCopied = copiedCodeId === rew.id;
-
-                  return (
-                    <div
-                      key={rew.id}
-                      className={`p-5 rounded-xl border-2 transition-all flex flex-col justify-between ${
-                        unlocked
-                          ? 'border-black bg-white'
-                          : 'border-zinc-200 bg-zinc-50/70 opacity-60'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-mono font-bold text-zinc-500 ">
-                            {rew.partnerName}
-                          </span>
-                          <span
-                            className={`px-2 py-0.5 rounded text-[13px] font-mono font-black  ${
-                              unlocked
-                                ? 'bg-gris text-black'
-                                : 'bg-zinc-200 text-zinc-600'
-                            }`}
-                          >
-                            {rew.discountLabel}
-                          </span>
-                        </div>
-                        <h3 className="font-mono font-black text-base text-black mb-1">
-                          {rew.description}
-                        </h3>
-                        <p className="text-xs text-zinc-600">
-                          Requis : Niveau {rew.minLevelRequired} (
-                          {PILOT_LEVELS.find((l) => l.level === rew.minLevelRequired)?.title})
-                        </p>
-                      </div>
-
-                      <div className="mt-4 pt-3 border-t border-zinc-200">
-                        {unlocked ? (
-                          <div className="flex items-center justify-between gap-2">
-                            <code className="px-3 py-1.5 rounded-lg bg-zinc-100 border border-zinc-300 font-mono font-black text-sm text-black flex-1 text-center">
-                              {rew.promoCode}
-                            </code>
-                            <button
-                              type="button"
-                              onClick={() => handleCopyCode(rew.id, rew.promoCode)}
-                              className={`h-9 px-3 rounded-lg font-mono text-xs font-bold  transition-colors flex items-center gap-1.5 cursor-pointer ${
-                                isCopied
-                                  ? 'bg-emerald-600 text-white'
-                                  : 'bg-black text-white hover:bg-zinc-800'
-                              }`}
-                            >
-                              {isCopied ? (
-                                <>
-                                  <Check className="w-3.5 h-3.5" /> Copié
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3.5 h-3.5" /> Copier
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        ) : (
-                          <div className="flex items-center justify-center gap-1.5 py-2 text-zinc-500 font-mono text-xs font-bold">
-                            <Lock className="w-3.5 h-3.5" /> Verrouillé (Palier non atteint)
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* ================= 4. HISTORIQUE DES RAPPORTS D'ATELIER ================= */}
         {activeTab === 'reports' && (
           <div className="space-y-6">
@@ -1511,82 +878,6 @@ export default function PilotAccountPage() {
                   </button>
                 </div>
               )}
-            </div>
-          </div>
-        )}
-
-        {/* ================= 5. SITES PARTENAIRES MUTUALISÉS ================= */}
-        {activeTab === 'ecosystem' && (
-          <div className="space-y-6">
-            <div className="bg-white rounded-2xl border-2 border-dashed border-trait p-6 sm:p-8">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded bg-gris text-black font-mono text-[13px] font-black ">
-                  Single Sign-On (SSO)
-                </span>
-                <span className="text-xs font-mono text-zinc-500 font-bold ">
-                  Écosystème FPV France
-                </span>
-              </div>
-              <h2 className="text-xl font-mono font-black text-black mb-2">
-                Les 7 Sites Mutualisés du Réseau
-              </h2>
-              <p className="text-xs text-zinc-600 font-normal mb-6">
-                Chaque site se spécialise dans une famille de composants pour offrir le catalogue le plus exhaustif au monde. Votre compte, vos niveaux, votre réputation et vos codes promos sont reconnus automatiquement sur l’ensemble du réseau.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {ECOSYSTEM_SITES.map((site) => (
-                  <div
-                    key={site.id}
-                    className="p-5 rounded-xl border-2 border-zinc-200 hover:border-black bg-zinc-50 transition-all flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono font-black text-base text-black">
-                            {site.name}
-                          </span>
-                          <span className="text-[13px] font-mono text-zinc-400">
-                            ({site.domain})
-                          </span>
-                        </div>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[13px] font-bold">
-                          {site.status}
-                        </span>
-                      </div>
-
-                      <p className="text-xs text-zinc-700 font-medium mb-3">
-                        {site.role}
-                      </p>
-
-                      <div className="flex flex-wrap gap-1.5">
-                        {site.components.map((comp, idx) => (
-                          <span
-                            key={idx}
-                            className="px-2 py-0.5 rounded-md bg-white border border-zinc-200 font-mono text-[13px] text-zinc-600"
-                          >
-                            {comp}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-zinc-200 flex items-center justify-between text-xs font-mono">
-                      <span className="text-zinc-500">Mutualisation active (SSO)</span>
-                      <a
-                        href={getEcosystemPartnerUrl(site.domain, pilot)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-red-600 hover:text-black font-bold flex items-center gap-1 transition-colors"
-                        title={`Accéder à ${site.name} avec ma session SSO`}
-                      >
-                        <span>Accéder au site</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         )}

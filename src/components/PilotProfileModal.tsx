@@ -1,26 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   X,
-  Award,
-  Sparkles,
-  ShieldCheck,
   CheckCircle2,
-  Copy,
-  Check,
-  ExternalLink,
-  ChevronRight,
-  TrendingUp,
-  Gift,
-  Flame,
   FileText
 } from 'lucide-react';
 import {
   PilotProfile,
   PILOT_LEVELS,
   ALL_PILOT_BADGES,
-  PARTNER_REWARDS,
   getLevelFromXp
 } from '@/data/pilotGamification';
 
@@ -37,7 +26,7 @@ export function PilotProfileModal({
   profile,
   onUpdateCallsign,
 }: PilotProfileModalProps) {
-  const [activeTab, setActiveTab] = useState<'profile' | 'rewards' | 'badges' | 'history'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'badges' | 'history'>('profile');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   if (!isOpen) return null;
@@ -122,7 +111,6 @@ export function PilotProfileModal({
         <div className="flex items-center gap-1 border-b border-neutral-200 px-5 pt-3 overflow-x-auto shrink-0 bg-white">
           {[
             { id: 'profile', label: 'Vue d’ensemble & Stats' },
-            { id: 'rewards', label: `Codes Récompenses (${PARTNER_REWARDS.length})` },
             { id: 'badges', label: `Badges (${profile.unlockedBadges.length}/${ALL_PILOT_BADGES.length})` },
             { id: 'history', label: `Rapports Soumis (${profile.historyReports.length})` },
           ].map((tab) => (
@@ -178,21 +166,6 @@ export function PilotProfileModal({
                 </div>
               </div>
 
-              {/* Avantages du niveau actuel */}
-              <div className="p-4 rounded-2xl border border-neutral-200 bg-white space-y-2.5">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-amber-500" />
-                  <span className="text-xs font-black text-black">
-                    Vos Avantages Débloqués au Niveau {currentLevelInfo.level} :
-                  </span>
-                </div>
-                <ul className="space-y-1.5 text-xs text-neutral-700 list-disc pl-5">
-                  {currentLevelInfo.perks.map((perk, idx) => (
-                    <li key={idx} className="leading-snug font-medium">{perk}</li>
-                  ))}
-                </ul>
-              </div>
-
               {/* Prochain palier */}
               {nextLevel && (
                 <div className="p-4 rounded-2xl bg-neutral-900 text-white flex items-center justify-between gap-3 text-xs">
@@ -200,100 +173,12 @@ export function PilotProfileModal({
                     <span className="text-[13px] font-bold text-emerald-400 block">
                       Prochain Palier : Niveau {nextLevel.level} ({nextLevel.title})
                     </span>
-                    <span className="text-neutral-300 font-medium">
-                      Débloque : {nextLevel.perks[1] || nextLevel.perks[0]}
-                    </span>
                   </div>
                   <span className="font-mono font-black text-amber-300 text-sm">
                     +{nextLevel.minXp - profile.xp} XP
                   </span>
                 </div>
               )}
-            </div>
-          )}
-
-          {/* ONGLET 2 : RÉCOMPENSES & CODES PROMOS PARTENAIRES */}
-          {activeTab === 'rewards' && (
-            <div className="space-y-4">
-              <div>
-                <h4 className="text-sm font-black text-neutral-900">
-                  Codes & Avantages Exclusifs pour les Pilotes Contributeurs
-                </h4>
-                <p className="text-xs text-neutral-500">
-                  Chaque panne résolue et renseignée débloque des réductions concrètes sur le matériel FPV partenaire.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                {PARTNER_REWARDS.map((rew) => {
-                  const isUnlocked = profile.level >= rew.minLevelRequired;
-                  return (
-                    <div
-                      key={rew.id}
-                      className={`p-4 rounded-2xl border transition-all space-y-3 ${
-                        isUnlocked
-                          ? 'border-black bg-white'
-                          : 'border-neutral-200 bg-neutral-50 opacity-60'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-black text-neutral-900">
-                            {rew.partnerName}
-                          </span>
-                          <span className="px-2 py-0.5 rounded text-[13px] font-mono font-bold bg-neutral-100 text-neutral-600">
-                            {rew.partnerDomain}
-                          </span>
-                        </div>
-
-                        {isUnlocked ? (
-                          <span className="px-2.5 py-0.5 rounded-full text-[13px] font-black bg-emerald-500 text-white">
-                            DÉBLOQUÉ ✓
-                          </span>
-                        ) : (
-                          <span className="px-2.5 py-0.5 rounded-full text-[13px] font-bold bg-neutral-200 text-neutral-600">
-                            REQUIS : NIV. {rew.minLevelRequired}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 border-t border-neutral-100">
-                        <div>
-                          <p className="text-xs font-bold text-neutral-900">
-                            {rew.discountLabel}
-                          </p>
-                          <p className="text-[14px] text-neutral-500">
-                            {rew.description}
-                          </p>
-                        </div>
-
-                        {isUnlocked ? (
-                          <button
-                            onClick={() => handleCopyCode(rew.promoCode)}
-                            className="px-3.5 py-1.5 rounded-xl bg-black text-white hover:bg-neutral-800 text-xs font-mono font-bold transition-all flex items-center gap-1.5 shrink-0"
-                          >
-                            {copiedCode === rew.promoCode ? (
-                              <>
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                <span>Copié !</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3.5 h-3.5 text-neutral-300" />
-                                <span>Code : {rew.promoCode}</span>
-                              </>
-                            )}
-                          </button>
-                        ) : (
-                          <span className="text-[14px] font-bold text-neutral-400">
-                            Gagnez encore {PILOT_LEVELS.find((l) => l.level === rew.minLevelRequired)!.minXp - profile.xp} XP pour débloquer
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
           )}
 

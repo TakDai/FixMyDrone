@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/catalogue/`, lastModified, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/forum/`, lastModified, changeFrequency: 'daily', priority: 0.8 },
     { url: `${baseUrl}/specs/`, lastModified, changeFrequency: 'weekly', priority: 0.6 },
+    ...['mentions-legales', 'confidentialite', 'cgu'].map((p) => ({ url: `${baseUrl}/${p}/`, lastModified, changeFrequency: 'yearly' as const, priority: 0.2 })),
   ];
 
   const diagnostics: MetadataRoute.Sitemap = Object.keys(DIAGNOSTIC_DEFINITIONS).map((id) => ({

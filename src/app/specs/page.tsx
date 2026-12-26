@@ -227,7 +227,8 @@ export default function SpecsPage() {
       <Suspense
         fallback={
           <div className="max-w-[1432px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-14">
-            La fiche arrive…
+            <h1 className="text-[38px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">Fiches techniques</h1>
+            <p className="mt-3">La fiche arrive…</p>
           </div>
         }
       >

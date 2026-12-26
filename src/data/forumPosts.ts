@@ -1,6 +1,8 @@
 import { CommunityPost } from '@/types';
 
-export const FORUM_POSTS: CommunityPost[] = [
+/* Résumés écrits à partir de discussions publiques (Reddit, RCGroups…). Ils portaient des pseudos, des portraits et des
+   titres d’experts inventés : ce sont des synthèses du site, et c’est ce que la page dit maintenant. */
+const RESUMES: CommunityPost[] = [
   {
     id: 'scan-fpv-desync-dshot300',
     title: '[Scan r/fpv] Desync aléatoire en vol / flip brutal : passer en DShot300, PID 8k/4k & Demag High',
@@ -1167,7 +1169,7 @@ export interface SeededForumComment {
   isAcceptedSolution?: boolean;
 }
 
-export const SEEDED_FORUM_COMMENTS: Record<string, SeededForumComment[]> = {
+const EXTRAITS: Record<string, SeededForumComment[]> = {
   'scan-fpv-desync-dshot300': [
     {
       id: 'c-desync-1',
@@ -1576,3 +1578,15 @@ export const SEEDED_FORUM_COMMENTS: Record<string, SeededForumComment[]> = {
     },
   ],
 };
+
+const SIGNATURE = 'Résumé FixMyDrone';
+export const FORUM_POSTS: CommunityPost[] = RESUMES.map((p) => ({
+  ...p,
+  author: { ...p.author, name: SIGNATURE, callsign: SIGNATURE, avatar: '' },
+  views: 0,
+}));
+
+/* Même règle pour les réponses : ni pseudo, ni note, ni « vérifié » qu'on ne peut pas prouver. */
+export const SEEDED_FORUM_COMMENTS: Record<string, SeededForumComment[]> = Object.fromEntries(
+  Object.entries(EXTRAITS).map(([id, l]) => [id, l.map((c) => ({ ...c, author: SIGNATURE, badge: '', rating: 0, likes: 0, createdAt: c.createdAt.replace(/\s*·\s*Vérifié/i, ''), replyTo: undefined }))]),
+);

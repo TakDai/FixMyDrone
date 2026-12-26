@@ -1,19 +1,13 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   User,
   ChevronDown,
-  Sparkles,
-  Award,
-  Gift,
   FileText,
-  Globe,
   LogOut,
-  Radio,
-  ExternalLink,
 } from 'lucide-react';
 import {
   PilotProfile,
@@ -147,7 +141,7 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
                 className={`${PILULE} border-dashed border-trait hover:border-solid hover:border-black cursor-pointer`}
               >
                 <User className="w-3.5 h-3.5" />
-                <span>Connexion</span>
+                <span>Mon profil</span>
               </button>
             )}
 
@@ -194,18 +188,8 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
                     className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-black hover:bg-zinc-100 transition-colors"
                   >
                     <User className="w-4 h-4 text-zinc-600" />
-                    <span>Mon compte</span>
+                    <span>Mon profil</span>
                   </Link>
-
-                  <Link
-                    href="/compte#rewards"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-black hover:bg-zinc-100 transition-colors"
-                  >
-                    <Gift className="w-4 h-4" />
-                    <span>Codes de réduction</span>
-                  </Link>
-
                   <Link
                     href="/compte#reports"
                     onClick={() => setMenuOpen(false)}
@@ -214,16 +198,6 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
                     <FileText className="w-4 h-4 text-blue-600" />
                     <span>Rapports d’atelier</span>
                   </Link>
-
-                  <Link
-                    href="/compte#ecosystem"
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-black hover:bg-zinc-100 transition-colors"
-                  >
-                    <Globe className="w-4 h-4 text-purple-600" />
-                    <span className="flex-1">Mes sites reliés</span>
-                  </Link>
-
                   <hr className="my-1 border-zinc-200" />
 
                   <button
@@ -232,7 +206,7 @@ export function EcosystemTopNav({ className = '', activeTab }: EcosystemTopNavPr
                     className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-red-600 hover:bg-red-50 transition-colors text-left w-full cursor-pointer"
                   >
                     <LogOut className="w-4 h-4 text-red-500" />
-                    <span>Déconnexion</span>
+                    <span>Fermer le profil</span>
                   </button>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 // Système de Gamification, Niveaux de Pilotes, Badges et Récompenses Partenaires
-// Mutualisation des comptes pour tout l'écosystème Quad
+// Profil de pilote, gardé dans le navigateur
 
 export interface PilotBadge {
   id: string;
@@ -10,17 +10,6 @@ export interface PilotBadge {
   unlockedAt?: string;
 }
 
-export interface PartnerReward {
-  id: string;
-  partnerName: string;
-  partnerDomain: string;
-  discountLabel: string;
-  promoCode: string;
-  minLevelRequired: number;
-  description: string;
-  isUnlocked: boolean;
-}
-
 export interface PilotLevelInfo {
   level: number;
   title: string;
@@ -28,7 +17,6 @@ export interface PilotLevelInfo {
   maxXp: number;
   colorClass: string;
   badgeBg: string;
-  perks: string[];
   orderId?: string;
   orderNumber?: number;
   orderName?: string;
@@ -46,7 +34,6 @@ export interface MajorPrestigeOrder {
   badgeBg: string;
   icon: string;
   description: string;
-  grandPerk: string;
 }
 
 export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
@@ -61,7 +48,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-neutral-100 text-neutral-800 border-neutral-300',
     icon: '🛠️',
     description: 'Premières soudures, tests de continuité multimètre et familiarisation avec Betaflight.',
-    grandPerk: 'Code -5% Multi-Motors.fr & BindMyQuad.fr + Accès complet aux fiches de pannes IA',
   },
   {
     id: 'order-2',
@@ -74,7 +60,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-blue-50 text-blue-800 border-blue-300',
     icon: '🔩',
     description: 'Montages complets, gestion du Smoke Stopper, flash des firmwares ESC Bluejay et AM32.',
-    grandPerk: 'Code -8% + Frais de port offerts dès 4 moteurs + Droit de vote sur les pannes résolues',
   },
   {
     id: 'order-3',
@@ -87,7 +72,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-300',
     icon: '🔥',
     description: 'Micro-soudures sur pads CMS arrachés, remplacement de MOSFETs ESC et débug de bus SPI.',
-    grandPerk: 'Code -10% VIP Permanent multi-boutiques + Mention "Expert Résolution" sur le forum',
   },
   {
     id: 'order-4',
@@ -100,7 +84,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-purple-50 text-purple-800 border-purple-300',
     icon: '📊',
     description: 'Analyse spectrale FFT, accordage PID poussé, filtres RPM dynamiques et suppression du jello.',
-    grandPerk: 'Code -12% Multi-Motors.fr + Buzzer autonome Vifly Finder offert dès 35€',
   },
   {
     id: 'order-5',
@@ -113,7 +96,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-cyan-50 text-cyan-800 border-cyan-300',
     icon: '📡',
     description: 'Maîtrise d’ExpressLRS Gemini, Crossfire 868MHz, diagrammes de rayonnement et liaisons 20km+.',
-    grandPerk: 'Code -10% BindMyQuad + Accès prioritaire aux bulletins de séries et firmwares beta',
   },
   {
     id: 'order-6',
@@ -126,7 +108,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-indigo-50 text-indigo-800 border-indigo-300',
     icon: '🕶️',
     description: 'Optimisation des flux DJI O3, Walksnail Avatar HD et HDZero avec réglages thermiques d’usine.',
-    grandPerk: 'Code -10% CammyQuad Lunettes & VTX + Canal direct d’échange avec les fabricants',
   },
   {
     id: 'order-7',
@@ -139,7 +120,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-orange-50 text-orange-800 border-orange-300',
     icon: '🧱',
     description: 'Conception de quads blindés ultra-résistants aux impacts de béton et réparations extrêmes.',
-    grandPerk: 'Certification officielle "Atelier Agréé FixMyDrone" + Médaille physique d’étain personnalisée',
   },
   {
     id: 'order-8',
@@ -152,7 +132,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-amber-50 text-amber-800 border-amber-300',
     icon: '🎓',
     description: 'Transmission du savoir, formation des nouveaux arrivants et homologation des guides d’atelier.',
-    grandPerk: 'Pouvoir de modération et d’homologation officielle sur tous les tutoriels de l’écosystème',
   },
   {
     id: 'order-9',
@@ -165,7 +144,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-teal-50 text-teal-800 border-teal-300',
     icon: '📐',
     description: 'Conception de frames carbone sur-mesure (T700/Toray), pièces TPU optimisées et flux CFD.',
-    grandPerk: 'Code -15% MakeMyFrame Carbone & TPU + Découpe de prototypes offerts à l’atelier',
   },
   {
     id: 'order-10',
@@ -178,7 +156,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-sky-50 text-sky-800 border-sky-300',
     icon: '🛰️',
     description: 'Navigation inertielle autonome, fusion de capteurs GNSS multi-constellations et baromètres.',
-    grandPerk: 'Dotation trimestrielle de capteurs et GPS Rescue neufs par FindMyQuad.fr',
   },
   {
     id: 'order-11',
@@ -191,7 +168,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-300',
     icon: '👑',
     description: 'Reconnaissance planétaire, conseil technique auprès des écuries de course et juré international.',
-    grandPerk: 'Statut Ambassadeur Mondial + Prototypes constructeurs envoyés avant toute annonce publique',
   },
   {
     id: 'order-12',
@@ -204,7 +180,6 @@ export const PRESTIGE_ORDERS: MajorPrestigeOrder[] = [
     badgeBg: 'bg-gradient-to-r from-red-500 to-amber-500 text-white border-red-600 shadow-sm',
     icon: '⚡',
     description: 'Le sommet ultime de l’ingénierie et du pilotage FPV. Maîtrise absolue du vol et des composants.',
-    grandPerk: 'Inscription éternelle au Panthéon Mondial FixMyDrone + Cadre titane personnalisé gravé au laser',
   },
 ];
 
@@ -601,7 +576,7 @@ export interface EcosystemSiteInfo {
   domain: string;
   role: string;
   components: string[];
-  status: 'Connecté (SSO)' | 'Actif';
+  status: 'Actif';
   color: string;
 }
 
@@ -613,7 +588,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     domain: 'fixmydrone.fr',
     role: 'Plateforme centrale de diagnostic IA & Forum d’entraide communautaire',
     components: ['Tous composants', 'Diagnostic IA', 'Rapports d’Atelier'],
-    status: 'Connecté (SSO)',
+    status: 'Actif',
     color: '#000000',
   },
   {
@@ -622,7 +597,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     domain: 'multi-motors.fr',
     role: 'Catalogue de référence mondial des moteurs brushless FPV (13 824 réf)',
     components: ['Moteurs Brushless', 'Stators', 'Cloches', 'Roulements'],
-    status: 'Connecté (SSO)',
+    status: 'Actif',
     color: '#686868',
   },
   {
@@ -631,7 +606,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     domain: 'bindmyquad.fr',
     role: 'Plateforme dédiée aux protocoles radio, récepteurs RX et antennes',
     components: ['Radio', 'RX ExpressLRS', 'TBS Crossfire', 'Antennes RX'],
-    status: 'Connecté (SSO)',
+    status: 'Actif',
     color: '#7b7b7b',
   },
   {
@@ -640,7 +615,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     domain: 'cammyquad.fr',
     role: 'Catalogue et comparateur vidéo HD / Analogique, VTX et optiques',
     components: ['VTX HD / O3', 'Lunettes FPV', 'Caméras', 'Antennes VTX'],
-    status: 'Connecté (SSO)',
+    status: 'Actif',
     color: '#717171',
   },
   {
@@ -649,7 +624,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     domain: 'makemyframe.fr',
     role: 'Base de données des châssis carbone, hélices et impressions 3D TPU',
     components: ['Châssis Carbone', 'Hélices', 'Pièces TPU'],
-    status: 'Connecté (SSO)',
+    status: 'Actif',
     color: '#919191',
   },
   {
@@ -658,7 +633,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     domain: 'makemyquad.fr',
     role: 'Gestion des stacks électroniques, batteries LiPo et configuration CLI',
     components: ['Contrôleurs FC', 'Variateurs ESC', 'Batteries LiPo', 'Betaflight'],
-    status: 'Connecté (SSO)',
+    status: 'Actif',
     color: '#a6a6a6',
   },
   {
@@ -667,7 +642,7 @@ export const ECOSYSTEM_SITES: EcosystemSiteInfo[] = [
     domain: 'findmyquad.fr',
     role: 'Systèmes de localisation, buzzers autonomes et modules GPS Rescue',
     components: ['GPS Rescue', 'Buzzers Autonomes Vifly', 'Beacons'],
-    status: 'Connecté (SSO)',
+    status: 'Actif',
     color: '#939393',
   },
 ];
@@ -799,17 +774,6 @@ function generateAll1000Levels(): PilotLevelInfo[] {
       title = `${adj} ${domainShort} (Échelon ${stepIdx})`;
     }
 
-    // 4. Avantages & Perks spécifiques
-    const perks: string[] = [
-      order.grandPerk,
-      `Multiplicateur XP Atelier x${(1 + (lvl - 1) * 0.005).toFixed(2)} sur les rapports`,
-      `Distinction publique : Membre officiel Ordre ${order.romanNumeral} (Niv. ${lvl}/1000)`,
-    ];
-
-    if (lvl % 50 === 0) {
-      perks.push(`Cadeau d’atelier débloqué : Box partenaire de composants palier ${lvl}`);
-    }
-
     levels.push({
       level: lvl,
       title,
@@ -817,7 +781,6 @@ function generateAll1000Levels(): PilotLevelInfo[] {
       maxXp,
       colorClass: order.themeColor,
       badgeBg: order.badgeBg,
-      perks,
       orderId: order.id,
       orderNumber: order.orderNumber,
       orderName: order.name,
@@ -905,7 +868,7 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
   {
     id: 'ecosystem-pilot',
     name: 'Pilote de l’Écosystème',
-    description: 'Compte mutualisé SSO actif et synchronisé sur les sites du réseau FPV.',
+    description: 'A créé son profil de pilote.',
     icon: '🌐',
     category: 'community',
   },
@@ -919,104 +882,21 @@ export const ALL_PILOT_BADGES: PilotBadge[] = [
 ];
 
 // 4. Récompenses & Codes Promos Partenaires Déblocables (Écosystème FPV)
-export const PARTNER_REWARDS: PartnerReward[] = [
-  {
-    id: 'rew-multimotors-5',
-    partnerName: 'Multi-Motors.fr',
-    partnerDomain: 'multi-motors.fr',
-    discountLabel: '-5% sur votre commande de moteurs',
-    promoCode: 'FIXMYDRONE5',
-    minLevelRequired: 2,
-    description: 'Valable sur plus de 13 824 références de moteurs FPV.',
-    isUnlocked: false,
-  },
-  {
-    id: 'rew-bindmyquad-5',
-    partnerName: 'BindMyQuad.fr',
-    partnerDomain: 'bindmyquad.fr',
-    discountLabel: '-5% sur les récepteurs & antennes RX',
-    promoCode: 'BINDRESCUE5',
-    minLevelRequired: 2,
-    description: 'Valable sur RadioMaster, BETAFPV, TBS Crossfire et ELRS.',
-    isUnlocked: false,
-  },
-  {
-    id: 'rew-cammyquad-7',
-    partnerName: 'CammyQuad.fr',
-    partnerDomain: 'cammyquad.fr',
-    discountLabel: '-7% sur les VTX, caméras & antennes',
-    promoCode: 'CAMMYHD7',
-    minLevelRequired: 3,
-    description: 'Valable sur DJI O3, Walksnail Avatar, Caddx et Foxeer.',
-    isUnlocked: false,
-  },
-  {
-    id: 'rew-multimotors-8',
-    partnerName: 'Multi-Motors.fr',
-    partnerDomain: 'multi-motors.fr',
-    discountLabel: '-8% + Port Offert dès 4 moteurs',
-    promoCode: 'TECHBUILDER8',
-    minLevelRequired: 3,
-    description: 'Réservé aux pilotes certifiés niveau 3 Tech Builder.',
-    isUnlocked: false,
-  },
-  {
-    id: 'rew-makemyquad-8',
-    partnerName: 'MakeMyQuad.fr',
-    partnerDomain: 'makemyquad.fr',
-    discountLabel: '-8% sur les stacks FC/ESC & LiPos',
-    promoCode: 'MAKEMYSTACK8',
-    minLevelRequired: 4,
-    description: 'Valable sur SpeedyBee, T-Motor, CNHL et Tattu.',
-    isUnlocked: false,
-  },
-  {
-    id: 'rew-ecosystem-vip-10',
-    partnerName: 'Écosystème FPV Partenaires',
-    partnerDomain: 'makemyquad.fr / cammyquad.fr',
-    discountLabel: '-10% VIP Permanent',
-    promoCode: 'FPVDOCTOR10',
-    minLevelRequired: 4,
-    description: 'Accès VIP sur l’ensemble des shops de l’écosystème quad.',
-    isUnlocked: false,
-  },
-  {
-    id: 'rew-makemyframe-10',
-    partnerName: 'MakeMyFrame.fr',
-    partnerDomain: 'makemyframe.fr',
-    discountLabel: '-10% sur les châssis carbone & pièces TPU',
-    promoCode: 'FRAMEPRO10',
-    minLevelRequired: 5,
-    description: 'Valable sur ImpulseRC, GEPRC et impressions 3D TPU haute résistance.',
-    isUnlocked: false,
-  },
-  {
-    id: 'rew-multimotors-12',
-    partnerName: 'Multi-Motors.fr',
-    partnerDomain: 'multi-motors.fr',
-    discountLabel: '-12% VIP sur toute la boutique',
-    promoCode: 'MULTIVIP12',
-    minLevelRequired: 6,
-    description: 'Remise maximale accordée aux maîtres d’atelier et accordeurs PID.',
-    isUnlocked: false,
-  },
-];
-
 // 5. Profil par défaut initialisé
 export const DEFAULT_PILOT_PROFILE: PilotProfile = {
   id: 'pilot-current-user',
   callsign: 'ROOKIE_PILOTE',
-  email: 'pilote@fixmydrone.fr',
-  avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&h=120&q=80',
+  email: '',
+  avatar: '',
   xp: 150,
   level: 2,
   levelTitle: 'Padawan du Fer',
   role: 'Pilote',
   isLoggedIn: false,
-  fixesResolvedCount: 1,
+  fixesResolvedCount: 0,
   detailedReportsCount: 0,
-  communityHelpfulVotes: 3,
-  reviewsCount: 2,
+  communityHelpfulVotes: 0,
+  reviewsCount: 0,
   siteXp: {
     'fixmydrone': 80,
     'multi-motors': 40,
@@ -1027,14 +907,14 @@ export const DEFAULT_PILOT_PROFILE: PilotProfile = {
     'findmyquad': 0,
   },
   activityMetrics: {
-    reviewsCount: 2,
-    fixesCount: 1,
-    communityVotesCount: 3,
+    reviewsCount: 0,
+    fixesCount: 0,
+    communityVotesCount: 0,
     tuningPresetsCount: 0,
   },
   unlockedBadges: [ALL_PILOT_BADGES[0]],
   historyReports: [],
-  createdAt: 'Novembre 2026',
+  createdAt: '',
 };
 
 /**
@@ -1111,7 +991,6 @@ const USERS_DB_KEY = 'fpv_ecosystem_users_db_v1';
 
 export interface StoredUserAccount {
   email: string;
-  password?: string;
   profile: PilotProfile;
 }
 
@@ -1119,7 +998,13 @@ export function getAllRegisteredUsers(): Record<string, StoredUserAccount> {
   if (typeof window === 'undefined') return {};
   try {
     const raw = localStorage.getItem(USERS_DB_KEY);
-    return raw ? JSON.parse(raw) : {};
+    const db: Record<string, StoredUserAccount & { password?: string }> = raw ? JSON.parse(raw) : {};
+    // L'ancienne version gardait le mot de passe en clair dans le navigateur : on l'efface dès qu'on le croise.
+    if (Object.values(db).some((c) => 'password' in c)) {
+      Object.values(db).forEach((c) => delete c.password);
+      localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+    }
+    return db;
   } catch {
     return {};
   }
@@ -1139,78 +1024,19 @@ export function saveUserToDirectory(account: StoredUserAccount): void {
 /**
  * Génère le lien d'accès SSO vers un site partenaire de l'écosystème
  */
-export function getEcosystemPartnerUrl(siteDomain: string, currentPilot?: PilotProfile | null): string {
-  const base = `https://${siteDomain}`;
-  if (!currentPilot || !currentPilot.isLoggedIn || !currentPilot.email) {
-    return base;
-  }
-  const ssoParams = new URLSearchParams({
-    sso_source: 'fixmydrone.fr',
-    sso_email: currentPilot.email,
-    sso_name: currentPilot.callsign || '',
-    sso_level: String(currentPilot.level || 1),
-  });
-  return `${base}/?${ssoParams.toString()}`;
+export function getEcosystemPartnerUrl(siteDomain: string, _pilot?: PilotProfile | null): string {
+  // Jamais d'email ni de pseudo dans une adresse : ils resteraient dans les journaux des deux sites.
+  void _pilot;
+  return `https://${siteDomain}`;
 }
 
 /**
- * Vérifie et applique un jeton ou payload SSO reçu dans l'URL depuis Multi-Motors ou un autre site partenaire
- * Exemple : ?sso_email=pilote@fpv.fr&sso_name=AlexFPV
- */
-export function checkAndApplyUrlSso(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const ssoEmail = params.get('sso_email') || params.get('email');
-    const ssoName = params.get('sso_name') || params.get('name') || params.get('sso_callsign');
-    const ssoRole = params.get('sso_role') || params.get('role');
-
-    if (ssoEmail && ssoEmail.includes('@')) {
-      const normEmail = ssoEmail.toLowerCase().trim();
-      const callsign = (ssoName || normEmail.split('@')[0]).trim().toUpperCase();
-      
-      const db = getAllRegisteredUsers();
-      const existing = db[normEmail];
-      
-      const profile: PilotProfile = existing ? {
-        ...existing.profile,
-        callsign: callsign || existing.profile.callsign,
-        isLoggedIn: true,
-      } : {
-        ...DEFAULT_PILOT_PROFILE,
-        id: `pilot-${Date.now()}`,
-        callsign,
-        email: normEmail,
-        isLoggedIn: true,
-        xp: 150,
-        level: 2,
-        levelTitle: 'Padawan du Fer',
-        role: ssoRole === 'admin' ? 'Admin' : ssoRole === 'moderator' ? 'Modérateur' : 'Pilote',
-        createdAt: new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }),
-      };
-
-      savePilotProfile(profile);
-
-      // Nettoyer les paramètres de l'URL sans recharger la page
-      const cleanUrl = window.location.pathname + (window.location.hash || '');
-      window.history.replaceState({}, document.title, cleanUrl);
-      return true;
-    }
-  } catch {
-    // ignore
-  }
-  return false;
-}
-
-/**
- * Récupère le profil pilote mutualisé (SSO Écosystème)
+ * Récupère le profil pilote de ce navigateur
  */
 export function loadPilotProfile(): PilotProfile {
   if (typeof window === 'undefined') return DEFAULT_PILOT_PROFILE;
   try {
-    // Vérification prioritaire si un SSO arrive via l'URL
-    checkAndApplyUrlSso();
-
+    getAllRegisteredUsers(); // efface au passage un ancien mot de passe gardé en clair
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('fixmydrone_pilot_profile_v1');
     if (!raw) return DEFAULT_PILOT_PROFILE;
     const parsed = JSON.parse(raw);
@@ -1225,9 +1051,9 @@ export function loadPilotProfile(): PilotProfile {
       findmyquad: 0,
     };
     const activityMetrics = parsed.activityMetrics || {
-      reviewsCount: parsed.reviewsCount || 2,
-      fixesCount: parsed.fixesResolvedCount || 1,
-      communityVotesCount: parsed.communityHelpfulVotes || 3,
+      reviewsCount: parsed.reviewsCount || 0,
+      fixesCount: parsed.fixesResolvedCount || 0,
+      communityVotesCount: parsed.communityHelpfulVotes || 0,
       tuningPresetsCount: 0,
     };
     return {
@@ -1244,7 +1070,7 @@ export function loadPilotProfile(): PilotProfile {
 }
 
 /**
- * Sauvegarde le profil pilote mutualisé (SSO Écosystème)
+ * Sauvegarde le profil pilote de ce navigateur
  */
 export function savePilotProfile(profile: PilotProfile): void {
   if (typeof window === 'undefined') return;
@@ -1277,35 +1103,20 @@ export interface AuthResult {
   error?: string;
 }
 
-/**
- * Connexion pilote mutualisée avec vérification de l'annuaire
- */
-export function loginPilot(email: string, password?: string): AuthResult {
-  const normEmail = email.toLowerCase().trim();
-  const db = getAllRegisteredUsers();
-  const existing = db[normEmail];
-
-  if (existing) {
-    if (password && existing.password && existing.password !== password) {
-      return { success: false, error: 'Mot de passe incorrect pour cette adresse email.' };
-    }
-    const profile: PilotProfile = {
-      ...existing.profile,
-      isLoggedIn: true,
-    };
-    savePilotProfile(profile);
-    existing.profile = profile;
-    saveUserToDirectory(existing);
-    return { success: true, user: profile };
+/** Crée le profil de ce navigateur. Un pseudo suffit : il n'y a ni serveur, ni email, ni mot de passe. */
+export function registerPilot(callsign: string): AuthResult {
+  // Un profil refermé sur ce navigateur se rouvre avec ses niveaux.
+  const ancien = loadPilotProfile();
+  if (ancien.id !== DEFAULT_PILOT_PROFILE.id) {
+    const user = { ...ancien, callsign: callsign.trim().toUpperCase(), isLoggedIn: true };
+    savePilotProfile(user);
+    return { success: true, user };
   }
-
-  // Première connexion avec cet email : initialisation automatique avec le pseudo déduit
-  const callsign = normEmail.split('@')[0].toUpperCase();
   const newProfile: PilotProfile = {
     ...DEFAULT_PILOT_PROFILE,
     id: `pilot-${Date.now()}`,
-    callsign,
-    email: normEmail,
+    callsign: callsign.trim().toUpperCase(),
+    email: '',
     isLoggedIn: true,
     xp: 150,
     level: 2,
@@ -1313,44 +1124,6 @@ export function loginPilot(email: string, password?: string): AuthResult {
     createdAt: new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }),
   };
   savePilotProfile(newProfile);
-  saveUserToDirectory({ email: normEmail, password, profile: newProfile });
-  return { success: true, user: newProfile };
-}
-
-/**
- * Inscription pilote mutualisée
- */
-export function registerPilot(callsign: string, email: string, password?: string): AuthResult {
-  const normEmail = email.toLowerCase().trim();
-  const db = getAllRegisteredUsers();
-
-  if (db[normEmail]) {
-    // Compte existant : mise à jour et connexion
-    const updated: PilotProfile = {
-      ...db[normEmail].profile,
-      callsign: callsign.trim().toUpperCase() || db[normEmail].profile.callsign,
-      isLoggedIn: true,
-    };
-    savePilotProfile(updated);
-    db[normEmail].profile = updated;
-    if (password) db[normEmail].password = password;
-    saveUserToDirectory(db[normEmail]);
-    return { success: true, user: updated };
-  }
-
-  const newProfile: PilotProfile = {
-    ...DEFAULT_PILOT_PROFILE,
-    id: `pilot-${Date.now()}`,
-    callsign: callsign.trim().toUpperCase(),
-    email: normEmail,
-    isLoggedIn: true,
-    xp: 150, // Bonus d'inscription de 150 XP direct au niveau 2 !
-    level: 2,
-    levelTitle: 'Padawan du Fer',
-    createdAt: new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }),
-  };
-  savePilotProfile(newProfile);
-  saveUserToDirectory({ email: normEmail, password, profile: newProfile });
   return { success: true, user: newProfile };
 }
 

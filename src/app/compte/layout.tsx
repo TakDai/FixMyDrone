@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Mon compte | FixMyDrone',
+  title: 'Mon profil | FixMyDrone',
   // Page personnelle : rien à indexer.
   robots: { index: false, follow: true },
 };

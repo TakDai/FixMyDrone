@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { PiedDePage } from "@/components/PiedDePage";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fixmydrone.fr"),
   icons: {
     icon: "/icon.svg?v=9",
   },
-  title: "FixMyDrone.fr — Forum, Diagnostics & Catalogue Dépannage Drone FPV",
+  title: "FixMyDrone : trouver et réparer une panne de drone FPV",
   description:
-    "Plateforme communautaire d'entraide pour pilotes de drones FPV en France. Diagnostics de pannes par composant (Moteurs, ESC, FC Betaflight, DJI O3, ExpressLRS) et catalogue interconnecté.",
+    "Clique sur la pièce en panne de ton drone FPV : moteurs, ESC, contrôleur de vol, vidéo, radio. Diagnostic pas à pas, solutions de pilotes et fiches des pièces.",
   keywords: [
     "drone fpv",
     "dépannage drone",
@@ -21,21 +22,21 @@ export const metadata: Metadata = {
     "expresslrs bind",
     "multi-motors",
   ],
-  authors: [{ name: "Communauté FixMyDrone.fr" }],
+  authors: [{ name: "Tom Bigot", url: "https://tom-bigot.fr" }],
   robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
-    title: "FixMyDrone.fr — Dépannage & Catalogue Pièces FPV",
+    title: "FixMyDrone : trouver et réparer une panne de drone FPV",
     description:
       "Toutes les pannes, solutions et fiches pièces interconnectées pour votre quad FPV.",
     url: "https://fixmydrone.fr",
     siteName: "FixMyDrone.fr",
     locale: "fr_FR",
     type: "website",
-    images: [{ url: "/og-fixmydrone.png", width: 1200, height: 630, alt: "FixMyDrone.fr — dépannage et diagnostic de drones FPV" }],
+    images: [{ url: "/og-fixmydrone.png", width: 1200, height: 630, alt: "FixMyDrone, dépannage de drones FPV" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "FixMyDrone.fr — Entraide FPV",
+    title: "FixMyDrone : trouver et réparer une panne de drone FPV",
     description: "Le forum de dépannage interactif pour tous les pilotes de quad FPV.",
     images: ["/og-fixmydrone.png"],
   },
@@ -51,7 +52,7 @@ export default function RootLayout({
       lang="fr"
       className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col bg-fond text-black">{children}</body>
+      <body className="min-h-full flex flex-col bg-fond text-black">{children}<PiedDePage /></body>
     </html>
   );
 }

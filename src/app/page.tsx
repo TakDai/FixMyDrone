@@ -17,7 +17,8 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://fixmydrone.fr/#website',
       url: 'https://fixmydrone.fr/',
-      name: 'FixMyDrone.fr',
+      name: 'FixMyDrone',
+      alternateName: 'fixmydrone.fr',
       inLanguage: 'fr-FR',
       description:
         "Entraide et diagnostics de pannes pour drones FPV : moteurs, ESC, contrôleur de vol, VTX, radio et batteries.",
@@ -48,7 +49,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <h1 className="sr-only">
-        FixMyDrone — dépannage et diagnostic de pannes de drone FPV
+        FixMyDrone, trouver et réparer une panne de drone FPV
       </h1>
       <HomeClient />
       {/* Décors de saison et de fête : le drone reste le même, il s'habille. Voir public/saisons.js. */}

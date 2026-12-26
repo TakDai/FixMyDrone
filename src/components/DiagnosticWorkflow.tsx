@@ -1289,8 +1289,7 @@ export function DiagnosticWorkflow({ componentId }: DiagnosticWorkflowProps) {
                             💡 <span className="font-bold text-white">Solution pilote :</span> {p.solutionSummary}
                           </p>
                           <div className="flex items-center justify-between text-[13px] text-neutral-400 pt-1">
-                            <span>Par {p.author.callsign} ({p.author.badge})</span>
-                            <span className="text-emerald-400 font-bold">96% d’efficacité vérifiée</span>
+                            <span>{p.author.callsign}</span>
                           </div>
                         </div>
                       ))}

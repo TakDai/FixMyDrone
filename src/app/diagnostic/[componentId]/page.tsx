@@ -25,6 +25,22 @@ export function generateStaticParams() {
   ];
 }
 
+// Ce que tape un pilote en panne, en moins de 60 signes avec le nom du site.
+const TITRES: Record<string, string> = {
+  motors: 'Moteur FPV en panne : à-coups, chauffe, bruit',
+  esc: 'ESC de drone FPV en panne : test et réparation',
+  fc: 'Contrôleur de vol FPV en panne : que faire',
+  vtx: 'VTX sans image : panne vidéo de drone FPV',
+  rx: 'Récepteur ExpressLRS qui ne se connecte pas',
+  goggle: 'Lunettes FPV sans image : diagnostic',
+  radio: 'Radiocommande FPV en panne : diagnostic',
+  configurator: 'Betaflight ne détecte pas le drone : que faire',
+  gps: 'GPS de drone FPV sans satellite : que faire',
+  cam: 'Caméra FPV en panne : image noire ou floue',
+  lipo: 'Batterie LiPo gonflée ou faible : que faire',
+  frame: 'Châssis et hélices FPV : vibrations, casse',
+};
+
 // Plusieurs URL (motor, tango, antenna-rx…) affichent le même diagnostic :
 // la balise canonical pointe vers l'URL principale pour éviter le contenu dupliqué.
 export async function generateMetadata({
@@ -34,7 +50,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { componentId } = await params;
   const def = getDiagnosticDefinition(componentId);
-  const title = `Panne ${def.componentName} drone FPV : diagnostic et solutions | FixMyDrone`;
+  const title = `${TITRES[def.id] ?? `Panne ${def.componentName}`} | FixMyDrone`;
   const description =
     def.description.length > 158
       ? `${def.description.slice(0, 155).replace(/\s+\S*$/, '')}…`
