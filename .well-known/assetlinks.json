@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.fixmydrone.appli",
+      "sha256_cert_fingerprints": [
+        "10:30:05:49:E2:3C:96:73:E8:F0:3F:25:64:78:4F:71:F2:79:7D:33:0A:1E:1F:35:18:28:68:F7:F3:84:DA:A3"
+      ]
+    }
+  }
+]
